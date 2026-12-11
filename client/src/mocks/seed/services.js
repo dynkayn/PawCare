@@ -6,8 +6,6 @@ const T = (a, b, c, d) => [
   { minKg: 20, maxKg: 60, price: d },
 ]
 
-const IMG = (n) => `https://placehold.co/600x400/orange/white?text=${n}`
-
 export const SEED_SERVICES = [
   {
     id: 'srv-1',
@@ -16,7 +14,7 @@ export const SEED_SERVICES = [
     description:
       'Tắm bằng sữa tắm chuyên dụng, sấy lông, chải lông và cắt tỉa móng chân cho thú cưng.',
     duration: 90,
-    image: IMG('Spa+Grooming'),
+    image: '/images/pawie/gallery-1.png',
     priceTiers: T(180000, 250000, 320000, 420000),
     isActive: true,
   },
@@ -27,7 +25,7 @@ export const SEED_SERVICES = [
     description:
       'Tắm trắng sâu, chăm sóc da lông, massage và dưỡng da cho lông mượt và bền.',
     duration: 120,
-    image: IMG('Cham+soc+da+long'),
+    image: '/images/pawie/gallery-2.jpg',
     priceTiers: T(320000, 420000, 540000, 680000),
     isActive: true,
   },
@@ -38,7 +36,7 @@ export const SEED_SERVICES = [
     description:
       'Cắt tỉa lông theo kiểu lông cục cho mèo, xử lý lông rối và tạo kiểu đẹp cho chó.',
     duration: 120,
-    image: IMG('Cat+tia+long'),
+    image: '/images/pawie/gallery-3.png',
     priceTiers: T(300000, 380000, 460000, 560000),
     isActive: true,
   },
@@ -48,7 +46,7 @@ export const SEED_SERVICES = [
     type: 'grooming',
     description: 'Dành cho chó lông xù hoặc lông dài, chải xù kỹ và tắm khô thảo dược.',
     duration: 150,
-    image: IMG('Chai+xu'),
+    image: '/images/pawie/hero-1.png',
     priceTiers: T(380000, 460000, 560000, 700000),
     isActive: true,
   },
@@ -58,7 +56,7 @@ export const SEED_SERVICES = [
     type: 'checkup',
     description: 'Bác sĩ thú y khám tổng quát, kiểm tra da lông, răng miệng và hệ tiêu hóa.',
     duration: 45,
-    image: IMG('Kham+suc+khoe'),
+    image: '/images/pawie/hero-2.png',
     priceTiers: T(250000, 250000, 300000, 300000),
     isActive: true,
   },
@@ -68,7 +66,7 @@ export const SEED_SERVICES = [
     type: 'checkup',
     description: 'Kiểm tra chuyên sâu da lông, phát hiện ve bò và ký sinh trùng kèm phương pháp điều trị.',
     duration: 60,
-    image: IMG('Kham+da+long'),
+    image: '/images/pawie/pet-1.png',
     priceTiers: T(350000, 350000, 400000, 400000),
     isActive: true,
   },
@@ -78,7 +76,7 @@ export const SEED_SERVICES = [
     type: 'vaccine',
     description: 'Tiêm vaccine phòng bệnh dại cho chó mèo từ 3 tháng tuổi, có giấy chứng nhận.',
     duration: 30,
-    image: IMG('Tiem+phong+dai'),
+    image: '/images/pawie/gallery-1.png',
     priceTiers: T(280000, 280000, 280000, 280000),
     isActive: true,
   },
@@ -88,7 +86,7 @@ export const SEED_SERVICES = [
     type: 'vaccine',
     description: 'Tiêm vaccine phòng bệnh tổng hợp cho chó hoặc mèo, nhắc lịch tự động.',
     duration: 30,
-    image: IMG('Tiem+vaccine'),
+    image: '/images/pawie/gallery-2.jpg',
     priceTiers: T(420000, 420000, 480000, 480000),
     isActive: true,
   },
@@ -98,7 +96,7 @@ export const SEED_SERVICES = [
     type: 'boarding',
     description: 'Suất lưu trú qua đêm gồm chăm sóc, ăn uống và vui chơi cho thú cưng.',
     duration: 1440,
-    image: IMG('Luu+tru'),
+    image: '/images/pawie/hero-2.png',
     priceTiers: T(250000, 320000, 400000, 480000),
     isActive: true,
   },
@@ -108,7 +106,7 @@ export const SEED_SERVICES = [
     type: 'boarding',
     description: 'Gửi thú cưng theo giờ trong ngày, có phòng riêng và nhân viên trông nom.',
     duration: 480,
-    image: IMG('Luu+tru+theo+gio'),
+    image: '/images/pawie/gallery-3.png',
     priceTiers: T(150000, 180000, 220000, 260000),
     isActive: true,
   },

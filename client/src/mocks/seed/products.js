@@ -52,7 +52,6 @@ export function buildProducts() {
     const stock = outOfStock ? 0 : lowStock ? 4 + (index % 5) : 25 + index * 3
     const price = base + (index % 4) * 15000
     const salePrice = hasSale ? Math.round((price * 0.8) / 1000) * 1000 : null
-    const label = name.replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase()
     return {
       id: `prd-${index + 1}`,
       name,
@@ -65,8 +64,8 @@ export function buildProducts() {
       salePrice,
       stock,
       images: [
-        { url: `https://placehold.co/600x600/teal/white?text=${label.slice(0, 18)}` },
-        { url: `https://placehold.co/600x600/orange/white?text=${label.slice(0, 18)}-2` },
+        { url: `/images/pawie/products/p${(index % 19) + 1}.jpg` },
+        { url: `/images/pawie/products/p${((index + 7) % 19) + 1}.jpg` },
       ],
       isActive: index !== 9,
       isFeatured: index % 3 === 0,

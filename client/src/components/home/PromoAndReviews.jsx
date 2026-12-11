@@ -6,17 +6,17 @@ const PROMOS = [
   {
     title: 'Giảm 20% combo Tắm & Grooming',
     desc: 'Dành cho mọi khách hàng PawCare trong tháng này.',
-    image: 'https://placehold.co/600x400/F97316/ffffff?text=Khuyen+mai+20%',
+    image: '/images/pawie/gallery-1.png',
   },
   {
     title: 'Mua 2 tặng 1 thức ăn hạt',
     desc: 'Áp dụng với thức ăn hạt NutriMax và PawCare.',
-    image: 'https://placehold.co/600x400/0D9488/ffffff?text=Mua+2+tang+1',
+    image: '/images/pawie/gallery-2.jpg',
   },
   {
     title: 'Giảm 100k lần đầu lưu trú',
     desc: 'Ưu đãi cho khách hàng mới sử dụng dịch vụ lưu trú.',
-    image: 'https://placehold.co/600x400/7C2D12/ffffff?text=Luu+tru+gia+re',
+    image: '/images/pawie/gallery-3.png',
   },
 ]
 
@@ -24,17 +24,17 @@ const REVIEWS = [
   {
     name: 'Chị Hương',
     content: 'Bé Milo nhà tôi rất thích đến PawCare, nhân viên ân cần và tận tình lắm.',
-    image: 'https://placehold.co/200x200/0D9488/ffffff?text=Chu+Huong',
+    image: '/images/pawie/pet-1.png',
   },
   {
     name: 'Anh Tuấn',
     content: 'Đặt lịch online rất nhanh, giá rõ ràng, dịch vụ đúng như cam kết.',
-    image: 'https://placehold.co/200x200/F97316/ffffff?text=Anh+Tuan',
+    image: '/images/pawie/hero-1.png',
   },
   {
     name: 'Bạn Mai',
     content: 'Shop có đầy đủ phụ kiện cho mèo, ship nhanh, nhân viên tư vấn nhiệt tình.',
-    image: 'https://placehold.co/200x200/115E59/ffffff?text=Ban+Mai',
+    image: '/images/pawie/hero-2.png',
   },
 ]
 

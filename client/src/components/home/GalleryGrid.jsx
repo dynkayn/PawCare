@@ -4,12 +4,12 @@ import SectionTitle from '../common/SectionTitle'
 import { useHomeContent } from '../../context/HomeContentContext'
 
 const FALLBACK_IMAGES = [
-  'https://placehold.co/800x600/0D9488/ffffff?text=Khong+gian+PawCare',
-  'https://placehold.co/800x600/F97316/ffffff?text=Phong+tam',
-  'https://placehold.co/800x600/7C2D12/ffffff?text=Phong+kham',
-  'https://placehold.co/800x600/0F766E/ffffff?text=Khu+luu+tru',
-  'https://placehold.co/800x600/EA580C/ffffff?text=Cua+hang+phu+kien',
-  'https://placehold.co/800x600/115E59/ffffff?text=Doi+ngu+nhan+viem',
+  '/images/pawie/gallery-1.png',
+  '/images/pawie/gallery-2.jpg',
+  '/images/pawie/gallery-3.png',
+  '/images/pawie/hero-1.png',
+  '/images/pawie/hero-2.png',
+  '/images/pawie/pet-1.png',
 ]
 
 export default function GalleryGrid() {

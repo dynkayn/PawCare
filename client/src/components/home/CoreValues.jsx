@@ -55,7 +55,7 @@ export default function CoreValues() {
           </ul>
         </div>
         <img
-          src="https://placehold.co/800x600/F97316/ffffff?text=Ve+PawCare"
+          src="/images/pawie/gallery-2.jpg"
           alt="Đội ngũ PawCare đang chăm sóc thú cưng"
           loading="lazy"
           className="w-full rounded-2xl object-cover shadow-card"

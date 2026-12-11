@@ -10,7 +10,7 @@ const NEWS = [
     title: 'Ưu đãi 20% combo Tắm & Grooming cơ bản',
     excerpt:
       'Trong tháng này, PawCare dành ưu đãi 20% cho combo Tắm & Grooming cơ bản áp dụng cho mọi khách hàng.',
-    image: 'https://placehold.co/800x450/F97316/ffffff?text=Khuyen+mai+20%',
+    image: '/images/pawie/gallery-1.png',
     type: 'promotion',
     publishedAt: '2024-11-25T02:00:00.000Z',
   },
@@ -19,7 +19,7 @@ const NEWS = [
     title: 'Hướng dẫn tắm đúng cách cho chó con',
     excerpt:
       'Mẹo tắm cho chó con tại nhà không bị hoảng, cùng lịch tiêm phòng quan trọng trong năm đầu tiên.',
-    image: 'https://placehold.co/800x450/0D9488/ffffff?text=Huong+dan+tam+cho+cho',
+    image: '/images/pawie/gallery-2.jpg',
     type: 'tip',
     publishedAt: '2024-11-10T02:00:00.000Z',
   },
@@ -28,7 +28,7 @@ const NEWS = [
     title: 'PawCare mở rộng dịch vụ lưu trú theo giờ',
     excerpt:
       'Giờ đây bạn có thể gửi bé ở lại PawCare theo giờ trong ngày, phù hợp với lịch làm việc bận rộn.',
-    image: 'https://placehold.co/800x450/7C2D12/ffffff?text=Luu+tru+theo+gio',
+    image: '/images/pawie/gallery-3.png',
     type: 'service',
     publishedAt: '2024-10-28T02:00:00.000Z',
   },
@@ -37,7 +37,7 @@ const NEWS = [
     title: '5 loại thức ăn mèo nên tránh',
     excerpt:
       'Những thành phần có thể gây hại sức khỏe mèo và cách chọn thức ăn phù hợp theo độ tuổi.',
-    image: 'https://placehold.co/800x450/115E59/ffffff?text=Thuc+an+cho+meo',
+    image: '/images/pawie/hero-1.png',
     type: 'tip',
     publishedAt: '2024-10-12T02:00:00.000Z',
   },
@@ -45,7 +45,7 @@ const NEWS = [
     id: 'news-5',
     title: 'Mua 2 tặng 1 thức ăn hạt tháng 12',
     excerpt: 'Áp dụng với toàn bộ thức ăn hạt thương hiệu PawCare và NutriMax tại cửa hàng.',
-    image: 'https://placehold.co/800x450/EA580C/ffffff?text=Mua+2+tang+1',
+    image: '/images/pawie/hero-2.png',
     type: 'promotion',
     publishedAt: '2024-12-01T02:00:00.000Z',
   },
@@ -54,7 +54,7 @@ const NEWS = [
     title: 'PawCare tuyển dụng nhân viên chăm sóc thú cưng',
     excerpt:
       'Cơ hội nghề nghiệp tại tiệm chăm sóc thú cưng PawCare với môi trường làm việc thân thiện.',
-    image: 'https://placehold.co/800x450/0F766E/ffffff?text=Tuyen+dung',
+    image: '/images/pawie/pet-1.png',
     type: 'company',
     publishedAt: '2024-09-20T02:00:00.000Z',
   },
