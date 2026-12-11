@@ -11,6 +11,7 @@ import {
   LogOut,
   LayoutDashboard,
   Package,
+  ShoppingBag,
   CalendarDays,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
@@ -187,6 +188,15 @@ export default function Header({ onOpenCart, onOpenCategories, onOpenMenu }) {
                   >
                     <CalendarDays className="h-4 w-4" aria-hidden="true" />
                     Lịch hẹn của tôi
+                  </Link>
+                  <Link
+                    to={ROUTES.orders}
+                    onClick={() => setAccountOpen(false)}
+                    role="menuitem"
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50"
+                  >
+                    <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                    Đơn hàng của tôi
                   </Link>
                   {isAdmin && (
                     <Link

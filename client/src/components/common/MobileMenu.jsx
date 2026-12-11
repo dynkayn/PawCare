@@ -53,6 +53,9 @@ export default function MobileMenu({ open, onClose }) {
               <Link to={ROUTES.appointments} onClick={onClose} className={linkClass}>
                 Lịch hẹn của tôi
               </Link>
+              <Link to={ROUTES.orders} onClick={onClose} className={linkClass}>
+                Đơn hàng của tôi
+              </Link>
               {isAdmin && (
                 <Link to={ROUTES.admin} onClick={onClose} className={linkClass}>
                   Trang quản trị
