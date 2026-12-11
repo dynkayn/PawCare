@@ -1,0 +1,128 @@
+# PawCare API
+
+REST API cho website chăm sóc thú cưng **PawCare** — Node.js + Express + MongoDB (Mongoose), xác thực JWT.
+
+Khớp **chính xác** hợp đồng API mà frontend `client/` đang gọi: đổi `VITE_USE_MOCK=false` trong `client/.env` là chạy được ngay.
+
+---
+
+## Chạy nhanh
+
+```bash
+cd server
+npm install
+cp .env.example .env     # chỉnh MONGODB_URI / JWT_SECRET nếu cần
+npm run seed             # tạo dữ liệu mẫu
+npm run dev              # http://localhost:5000/api
+```
+
+Kiểm tra: `GET http://localhost:5000/api/health` → `{ "status": "ok" }`.
+
+### Tài khoản mẫu
+
+| Vai trò | Email | Mật khẩu |
+| --- | --- | --- |
+| Quản trị | `admin@pawcare.vn` | `admin123` |
+| Khách hàng | `anh@gmail.com` | `khach123` |
+| Khách hàng | `ngoc@gmail.com` | `khach123` |
+| Khách hàng | `long@gmail.com` | `khach123` |
+
+---
+
+## Biến môi trường
+
+| Biến | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `PORT` | `5000` | Cổng chạy server |
+| `NODE_ENV` | `development` | `production` sẽ tắt morgan và chặn reset dữ liệu mẫu |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/pawcare` | Chuỗi kết nối MongoDB |
+| `JWT_SECRET` | — | Khóa ký token, **bắt buộc đổi khi deploy** |
+| `JWT_EXPIRES_IN` | `7d` | Hạn token |
+| `CORS_ORIGIN` | `http://localhost:5173` | Origin của frontend |
+
+---
+
+## Cấu trúc
+
+```text
+server/
+├── src/
+│   ├── index.js              # khởi động server
+│   ├── app.js                # express, middleware, route
+│   ├── config/               # env.js, db.js
+│   ├── models/               # 10 schema Mongoose
+│   ├── controllers/          # (logic nằm trong services/)
+│   ├── services/             # logic nghiệp vụ
+│   ├── routes/               # định nghĩa endpoint
+│   ├── middlewares/          # auth, validate, errorHandler
+│   ├── schemas/              # validate zod
+│   ├── utils/                # ApiError, asyncHandler, datetime, slugify…
+│   └── seed/                 # dữ liệu mẫu + script
+└── tests/                    # script test tay từng giai đoạn
+```
+
+---
+
+## Endpoint
+
+Toàn bộ 47 endpoint đều mount dưới `/api`. Xem chi tiết từng nhóm trong [`docs/PROMPT_BACKEND.md`](../docs/PROMPT_BACKEND.md) mục 5.
+
+| Nhóm | Tiền tố | Ghi chú |
+| --- | --- | --- |
+| Xác thực | `/auth`, `/users` | đăng ký, đăng nhập, hồ sơ, đổi mật khẩu |
+| Thú cưng | `/pets` | chỉ thấy thú cưng của mình |
+| Dịch vụ | `/services` | `includeHidden=true` cho admin |
+| Đặt lịch | `/appointments` | `availability`, `me`, `cancel`, `reschedule`, admin `status` |
+| Sản phẩm | `/products` | lọc, sắp xếp, phân trang |
+| Danh mục | `/categories` | kèm `productCount` |
+| Đơn hàng | `/orders` | trừ kho khi đặt, hoàn kho khi hủy |
+| Báo cáo | `/admin/reports` | 7 endpoint, chỉ admin |
+| Khách hàng | `/admin/users` | chỉ admin |
+| Cài đặt | `/settings` | `capacity` + `slotStep` quyết định lưới giờ |
+| Trang chủ | `/home-content` | admin sửa, đồng bộ ngay lên `/` |
+| Chat | `/chat` | trả về `blocks` |
+
+**Định dạng chung**
+
+- Mọi danh sách: `{ items, total, page, pageSize }`
+- Mọi lỗi: `{ message, code }` với message tiếng Việt
+- Ngày giờ: chuỗi ISO 8601 UTC
+- Tiền: số nguyên VND
+
+---
+
+## Quy tắc nghiệp vụ
+
+- **Giờ trống**: duyệt `openTime → closeTime` theo `slotStep`, khung đã qua hoặc đã đủ `capacity` lịch (không tính lịch hủy) thì `available: false`. So khớp theo múi giờ `Asia/Ho_Chi_Minh`.
+- **Giá theo cân nặng**: chọn tier khớp cân nặng thú cưng, không khớp thì lấy tier cuối; snapshot vào `totalPrice`.
+- **Luồng lịch hẹn**: `pending → confirmed → completed`, nhánh `cancelled`; `completed` tự đánh dấu `paid`.
+- **Luồng đơn hàng**: `pending → shipping → completed`, nhánh `cancelled`; hủy hoàn kho.
+- **Hủy lịch** chỉ khi còn trên 2 giờ; **hủy đơn** chỉ khi `pending`.
+- **Kho**: trừ khi tạo đơn, cộng lại khi hủy.
+
+---
+
+## Script
+
+| Lệnh | Việc |
+| --- | --- |
+| `npm run dev` | chạy có nodemon |
+| `npm start` | chạy production |
+| `npm run seed` | xoá và tạo lại dữ liệu mẫu |
+| `npm test` | vitest |
+
+### Test tay từng giai đoạn
+
+Các script trong `tests/` khởi động app trên cổng ngẫu nhiên rồi gọi API thật:
+
+```bash
+node tests/stage2.auth.mjs
+node tests/stage3.catalog.mjs
+node tests/stage4.services.mjs
+node tests/stage5.appointments.mjs
+node tests/stage6.orders.mjs
+node tests/stage7.reports.mjs
+node tests/stage8.content.mjs
+```
+
+> Chạy `npm run seed` trước khi test lại từ đầu, vì các script tạo dữ liệu mới.

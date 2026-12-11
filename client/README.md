@@ -11,12 +11,40 @@ ngay mà chưa cần backend. Khi có backend MERN, chỉ cần đổi biến m�
 
 ## 1. Cách chạy
 
+### Chỉ frontend (chế độ mock)
+
 ```bash
 cd client
 npm install
 cp .env.example .env     # Windows: copy .env.example .env
 npm run dev              # http://localhost:5173
 ```
+
+### Cả frontend + backend thật
+
+**Backend** (terminal 1) — Node.js + Express + MongoDB, cổng `5000`:
+
+```bash
+cd server
+npm install
+cp .env.example .env
+npm run seed
+npm run dev              # http://localhost:5000/api
+```
+
+**Frontend** (terminal 2):
+
+```bash
+cd client
+npm install
+cp .env.example .env
+# sửa .env: VITE_USE_MOCK=false
+npm run dev              # http://localhost:5173
+```
+
+> `VITE_USE_MOCK=true` (mặc định): chạy bằng dữ liệu giả trong `localStorage`, không cần backend.
+> `VITE_USE_MOCK=false`: gọi API thật tại `VITE_API_URL`. Không cần sửa component nào.
+> Chi tiết backend: [`server/README.md`](../server/README.md) ở thư mục gốc repo.
 
 Lệnh khác:
 

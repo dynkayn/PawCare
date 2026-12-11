@@ -1,0 +1,68 @@
+import { Router } from 'express'
+import { asyncHandler } from '../utils/asyncHandler.js'
+import { validate } from '../middlewares/validate.js'
+import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { orderSchema, orderStatusSchema } from '../schemas/index.js'
+import {
+  createOrder,
+  listMyOrders,
+  cancelOrder,
+  listOrders,
+  updateOrderStatus,
+  getOrderDetail,
+} from '../services/order.service.js'
+
+export const orderRouter = Router()
+
+orderRouter.post(
+  '/',
+  requireAuth,
+  validate(orderSchema),
+  asyncHandler(async (req, res) => {
+    res.status(201).json(await createOrder(req.user.id, req.body))
+  })
+)
+
+orderRouter.get(
+  '/me',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    res.json(await listMyOrders(req.user.id, req.query))
+  })
+)
+
+orderRouter.put(
+  '/:id/cancel',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    res.json(await cancelOrder(req.user.id, req.params.id))
+  })
+)
+
+orderRouter.get(
+  '/:id',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    res.json(await getOrderDetail(req.params.id, req.user.id, req.user.role === 'admin'))
+  })
+)
+
+// Admin
+orderRouter.get(
+  '/',
+  requireAuth,
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    res.json(await listOrders(req.query))
+  })
+)
+
+orderRouter.put(
+  '/:id/status',
+  requireAuth,
+  requireAdmin,
+  validate(orderStatusSchema),
+  asyncHandler(async (req, res) => {
+    res.json(await updateOrderStatus(req.params.id, req.body))
+  })
+)

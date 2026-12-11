@@ -1,0 +1,149 @@
+import { z } from 'zod'
+
+// Giong het client/src/utils/validators.js
+const nameField = (label) =>
+  z.string().trim().min(2, `${label} phải có ít nhất 2 ký tự`)
+
+export const phoneRegex = /^(0|\+84)\d{9,10}$/
+
+export const passwordSchema = z
+  .string()
+  .min(8, 'Mật khẩu phải có ít nhất 8 ký tự')
+  .regex(/[a-zA-Z]/, 'Mật khẩu phải có chữ cái')
+  .regex(/\d/, 'Mật khẩu phải có chữ số')
+
+export const registerSchema = z.object({
+  name: nameField('Họ tên'),
+  email: z.string().trim().email('Email không hợp lệ'),
+  phone: z.string().trim().regex(phoneRegex, 'Số điện thoại không hợp lệ'),
+  password: passwordSchema,
+})
+
+export const loginSchema = z.object({
+  email: z.string().trim().email('Email không hợp lệ'),
+  password: z.string().min(1, 'Vui lòng nhập mật khẩu'),
+})
+
+export const updateProfileSchema = z.object({
+  name: nameField('Họ tên'),
+  phone: z.string().trim().regex(phoneRegex, 'Số điện thoại không hợp lệ'),
+})
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Vui lòng nhập mật khẩu hiện tại'),
+  newPassword: passwordSchema,
+})
+
+export const petSchema = z.object({
+  name: z.string().trim().min(1, 'Vui lòng nhập tên thú cưng'),
+  species: z.enum(['dog', 'cat', 'other'], {
+    errorMap: () => ({ message: 'Vui lòng chọn loài thú cưng' }),
+  }),
+  breed: z.string().trim().min(1, 'Vui lòng nhập giống'),
+  birthDate: z.string().min(1, 'Vui lòng chọn ngày sinh'),
+  weight: z.coerce
+    .number({ invalid_type_error: 'Cân nặng phải là số' })
+    .gt(0, 'Cân nặng phải lớn hơn 0')
+    .max(100, 'Cân nặng tối đa 100 kg'),
+  note: z.string().optional().default(''),
+})
+
+const priceTierSchema = z.object({
+  minKg: z.coerce.number().min(0, 'Cân nặng tối thiểu không được âm'),
+  maxKg: z
+    .union([z.coerce.number(), z.null()])
+    .optional()
+    .transform((v) => (v === undefined || v === '' ? null : v)),
+  price: z.coerce.number().min(0, 'Giá không được âm'),
+})
+
+export const serviceSchema = z.object({
+  name: nameField('Tên dịch vụ'),
+  type: z.enum(['grooming', 'checkup', 'vaccine', 'boarding'], {
+    errorMap: () => ({ message: 'Vui lòng chọn loại dịch vụ' }),
+  }),
+  description: z.string().trim().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
+  duration: z.coerce.number().gt(0, 'Thời lượng phải lớn hơn 0'),
+  image: z.string().optional().default(''),
+  priceTiers: z.array(priceTierSchema).min(1, 'Cần ít nhất một khoảng cân nặng'),
+})
+
+export const productSchema = z.object({
+  name: nameField('Tên sản phẩm'),
+  categoryId: z.string().min(1, 'Vui lòng chọn danh mục'),
+  petType: z.enum(['dog', 'cat', 'other'], {
+    errorMap: () => ({ message: 'Vui lòng chọn loài thú cưng' }),
+  }),
+  brand: z.string().trim().min(1, 'Vui lòng nhập thương hiệu'),
+  description: z.string().trim().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
+  price: z.coerce.number().gt(0, 'Giá phải lớn hơn 0'),
+  // Gia rong ("") = khong khuyen mai
+  salePrice: z.preprocess(
+    (v) => (v === '' || v === undefined || v === null ? null : v),
+    z.union([z.coerce.number().min(0, 'Giá khuyến mại không được âm'), z.null()])
+  ),
+  stock: z.coerce.number().min(0, 'Tồn kho không được âm'),
+  images: z.array(z.object({ url: z.string() })).optional().default([]),
+  isActive: z.coerce.boolean().optional(),
+  isFeatured: z.coerce.boolean().optional(),
+})
+
+export const categorySchema = z.object({
+  name: nameField('Tên danh mục'),
+})
+
+export const appointmentSchema = z.object({
+  serviceId: z.string().min(1, 'Vui lòng chọn dịch vụ'),
+  petId: z.string().min(1, 'Vui lòng chọn thú cưng'),
+  startTime: z.string().min(1, 'Vui lòng chọn giờ hẹn'),
+  note: z.string().optional().default(''),
+})
+
+export const rescheduleSchema = z.object({
+  startTime: z.string().min(1, 'Vui lòng chọn giờ hẹn'),
+})
+
+export const appointmentStatusSchema = z.object({
+  status: z.enum(['pending', 'confirmed', 'completed', 'cancelled']),
+})
+
+export const orderSchema = z.object({
+  name: nameField('Họ tên'),
+  phone: z.string().trim().regex(phoneRegex, 'Số điện thoại không hợp lệ'),
+  address: z.string().trim().min(5, 'Vui lòng nhập địa chỉ nhận hàng'),
+  note: z.string().optional().default(''),
+  items: z
+    .array(
+      z.object({
+        productId: z.string().min(1),
+        qty: z.coerce.number().int().min(1, 'Số lượng tối thiểu là 1'),
+      })
+    )
+    .min(1, 'Giỏ hàng đang trống'),
+})
+
+export const orderStatusSchema = z.object({
+  status: z.enum(['pending', 'shipping', 'completed', 'cancelled']),
+})
+
+export const settingsSchema = z.object({
+  storeName: nameField('Tên cửa hàng'),
+  address: z.string().trim().min(5, 'Vui lòng nhập địa chỉ'),
+  phone: z.string().trim().min(1, 'Vui lòng nhập số điện thoại'),
+  email: z.string().trim().email('Email không hợp lệ'),
+  openTime: z.string().regex(/^\d{2}:\d{2}$/, 'Giờ mở cửa không hợp lệ'),
+  closeTime: z.string().regex(/^\d{2}:\d{2}$/, 'Giờ đóng cửa không hợp lệ'),
+  capacity: z.coerce.number().int().min(1, 'Số chỗ làm việc tối thiểu là 1'),
+  slotStep: z.coerce.number().int().min(15, 'Độ dài khung giờ tối thiểu 15 phút'),
+})
+
+export const chatSchema = z.object({
+  message: z.string().max(500, 'Tin nhắn tối đa 500 ký tự').optional().default(''),
+  sessionId: z.string().optional(),
+  action: z
+    .object({
+      name: z.string(),
+      payload: z.any().optional(),
+    })
+    .optional(),
+})

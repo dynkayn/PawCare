@@ -1,0 +1,27 @@
+import { Router } from 'express'
+import { authRouter } from './auth.routes.js'
+import { userRouter } from './user.routes.js'
+import { adminRouter } from './admin.routes.js'
+import { productRouter, categoryRouter } from './product.routes.js'
+import { serviceRouter, settingsRouter } from './service.routes.js'
+import { petRouter } from './pet.routes.js'
+import { appointmentRouter } from './appointment.routes.js'
+import { orderRouter } from './order.routes.js'
+import { reportRouter } from './report.routes.js'
+import { homeContentRouter, chatRouter } from './content.routes.js'
+
+export const apiRouter = Router()
+
+apiRouter.use('/auth', authRouter)
+apiRouter.use('/users', userRouter)
+apiRouter.use('/products', productRouter)
+apiRouter.use('/categories', categoryRouter)
+apiRouter.use('/services', serviceRouter)
+apiRouter.use('/settings', settingsRouter)
+apiRouter.use('/pets', petRouter)
+apiRouter.use('/appointments', appointmentRouter)
+apiRouter.use('/orders', orderRouter)
+apiRouter.use('/home-content', homeContentRouter)
+apiRouter.use('/chat', chatRouter)
+apiRouter.use('/admin/reports', reportRouter)
+apiRouter.use('/admin', adminRouter)
