@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Bàn chải đánh răng cho chó">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0284C7"/>
+      <stop offset="1" stop-color="#0284C7" stop-opacity=".62"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <circle cx="300" cy="170" r="118" fill="#fff" opacity=".12"/>
+  <g><rect x="286" y="122" width="28" height="110" rx="12" fill="#fff" opacity=".92"/><g fill="#fff"><circle cx="292" cy="118" r="6"/><circle cx="302" cy="112" r="6"/><circle cx="310" cy="118" r="6"/></g></g>
+  <text x="300" y="360" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" letter-spacing="3" fill="#fff" opacity=".85">VỆ SINH</text>
+  <text x="300" y="418" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#fff">Bàn chải</text>
+  <text x="300" y="468" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600" fill="#fff" opacity=".94">đánh răng cho chó</text>
+  <text x="300" y="530" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="2" fill="#fff" opacity=".7">PAWCARE</text>
+</svg>

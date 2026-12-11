@@ -32,6 +32,8 @@ const NAMES = [
   ['Bàn chải đánh răng cho chó', 'cat-6', 'dog'],
 ]
 
+import { PRODUCT_IMAGES } from './productImages'
+
 function slugify(text) {
   return String(text)
     .normalize('NFD')
@@ -63,10 +65,7 @@ export function buildProducts() {
       price,
       salePrice,
       stock,
-      images: [
-        { url: `/images/pawie/products/p${(index % 19) + 1}.jpg` },
-        { url: `/images/pawie/products/p${((index + 7) % 19) + 1}.jpg` },
-      ],
+      images: (PRODUCT_IMAGES[index] || []).map((url) => ({ url })),
       isActive: index !== 9,
       isFeatured: index % 3 === 0,
     }

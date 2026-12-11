@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Khăn lau tai cho mèo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#0D9488" stop-opacity=".62"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <circle cx="300" cy="170" r="118" fill="#fff" opacity=".12"/>
+  <g><rect x="246" y="128" width="108" height="82" rx="12" fill="#fff" opacity=".92"/><path d="M246 168h108" stroke="#0D9488" stroke-width="7"/></g>
+  <text x="300" y="360" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" letter-spacing="3" fill="#fff" opacity=".85">VỆ SINH</text>
+  <text x="300" y="418" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="700" fill="#fff">Khăn lau tai</text>
+  <text x="300" y="468" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600" fill="#fff" opacity=".94">cho mèo</text>
+  <text x="300" y="530" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="2" fill="#fff" opacity=".7">PAWCARE</text>
+</svg>

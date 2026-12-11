@@ -1,4 +1,5 @@
 // Du lieu mau tinh, giong het client/src/mocks/seed
+import { PRODUCT_IMAGES } from './productImages.js'
 import { slugify } from '../utils/slugify.js'
 
 const T = (a, b, c, d) => [
@@ -291,8 +292,8 @@ export function buildProducts() {
       salePrice,
       stock,
       images: [
-        { url: `/images/pawie/products/p${(index % 19) + 1}.jpg` },
-        { url: `/images/pawie/products/p${((index + 7) % 19) + 1}.jpg` },
+        { url: PRODUCT_IMAGES[index % PRODUCT_IMAGES.length][0] },
+        { url: PRODUCT_IMAGES[index % PRODUCT_IMAGES.length][1] },
       ],
       isActive: index !== 9,
       isFeatured: index % 3 === 0,
