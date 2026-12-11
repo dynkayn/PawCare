@@ -70,12 +70,12 @@ export default function ProductDetailPage() {
             <div>
               <div className="overflow-hidden rounded-2xl bg-neutral-100">
                 <img
-                  src={product.images?.[activeImage]?.url}
-                  alt={product.name}
+                  src={product?.images?.[activeImage]?.url}
+                  alt={product?.name || ''}
                   className="aspect-square w-full object-cover"
                 />
               </div>
-              {product.images?.length > 1 && (
+              {product?.images?.length > 1 && (
                 <div className="mt-3 flex gap-3">
                   {product.images.map((img, index) => (
                     <button
@@ -97,16 +97,16 @@ export default function ProductDetailPage() {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-neutral-400">{product.brand}</p>
+              <p className="text-xs uppercase tracking-wide text-neutral-400">{product?.brand}</p>
               <h1 className="mt-1.5 text-2xl font-extrabold text-neutral-900 md:text-3xl">
-                {product.name}
+                {product?.name}
               </h1>
 
               <div className="mt-4 flex flex-wrap items-baseline gap-3">
                 <span className="text-2xl font-extrabold text-primary-600">
                   {formatPrice(price)}
                 </span>
-                {product.salePrice != null && (
+                {product?.salePrice != null && (
                   <span className="text-base text-neutral-400 line-through">
                     {formatPrice(product.price)}
                   </span>
@@ -122,7 +122,7 @@ export default function ProductDetailPage() {
                 ) : (
                   <span className="inline-flex items-center gap-1.5 text-emerald-600">
                     <Check className="h-4 w-4" aria-hidden="true" />
-                    Còn hàng ({product.stock} sản phẩm)
+                    Còn hàng ({product?.stock} sản phẩm)
                   </span>
                 )}
               </p>
@@ -132,7 +132,7 @@ export default function ProductDetailPage() {
                 <QuantityInput
                   value={qty}
                   onChange={setQty}
-                  max={Math.max(1, product.stock)}
+                  max={Math.max(1, product?.stock ?? 1)}
                   disabled={outOfStock}
                 />
               </div>
@@ -155,7 +155,7 @@ export default function ProductDetailPage() {
               <div className="mt-7 border-t border-neutral-200 pt-6">
                 <h2 className="text-base font-bold text-neutral-900">Mô tả sản phẩm</h2>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-                  {product.description}
+                  {product?.description}
                 </p>
               </div>
             </div>
