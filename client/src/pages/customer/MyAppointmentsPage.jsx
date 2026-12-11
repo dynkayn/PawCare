@@ -12,7 +12,7 @@ import { useFetch } from '../../hooks/useFetch'
 import { getMyAppointments, cancelAppointment } from '../../api/appointments.api'
 import { getServices } from '../../api/services.api'
 import { getMyPets } from '../../api/pets.api'
-import { APPOINTMENT_STATUS } from '../../utils/constants'
+import { APPOINTMENT_STATUS, ROUTES } from '../../utils/constants'
 import { formatDateTime, formatPrice, formatDuration, hoursUntil } from '../../utils/format'
 
 const TABS = [
@@ -110,7 +110,7 @@ export default function MyAppointmentsPage() {
                 : 'Chưa có lịch hẹn nào trong mục này.'
             }
             action={
-              tab === 'upcoming' ? { label: 'Đặt lịch ngay', onClick: () => {} } : undefined
+              tab === 'upcoming' ? { label: 'Đặt lịch ngay', to: ROUTES.booking } : undefined
             }
           >
             <div className="space-y-4">

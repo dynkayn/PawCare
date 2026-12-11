@@ -9,7 +9,7 @@ import ListState from '../../components/ui/ListState'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useFetch } from '../../hooks/useFetch'
 import { getMyOrders, cancelOrder } from '../../api/orders.api'
-import { ORDER_STATUS } from '../../utils/constants'
+import { ORDER_STATUS, ROUTES } from '../../utils/constants'
 import { formatPrice, formatDateTime } from '../../utils/format'
 
 const TIMELINE = ['pending', 'shipping', 'completed']
@@ -54,7 +54,7 @@ export default function MyOrdersPage() {
             onRetry={reload}
             title="Chưa có đơn hàng nào"
             description="Hãy chọn thêm sản phẩm cho bé cưng nhé."
-            action={{ label: 'Mua sắm ngay', onClick: () => {} }}
+            action={{ label: 'Mua sắm ngay', to: ROUTES.products }}
           >
             <div className="space-y-4">
               {data?.items?.map((order) => {

@@ -33,7 +33,7 @@ export default function CartPage() {
             <EmptyState
               title="Giỏ hàng đang trống"
               description="Hãy chọn thêm sản phẩm cho bé cưng của bạn nhé."
-              action={{ label: 'Mua sắm ngay', onClick: () => {} }}
+              action={{ label: 'Mua sắm ngay', to: ROUTES.products }}
             />
             <div className="mt-4 text-center">
               <Link to={ROUTES.products}>
