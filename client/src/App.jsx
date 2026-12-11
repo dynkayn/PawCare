@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
 import AdminLayout from './layouts/AdminLayout'
@@ -6,37 +6,38 @@ import AuthLayout from './layouts/AuthLayout'
 import PrivateRoute from './routes/PrivateRoute'
 import AdminRoute from './routes/AdminRoute'
 import Spinner from './components/ui/Spinner'
+import { lazyWithRetry } from './utils/lazyWithRetry'
 
-const HomePage = lazy(() => import('./pages/public/HomePage'))
-const ServicesPage = lazy(() => import('./pages/public/ServicesPage'))
-const ServiceDetailPage = lazy(() => import('./pages/public/ServiceDetailPage'))
-const ProductsPage = lazy(() => import('./pages/public/ProductsPage'))
-const ProductDetailPage = lazy(() => import('./pages/public/ProductDetailPage'))
-const CartPage = lazy(() => import('./pages/public/CartPage'))
-const NewsPage = lazy(() => import('./pages/public/NewsPage'))
-const ContactPage = lazy(() => import('./pages/public/ContactPage'))
-const LoginPage = lazy(() => import('./pages/public/LoginPage'))
-const RegisterPage = lazy(() => import('./pages/public/RegisterPage'))
-const NotFoundPage = lazy(() => import('./pages/public/NotFoundPage'))
-const ForbiddenPage = lazy(() => import('./pages/public/ForbiddenPage'))
+const HomePage = lazyWithRetry(() => import('./pages/public/HomePage'))
+const ServicesPage = lazyWithRetry(() => import('./pages/public/ServicesPage'))
+const ServiceDetailPage = lazyWithRetry(() => import('./pages/public/ServiceDetailPage'))
+const ProductsPage = lazyWithRetry(() => import('./pages/public/ProductsPage'))
+const ProductDetailPage = lazyWithRetry(() => import('./pages/public/ProductDetailPage'))
+const CartPage = lazyWithRetry(() => import('./pages/public/CartPage'))
+const NewsPage = lazyWithRetry(() => import('./pages/public/NewsPage'))
+const ContactPage = lazyWithRetry(() => import('./pages/public/ContactPage'))
+const LoginPage = lazyWithRetry(() => import('./pages/public/LoginPage'))
+const RegisterPage = lazyWithRetry(() => import('./pages/public/RegisterPage'))
+const NotFoundPage = lazyWithRetry(() => import('./pages/public/NotFoundPage'))
+const ForbiddenPage = lazyWithRetry(() => import('./pages/public/ForbiddenPage'))
 
-const BookingPage = lazy(() => import('./pages/customer/BookingPage'))
-const CheckoutPage = lazy(() => import('./pages/customer/CheckoutPage'))
-const ProfilePage = lazy(() => import('./pages/customer/ProfilePage'))
-const MyPetsPage = lazy(() => import('./pages/customer/MyPetsPage'))
-const MyAppointmentsPage = lazy(() => import('./pages/customer/MyAppointmentsPage'))
-const MyOrdersPage = lazy(() => import('./pages/customer/MyOrdersPage'))
-const OrderDetailPage = lazy(() => import('./pages/customer/OrderDetailPage'))
+const BookingPage = lazyWithRetry(() => import('./pages/customer/BookingPage'))
+const CheckoutPage = lazyWithRetry(() => import('./pages/customer/CheckoutPage'))
+const ProfilePage = lazyWithRetry(() => import('./pages/customer/ProfilePage'))
+const MyPetsPage = lazyWithRetry(() => import('./pages/customer/MyPetsPage'))
+const MyAppointmentsPage = lazyWithRetry(() => import('./pages/customer/MyAppointmentsPage'))
+const MyOrdersPage = lazyWithRetry(() => import('./pages/customer/MyOrdersPage'))
+const OrderDetailPage = lazyWithRetry(() => import('./pages/customer/OrderDetailPage'))
 
-const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'))
-const AdminAppointmentsPage = lazy(() => import('./pages/admin/AdminAppointmentsPage'))
-const AdminServicesPage = lazy(() => import('./pages/admin/AdminServicesPage'))
-const AdminProductsPage = lazy(() => import('./pages/admin/AdminProductsPage'))
-const AdminCategoriesPage = lazy(() => import('./pages/admin/AdminCategoriesPage'))
-const AdminOrdersPage = lazy(() => import('./pages/admin/AdminOrdersPage'))
-const AdminCustomersPage = lazy(() => import('./pages/admin/AdminCustomersPage'))
-const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage'))
-const AdminHomeContentPage = lazy(() => import('./pages/admin/AdminHomeContentPage'))
+const AdminDashboardPage = lazyWithRetry(() => import('./pages/admin/AdminDashboardPage'))
+const AdminAppointmentsPage = lazyWithRetry(() => import('./pages/admin/AdminAppointmentsPage'))
+const AdminServicesPage = lazyWithRetry(() => import('./pages/admin/AdminServicesPage'))
+const AdminProductsPage = lazyWithRetry(() => import('./pages/admin/AdminProductsPage'))
+const AdminCategoriesPage = lazyWithRetry(() => import('./pages/admin/AdminCategoriesPage'))
+const AdminOrdersPage = lazyWithRetry(() => import('./pages/admin/AdminOrdersPage'))
+const AdminCustomersPage = lazyWithRetry(() => import('./pages/admin/AdminCustomersPage'))
+const AdminSettingsPage = lazyWithRetry(() => import('./pages/admin/AdminSettingsPage'))
+const AdminHomeContentPage = lazyWithRetry(() => import('./pages/admin/AdminHomeContentPage'))
 
 function PageFallback() {
   return (

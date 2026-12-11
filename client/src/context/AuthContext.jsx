@@ -7,12 +7,21 @@ const TOKEN_KEY = 'pawcare.token'
 const USER_KEY = 'pawcare.user'
 const SESSION_KEY = 'pawcare.session.v1'
 
+function safeParse(raw, fallback = null) {
+  if (!raw) return fallback
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return fallback
+  }
+}
+
 function initState() {
   const token = window.localStorage.getItem(TOKEN_KEY)
   const rawUser = window.localStorage.getItem(USER_KEY)
   const rawSession = window.localStorage.getItem(SESSION_KEY)
   return {
-    user: rawUser ? JSON.parse(rawUser) : null,
+    user: safeParse(rawUser),
     token,
     loading: Boolean(token && rawSession),
   }
