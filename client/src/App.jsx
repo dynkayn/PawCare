@@ -26,6 +26,7 @@ const ProfilePage = lazy(() => import('./pages/customer/ProfilePage'))
 const MyPetsPage = lazy(() => import('./pages/customer/MyPetsPage'))
 const MyAppointmentsPage = lazy(() => import('./pages/customer/MyAppointmentsPage'))
 const MyOrdersPage = lazy(() => import('./pages/customer/MyOrdersPage'))
+const OrderDetailPage = lazy(() => import('./pages/customer/OrderDetailPage'))
 
 const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'))
 const AdminAppointmentsPage = lazy(() => import('./pages/admin/AdminAppointmentsPage'))
@@ -104,6 +105,14 @@ export default function App() {
             element={
               <PrivateRoute>
                 <MyOrdersPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="tai-khoan/don-hang/:id"
+            element={
+              <PrivateRoute>
+                <OrderDetailPage />
               </PrivateRoute>
             }
           />

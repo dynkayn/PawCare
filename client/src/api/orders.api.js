@@ -3,6 +3,7 @@ import { USE_MOCK } from '../utils/constants'
 import {
   mockCreateOrder,
   mockGetMyOrders,
+  mockGetOrderById,
   mockCancelOrder,
   mockGetOrders,
   mockUpdateOrderStatus,
@@ -16,6 +17,11 @@ export function createOrder(payload) {
 export function getMyOrders(params = {}) {
   if (USE_MOCK) return mockGetMyOrders(params)
   return http.get('/orders/me', { params }).then((r) => r.data)
+}
+
+export function getOrder(id) {
+  if (USE_MOCK) return mockGetOrderById(id)
+  return http.get(`/orders/${id}`).then((r) => r.data)
 }
 
 export function cancelOrder(id) {

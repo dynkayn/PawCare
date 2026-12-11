@@ -62,6 +62,16 @@ export async function mockGetMyOrders(params = {}) {
   return paginate(items, params.page || 1, params.pageSize || 20)
 }
 
+export async function mockGetOrderById(id) {
+  await delay()
+  const db = getDb()
+  const order = db.orders.find((o) => o.id === id)
+  if (!order) fail('Không tìm thấy đơn hàng', 404)
+  if (order.userId !== sessionUserId()) fail('Không tìm thấy đơn hàng', 404)
+  const user = db.users.find((u) => u.id === order.userId)
+  return { ...order, customerName: user ? user.name : 'Khách lạ' }
+}
+
 export async function mockCancelOrder(id) {
   await delay()
   const db = getDb()

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { Package, ShoppingBag, XCircle, MapPin, Phone } from 'lucide-react'
 import Button from '../../components/ui/Button'
@@ -138,11 +139,16 @@ export default function MyOrdersPage() {
                       <span className="text-xs text-neutral-500">
                         Thanh toán khi nhận hàng (COD)
                       </span>
+                      <Link
+                        to={`/tai-khoan/don-hang/${order.id}`}
+                        className="ml-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50"
+                      >
+                        Xem chi tiết
+                      </Link>
                       {order.status === 'pending' && (
                         <Button
                           size="sm"
                           variant="danger"
-                          className="ml-auto"
                           onClick={() => setCancelling(order)}
                         >
                           <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
