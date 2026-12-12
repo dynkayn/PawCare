@@ -36,6 +36,8 @@ const AdminProductsPage = lazyWithRetry(() => import('./pages/admin/AdminProduct
 const AdminCategoriesPage = lazyWithRetry(() => import('./pages/admin/AdminCategoriesPage'))
 const AdminOrdersPage = lazyWithRetry(() => import('./pages/admin/AdminOrdersPage'))
 const AdminCustomersPage = lazyWithRetry(() => import('./pages/admin/AdminCustomersPage'))
+const AdminContactsPage = lazyWithRetry(() => import('./pages/admin/AdminContactsPage'))
+const AdminNewsletterPage = lazyWithRetry(() => import('./pages/admin/AdminNewsletterPage'))
 const AdminSettingsPage = lazyWithRetry(() => import('./pages/admin/AdminSettingsPage'))
 const AdminHomeContentPage = lazyWithRetry(() => import('./pages/admin/AdminHomeContentPage'))
 
@@ -139,6 +141,8 @@ export default function App() {
           <Route path="danh-muc" element={<AdminCategoriesPage />} />
           <Route path="don-hang" element={<AdminOrdersPage />} />
           <Route path="khach-hang" element={<AdminCustomersPage />} />
+          <Route path="lien-he" element={<AdminContactsPage />} />
+          <Route path="nhan-tin" element={<AdminNewsletterPage />} />
           <Route path="cai-dat" element={<AdminSettingsPage />} />
           <Route path="trang-chu" element={<AdminHomeContentPage />} />
         </Route>

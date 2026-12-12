@@ -14,6 +14,9 @@ import {
   X,
   LogOut,
   PawPrint,
+  ExternalLink,
+  MessageSquare,
+  Mails,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { ROUTES } from '../utils/constants'
@@ -26,6 +29,8 @@ const MENU_ITEMS = [
   { label: 'Danh mục', to: `${ROUTES.admin}/danh-muc`, icon: Tags },
   { label: 'Đơn hàng', to: `${ROUTES.admin}/don-hang`, icon: ShoppingBag },
   { label: 'Khách hàng', to: `${ROUTES.admin}/khach-hang`, icon: Users },
+  { label: 'Yêu cầu tư vấn', to: `${ROUTES.admin}/lien-he`, icon: MessageSquare },
+  { label: 'Đăng ký nhận tin', to: `${ROUTES.admin}/nhan-tin`, icon: Mails },
   { label: 'Trang chủ', to: `${ROUTES.admin}/trang-chu`, icon: LayoutTemplate },
   { label: 'Cài đặt', to: `${ROUTES.admin}/cai-dat`, icon: SettingsIcon },
 ]
@@ -35,12 +40,34 @@ export default function AdminLayout() {
   const [open, setOpen] = useState(false)
 
   const sidebar = (
-    <nav className="flex h-full flex-col" aria-label="Menu quản trị">
-      <div className="flex h-16 shrink-0 items-center gap-2 border-b border-neutral-200 px-5">
-        <PawPrint className="h-6 w-6 text-primary-600" aria-hidden="true" />
-        <span className="text-lg font-extrabold text-neutral-900">PawCare Admin</span>
+    <nav className="flex h-full flex-col bg-ink-950 text-ink-300" aria-label="Menu quản trị">
+      <div className="flex h-[4.5rem] shrink-0 items-center gap-2.5 border-b border-white/10 px-5">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-lilac-500 to-brand-500 shadow-glow-lilac">
+          <PawPrint className="h-5 w-5 text-white" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <p className="truncate font-display text-base font-extrabold tracking-tight text-white">
+            PawCare
+          </p>
+          <p className="text-[11px] font-medium uppercase tracking-wider text-lilac-300">
+            Quản trị
+          </p>
+        </div>
       </div>
-      <ul className="flex-1 space-y-1 overflow-y-auto p-3">
+
+      <div className="shrink-0 border-b border-white/10 px-4 py-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-coral-500 text-sm font-bold text-white">
+            {user?.name?.charAt(0)?.toUpperCase() || 'A'}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-white">{user?.name || 'Quản trị viên'}</p>
+            <p className="truncate text-[11px] text-white/45">{user?.email}</p>
+          </div>
+        </div>
+      </div>
+
+      <ul className="flex-1 space-y-1 overflow-y-auto p-3 hide-scrollbar">
         {MENU_ITEMS.map((item) => {
           const Icon = item.icon
           return (
@@ -50,51 +77,78 @@ export default function AdminLayout() {
                 end={item.end}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-300 ${
                     isActive
-                      ? 'bg-primary-500 text-white'
-                      : 'text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900'
+                      ? 'bg-lilac-600/25 text-white'
+                      : 'text-white/65 hover:bg-white/10 hover:text-white'
                   }`
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                {item.label}
+                {({ isActive }) => (
+                  <>
+                    <span
+                      className={`absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-lilac-400 transition-opacity duration-300 ${
+                        isActive ? 'opacity-100' : 'opacity-0'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <Icon
+                      className={`h-4 w-4 shrink-0 transition-colors ${
+                        isActive ? 'text-lilac-300' : 'text-white/50 group-hover:text-lilac-300'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {item.label}
+                  </>
+                )}
               </NavLink>
             </li>
           )
         })}
       </ul>
-      <div className="border-t border-neutral-200 p-3">
+
+      <div className="space-y-1 border-t border-white/10 p-3">
         <Link
           to={ROUTES.home}
-          className="block rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-white/60 transition hover:bg-white/10 hover:text-white"
         >
-          Về trang chủ
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          Xem trang khách
         </Link>
+        <button
+          type="button"
+          onClick={logout}
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-coral-300 transition hover:bg-coral-500/15 hover:text-coral-200"
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Đăng xuất
+        </button>
       </div>
     </nav>
   )
 
   return (
-    <div className="min-h-screen bg-neutral-100">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-neutral-200 bg-white lg:block">
-        {sidebar}
-      </aside>
+    <div className="min-h-screen bg-ink-100">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{sidebar}</aside>
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-neutral-900/50" onClick={() => setOpen(false)} aria-hidden="true" />
-          <div className="absolute inset-y-0 left-0 w-72 bg-white">{sidebar}</div>
+          <div
+            className="absolute inset-0 bg-ink-950/60 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="absolute inset-y-0 left-0 w-72 animate-fade-in shadow-lift">{sidebar}</div>
         </div>
       )}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-neutral-200 bg-white px-4">
+        <header className="sticky top-0 z-30 flex h-[4.5rem] items-center gap-3 border-b border-ink-200/80 bg-white/85 px-4 backdrop-blur-xl md:px-6">
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label="Mở menu quản trị"
-            className="rounded-lg p-2 text-neutral-700 transition hover:bg-neutral-100 lg:hidden"
+            className="rounded-xl p-2 text-ink-700 transition hover:bg-lilac-50 hover:text-lilac-600 lg:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -102,16 +156,25 @@ export default function AdminLayout() {
               <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
-          <h1 className="text-base font-bold text-neutral-900">Quản trị PawCare</h1>
-          <div className="ml-auto flex items-center gap-3">
-            <span className="hidden text-sm text-neutral-600 sm:inline">{user?.name}</span>
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-ink-400">
+              Bảng điều khiển
+            </p>
+            <h1 className="truncate font-display text-base font-bold text-ink-900">
+              Quản trị PawCare
+            </h1>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <span className="hidden rounded-full bg-lilac-50 px-3 py-1.5 text-xs font-semibold text-lilac-700 sm:inline-flex">
+              {user?.name}
+            </span>
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 px-3 py-2 text-sm font-semibold text-ink-700 transition hover:border-coral-300 hover:bg-coral-50 hover:text-coral-700"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
-              Đăng xuất
+              <span className="hidden sm:inline">Đăng xuất</span>
             </button>
           </div>
         </header>
