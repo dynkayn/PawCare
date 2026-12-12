@@ -65,7 +65,11 @@ server/
 
 ## Endpoint
 
-Toàn bộ 47 endpoint đều mount dưới `/api`. Xem chi tiết từng nhóm trong [`docs/PROMPT_BACKEND.md`](../docs/PROMPT_BACKEND.md) mục 5.
+Toàn bộ endpoint đều mount dưới `/api`. Xem chi tiết từng nhóm trong [`docs/PROMPT_BACKEND.md`](../docs/PROMPT_BACKEND.md) mục 5.
+
+**Bảo mật**: `helmet` bật sẵn security header (tắt CSP vì API chỉ trả JSON), `express-rate-limit` chặn
+300 req/phút cho toàn `/api`, 10 lần/15 phút cho `/auth/login` + `/auth/register`, 8 lần/giờ cho form
+liên hệ và đăng ký nhận tin. Cấu hình ở `src/middlewares/rateLimit.js`.
 
 | Nhóm | Tiền tố | Ghi chú |
 | --- | --- | --- |
@@ -81,6 +85,8 @@ Toàn bộ 47 endpoint đều mount dưới `/api`. Xem chi tiết từng nhóm 
 | Cài đặt | `/settings` | `capacity` + `slotStep` quyết định lưới giờ |
 | Trang chủ | `/home-content` | admin sửa, đồng bộ ngay lên `/` |
 | Chat | `/chat` | trả về `blocks` |
+| Liên hệ | `/contact-requests` | public `POST`, admin `GET/PUT/DELETE` tại `/admin/contact-requests`; gửi mail báo shop |
+| Nhận tin | `/newsletter` | public `POST`, admin `GET` và `PUT /:id/unsubscribe` tại `/admin/newsletter` |
 
 **Định dạng chung**
 

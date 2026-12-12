@@ -4,8 +4,14 @@ Frontend hoàn chỉnh cho website chăm sóc thú cưng **PawCare**: đặt l�
 khám bệnh, tiêm phòng, lưu trú), cửa hàng sản phẩm (thức ăn, đồ chơi, phụ kiện), chatbot tư vấn và
 trang quản trị.
 
-Toàn bộ dữ liệu chạy bằng **lớp giả lập (mock)** có hình dạng giống hệt API thật, nên có thể demo
-ngay mà chưa cần backend. Khi có backend MERN, chỉ cần đổi biến môi trường là chạy được.
+Dự án chạy được ở **hai chế độ**:
+
+- **Mock** (`VITE_USE_MOCK=true`, mặc định) — dữ liệu giả trong `localStorage`, demo ngay không cần
+  backend.
+- **API thật** (`VITE_USE_MOCK=false`) — gọi backend Node.js + Express + MongoDB trong thư mục
+  [`server/`](../server/README.md).
+
+Không phải sửa component nào khi đổi chế độ: mọi màn hình chỉ đi qua `src/api/*.api.js`.
 
 ---
 
@@ -22,13 +28,13 @@ npm run dev              # http://localhost:5173
 
 ### Cả frontend + backend thật
 
-**Backend** (terminal 1) — Node.js + Express + MongoDB, cổng `5000`:
+**Backend** (terminal 1):
 
 ```bash
 cd server
 npm install
 cp .env.example .env
-npm run seed
+npm run seed             # nạp dữ liệu mẫu vào MongoDB
 npm run dev              # http://localhost:5000/api
 ```
 
@@ -42,10 +48,6 @@ cp .env.example .env
 npm run dev              # http://localhost:5173
 ```
 
-> `VITE_USE_MOCK=true` (mặc định): chạy bằng dữ liệu giả trong `localStorage`, không cần backend.
-> `VITE_USE_MOCK=false`: gọi API thật tại `VITE_API_URL`. Không cần sửa component nào.
-> Chi tiết backend: [`server/README.md`](../server/README.md) ở thư mục gốc repo.
-
 Lệnh khác:
 
 | Lệnh | Mục đích |
@@ -55,9 +57,12 @@ Lệnh khác:
 | `npm run preview` | Xem thử bản build đã đóng gói |
 | `npm run lint` | Kiểm tra lỗi/cảnh báo bằng oxlint |
 
-> Lần chạy đầu tiên dữ liệu mẫu được sinh tự động và lưu vào `localStorage` (khoá `pawcare.db.v1`).
-> Nếu muốn lấy lại dữ liệu sạch: **Admin → Cài đặt → Đặt lại dữ liệu mẫu**, hoặc xoá khoá
+> Ở chế độ mock, dữ liệu mẫu sinh tự động và lưu vào `localStorage` (khoá `pawcare.db.v1`).
+> Muốn lấy lại dữ liệu sạch: **Admin → Cài đặt → Đặt lại dữ liệu mẫu**, hoặc xoá khoá
 > `pawcare.db.v1` trong DevTools.
+
+`client/dist/` và `*.log` đã nằm trong `.gitignore` — bản build và file log không được đẩy lên
+repository.
 
 ---
 
@@ -70,21 +75,21 @@ Lệnh khác:
 | Khách hàng | `ngoc@gmail.com` | `khach123` |
 | Khách hàng | `long@gmail.com` | `khach123` |
 
-- Khách hàng đăng nhập vào `/admin` sẽ thấy trang **"Không có quyền truy cập"**.
+- Khách hàng mở `/admin` sẽ thấy trang **"Không có quyền truy cập"**.
 - Chưa đăng nhập mà mở trang cần quyền sẽ bị chuyển về `/dang-nhap` và quay lại đúng trang cũ sau
-  khi đăng nhập thành công.
+  khi đăng nhập.
 
 ---
 
 ## 3. Chuyển từ dữ liệu giả sang backend thật
 
-Mọi màn hình chỉ gọi qua `src/api/*.api.js`. Mỗi hàm trong đó tự quyết định dùng mock hay axios
-theo biến môi trường, nên **không phải sửa component nào**.
+Mỗi hàm trong `src/api/` tự quyết định dùng mock hay axios theo biến môi trường:
 
 ```env
 # .env
 VITE_USE_MOCK=false
 VITE_API_URL=http://localhost:5000/api
+VITE_STORE_NAME=PawCare
 ```
 
 Khi `VITE_USE_MOCK=false`, `src/api/http.js` (axios instance) được dùng thay cho `src/mocks/`:
@@ -94,9 +99,11 @@ Khi `VITE_USE_MOCK=false`, `src/api/http.js` (axios instance) được dùng tha
 | Xác thực | `register` → `POST /auth/register`; `login` → `POST /auth/login`; `getMe` → `GET /auth/me`; `updateProfile` → `PUT /users/me`; `changePassword` → `PUT /users/me/password` |
 | Thú cưng | `getMyPets`, `createPet`, `updatePet`, `deletePet` → `/pets` |
 | Dịch vụ | `getServices` → `GET /services`; `getService(id)` → `GET /services/:id`; admin: `create/update/toggle` |
-| Đặt lịch | `getAvailability(date, serviceId)` → `GET /appointments/availability`; `createAppointment` → `POST /appointments`; `getMyAppointments`; `cancelAppointment`; `rescheduleAppointment`; admin: `getAppointments`, `updateAppointmentStatus` |
-| Sản phẩm | `getProducts(params)`, `getProduct(slug)` → `GET /products`; admin CRUD; `getCategories` → `GET /categories` |
-| Đơn hàng | `createOrder` → `POST /orders`; `getMyOrders` → `GET /orders/me`; admin: `getOrders`, `updateOrderStatus` |
+| Đặt lịch | `getAvailability` → `GET /appointments/availability`; `createAppointment` → `POST /appointments`; `getMyAppointments`; `cancelAppointment`; `rescheduleAppointment`; admin: `getAppointments`, `updateAppointmentStatus` |
+| Sản phẩm | `getProducts`, `getProduct(slug)` → `GET /products`; admin CRUD; `getCategories` → `GET /categories` |
+| Đơn hàng | `createOrder` → `POST /orders`; `getMyOrders` → `GET /orders/me`; `getOrderDetail`; admin: `getOrders`, `updateOrderStatus` |
+| **Liên hệ** | `createContactRequest` → `POST /contact-requests`; admin: `getContactRequests`, `updateContactRequest`, `deleteContactRequest` → `/admin/contact-requests` |
+| **Nhận tin** | `subscribeNewsletter` → `POST /newsletter`; admin: `getNewsletterSubscribers`, `unsubscribeNewsletter` → `/admin/newsletter` |
 | Báo cáo | `getSummary`, `getRevenue`, `getByService`, `getTopProducts`, `getPeakHours`, `getLowStock`, `getRecentTransactions` → `/admin/reports/*` |
 | Cài đặt | `getSettings` → `GET /settings`; `updateSettings` → `PUT /settings` |
 | Nội dung trang chủ | `getHomeContent` → `GET /home-content`; `updateHomeContent` → `PUT /home-content` |
@@ -106,9 +113,9 @@ Quy ước chung:
 
 - Danh sách luôn trả về `{ items, total, page, pageSize }`.
 - Lỗi có dạng `{ message, code }` (thông điệp tiếng Việt).
-- `http.js` tự gắn `Authorization: Bearer <token>` và khi gặp `401` sẽ đăng xuất rồi chuyển về
-  `/dang-nhap`.
-- Chatbot: đổi `src/api/chat.api.js` là nối được chatbot thật; bot giả nằm ở `src/mocks/chatbot.*`.
+- `http.js` tự gắn `Authorization: Bearer <token>`; gặp `401` sẽ đăng xuất và chuyển về `/dang-nhap`.
+- Backend có **rate limit** (xem `server/src/middlewares/rateLimit.js`): 300 request/phút cho toàn bộ
+  `/api`, 10 lần/15 phút cho đăng nhập & đăng ký, 8 lần/giờ cho form liên hệ và đăng ký nhận tin.
 
 ---
 
@@ -117,34 +124,49 @@ Quy ước chung:
 ```text
 client/
 ├── .env.example
-├── index.html
-├── tailwind.config.js
+├── index.html                 # nạp font Plus Jakarta Sans + Be Vietnam Pro
+├── tailwind.config.js         # design token: màu, font, shadow, keyframes
 ├── postcss.config.js
 ├── vite.config.js
+├── scripts/
+│   └── rename-colors.mjs      # script đổi tên màu hàng loạt (chạy một lần)
 └── src/
-    ├── main.jsx                 # điểm vào, provider (Auth/Cart/Settings/Toast)
-    ├── App.jsx                  # khai báo router (lazy + route lồng nhau)
-    ├── api/                     # lớp gọi dữ liệu: mock hoặc axios
-    │   ├── http.js              # axios instance + interceptor
+    ├── main.jsx               # điểm vào, provider (Auth/Cart/Settings/HomeContent/Toast)
+    ├── App.jsx                # khai báo router (lazy + route lồng nhau)
+    ├── index.css              # base + @layer components (card, mesh-bg, glass...)
+    ├── api/                   # lớp gọi dữ liệu: mock hoặc axios
+    │   ├── http.js            # axios instance + interceptor
     │   └── auth.api.js pets.api.js services.api.js appointments.api.js
-    │       products.api.js orders.api.js reports.api.js settings.api.js chat.api.js
-    ├── mocks/                   # dữ liệu giả và hàm giả lập API
-    │   ├── seed/                # dữ liệu mẫu: users, services, products, orders...
+    │       products.api.js orders.api.js reports.api.js settings.api.js
+    │       home.api.js chat.api.js contact.api.js
+    ├── mocks/                 # dữ liệu giả và hàm giả lập API
+    │   ├── seed/              # dữ liệu mẫu: users, services, products, orders...
     │   └── *.mock.js
-    ├── context/                 # AuthContext, CartContext, SettingsContext
-    ├── hooks/                   # useFetch, useDebounce, useAvailability, useMediaQuery
-    ├── layouts/                 # PublicLayout, AdminLayout, AuthLayout
-    ├── routes/                  # PrivateRoute, AdminRoute
+    ├── context/               # AuthContext, CartContext, SettingsContext, HomeContentContext
+    ├── hooks/                 # useFetch, useDebounce, useAvailability, useMediaQuery
+    ├── layouts/               # PublicLayout, AdminLayout, AuthLayout
+    ├── routes/                # PrivateRoute, AdminRoute
     ├── components/
-    │   ├── ui/                  # Button, Input, Modal, Badge, Table, Skeleton, Pagination...
-    │   ├── common/              # Header, Footer, ContactBar, MobileMenu, SectionTitle
-    │   ├── home/                # HeroSlider, FeaturedServices, GalleryGrid, PricingCard...
+    │   ├── ui/                # Button, Badge, Card, Input, Select, Textarea, Modal,
+    │   │                      # Drawer, Table, Tabs, Accordion, Avatar, Breadcrumb,
+    │   │                      # Checkbox, Radio, Rating, DatePicker, QuantityInput,
+    │   │                      # Pagination, Skeleton, Spinner, EmptyState, ErrorState,
+    │   │                      # ListState, ImageUploader, Reveal, SectionHeading,
+    │   │                      # Stat, Divider, ConfirmDialog
+    │   ├── common/            # Header (glass), Footer (newsletter), ContactBar,
+    │   │                      # MobileMenu, SectionTitle, ErrorBoundary, SocialIcon
+    │   ├── home/              # HeroSlider, FeaturedServices, BookingProcess,
+    │   │                      # GalleryGrid, BrandMarquee, FeaturedProducts,
+    │   │                      # PromoAndReviews, CoreValues, TeamSection,
+    │   │                      # PricingCard, QuickContact
     │   ├── services/ products/ booking/ chat/
     ├── pages/
-    │   ├── public/              # Trang chủ, dịch vụ, sản phẩm, giỏ hàng, liên hệ, 404
-    │   ├── customer/            # Đặt lịch, thanh toán, hồ sơ, thú cưng, lịch hẹn, đơn hàng
-    │   └── admin/               # Dashboard + 8 trang quản lý
-    └── utils/                   # constants.js, format.js, validators.js, pricing.js
+    │   ├── public/            # Trang chủ, dịch vụ, sản phẩm, giỏ hàng, tin tức,
+    │   │                      # liên hệ, đăng nhập, đăng ký, 403, 404
+    │   ├── customer/          # Đặt lịch, thanh toán, hồ sơ, thú cưng, lịch hẹn, đơn hàng
+    │   └── admin/             # Dashboard + 10 trang quản lý
+    └── utils/                 # constants.js, format.js, validators.js, pricing.js,
+                               # imageUpload.js, lazyWithRetry.js
 ```
 
 ---
@@ -159,12 +181,14 @@ client/
 | `/gio-hang` | Giỏ hàng | Công khai |
 | `/tin-tuc`, `/lien-he` | Tin tức, Liên hệ | Công khai |
 | `/dang-nhap`, `/dang-ky` | Đăng nhập, Đăng ký | Khách chưa đăng nhập |
+| `/khong-co-quyen` | Không có quyền truy cập | Công khai |
 | `/dat-lich` | Đặt lịch 4 bước | Đã đăng nhập |
 | `/thanh-toan` | Đặt hàng COD | Đã đăng nhập |
 | `/tai-khoan` | Hồ sơ cá nhân | Đã đăng nhập |
 | `/tai-khoan/thu-cung` | Thú cưng của tôi | Đã đăng nhập |
 | `/tai-khoan/lich-hen` | Lịch hẹn của tôi | Đã đăng nhập |
 | `/tai-khoan/don-hang` | Đơn hàng của tôi | Đã đăng nhập |
+| `/tai-khoan/don-hang/:id` | Chi tiết đơn hàng | Đã đăng nhập |
 | `/admin` | Dashboard | Admin |
 | `/admin/lich-hen` | Quản lý lịch hẹn | Admin |
 | `/admin/dich-vu` | Quản lý dịch vụ | Admin |
@@ -172,8 +196,11 @@ client/
 | `/admin/danh-muc` | Quản lý danh mục | Admin |
 | `/admin/don-hang` | Quản lý đơn hàng | Admin |
 | `/admin/khach-hang` | Quản lý khách hàng | Admin |
+| `/admin/lien-he` | Yêu cầu tư vấn | Admin |
+| `/admin/nhan-tin` | Đăng ký nhận tin | Admin |
 | `/admin/trang-chu` | Giao diện trang chủ | Admin |
 | `/admin/cai-dat` | Cài đặt cửa hàng | Admin |
+| `*` | Trang 404 | Công khai |
 
 ---
 
@@ -181,8 +208,10 @@ client/
 
 ### Khách hàng
 
-- **Trang chủ:** slider hero (Swiper), dịch vụ nổi bật, thư viện ảnh cửa hàng, sản phẩm bán chạy theo
-  danh mục, khuyến mãi & phản hồi, giá trị cốt lõi, bảng giá combo, form tư vấn + bản đồ.
+- **Trang chủ** gồm 11 khối: hero slider (Swiper, blob trang trí, dải số liệu), dịch vụ nổi bật,
+  quy trình 4 bước, thư viện ảnh dạng bento kèm lightbox (điều hướng bằng phím ←/→/Esc), dải đối tác
+  chạy ngang, sản phẩm bán chạy theo danh mục, khuyến mãi & phản hồi, giá trị cốt lõi, đội ngũ,
+  bảng giá combo, form tư vấn + bản đồ.
 - **Dịch vụ:** lọc theo loại, chi tiết có bảng giá theo khoảng cân nặng và nút đặt lịch kèm
   `serviceId`.
 - **Sản phẩm:** tìm kiếm (debounce 300ms), lọc danh mục / loài thú cưng / khoảng giá, sắp xếp, phân
@@ -191,56 +220,134 @@ client/
   checkout COD, sau khi đặt hiện mã đơn và xoá giỏ.
 - **Đặt lịch 4 bước:** chọn dịch vụ → chọn thú cưng (thêm nhanh ngay trong bước này) → chọn ngày và
   khung giờ trống → xác nhận. Giá tính theo cân nặng; khung giờ đã đầy bị mờ và không bấm được.
-- **Khu vực tài khoản:** hồ sơ cá nhân (đổi mật khẩu), thú cưng (thêm/sửa/xoá), lịch hẹn (hủy khi
-  còn trên 2 giờ, đổi lịch), đơn hàng (hủy khi còn "Chờ xử lý").
-- **ChatWidget:** nút nổi, bot giả nhận diện từ khoá tiếng Việt, thẻ nhúng `slots` / `products` /
+- **Khu vực tài khoản:** hồ sơ (đổi mật khẩu), thú cưng (thêm/sửa/xoá), lịch hẹn (hủy khi còn trên 2
+  giờ, đổi lịch), đơn hàng (xem chi tiết, hủy khi còn "Chờ xử lý").
+- **Liên hệ:** form tư vấn gửi **thật** lên backend, lưu vào DB và tự động gửi email thông báo về cho
+  cửa hàng (kèm `Reply-To` là email khách nếu có, để nhân viên bấm "Trả lời" là tới thẳng khách).
+  Không còn giả lập bằng `setTimeout` + toast như trước.
+- **Đăng ký nhận tin:** ô email ở footer lưu **thật** vào DB; đăng ký trùng không báo lỗi
+  (idempotent), và email đã hủy trước đó sẽ được kích hoạt lại.
+- **ChatWidget:** nút nổi, bot nhận diện từ khoá tiếng Việt, thẻ nhúng `slots` / `products` /
   `service` / `confirm` / `appointment`, lịch sử lưu `sessionStorage`, giới hạn 500 ký tự và số tin
   mỗi phút.
 
 ### Quản trị
 
-- **Dashboard:** bộ lọc khoảng thời gian, thẻ KPI có so sánh kỳ trước, biểu đồ doanh thu theo ngày
-  (đường), tỷ trọng dịch vụ/sản phẩm (tròn), top dịch vụ & sản phẩm (ngang), khung giờ đông khách
-  (cột), bảng sắp hết hàng, giao dịch gần đây, xuất CSV.
+- **Dashboard:** bộ lọc khoảng thời gian, thẻ KPI nhiều màu có so sánh kỳ trước, biểu đồ doanh thu
+  theo ngày (đường), tỷ trọng dịch vụ/sản phẩm (tròn), top dịch vụ & sản phẩm (ngang), khung giờ
+  đông khách (cột), bảng sắp hết hàng, giao dịch gần đây, xuất CSV. Bảng màu biểu đồ dùng đúng palette
+  của design system.
 - **Lịch hẹn:** bảng + lưới lịch tuần, lọc trạng thái/dịch vụ, đổi trạng thái `pending → confirmed →
   completed` (có bước xác nhận "đã thu tiền") hoặc `cancelled`, xem chi tiết trong Drawer, xuất CSV.
+  Mỗi lần đổi trạng thái sẽ gửi email cho khách.
 - **Dịch vụ:** bật/tắt hiển thị nhanh, form có bảng giá theo khoảng cân nặng (thêm/xoá dòng, chặn
-  khoảng chồng lấn), ảnh dịch vụ nhập bằng **dán URL hoặc tải ảnh từ máy** (`ImageUploader`).
+  khoảng chồng lấn), ảnh nhập bằng **dán URL hoặc tải ảnh từ máy** (`ImageUploader`).
 - **Sản phẩm:** ảnh nhỏ, tồn kho tô đỏ khi sắp hết, cờ nổi bật/hiển thị, tìm kiếm và lọc danh mục,
   form có `ImageUploader` (tối đa 5 ảnh, jpg/png/webp, mỗi ảnh ≤ 2MB, kiểm tra ngay trên giao diện),
   slug tự sinh từ tên.
 - **Danh mục:** thêm/sửa/xoá; danh mục đang có sản phẩm sẽ không xoá được.
 - **Đơn hàng:** lọc trạng thái, xem chi tiết trong Drawer, đổi trạng thái `pending → shipping →
-  completed` hoặc `cancelled` (hoàn thành sẽ ghi nhận đã thanh toán).
+  completed` hoặc `cancelled` (hoàn thành sẽ ghi nhận đã thanh toán). Email cập nhật gửi cho khách.
 - **Khách hàng:** danh sách kèm số thú cưng / lịch hẹn / đơn hàng, Drawer xem toàn bộ lịch sử.
-- **Cài đặt:** tên cửa hàng, địa chỉ, điện thoại, email, giờ mở/đóng cửa, `capacity` (số chỗ làm
-  việc đồng thời) và `slotStep` (độ dài khung giờ) — hai giá trị này ảnh hưởng trực tiếp lưới giờ
-  trống ở trang đặt lịch. Kèm nút đặt lại dữ liệu mẫu.
-- **Giao diện trang chủ** (`/admin/trang-chu`): chỉnh sửa **banner hero slider** (tiêu đề, mô tả, ảnh,
-  nút bấm và liên kết, bật/tắt từng banner), **ảnh không gian cửa hàng**, **tiêu đề các khối** và
-  **phần giới thiệu về PawCare**. Mọi ảnh nhập bằng dán URL hoặc tải từ máy. Nội dung lưu vào
-  `localStorage` (`db.home`) và trang chủ đọc động qua `HomeContentProvider`.
+- **Yêu cầu tư vấn** (`/admin/lien-he`): danh sách tin nhắn từ form liên hệ, lọc theo trạng thái
+  (chưa xử lý / đã xử lý), đánh dấu đã xử lý hoặc hoàn tác, xoá có xác nhận, Drawer xem chi tiết với
+  link `tel:` và `mailto:` bấm được, badge đếm số yêu cầu chưa xử lý.
+- **Đăng ký nhận tin** (`/admin/nhan-tin`): danh sách email, lọc theo trạng thái, hủy đăng ký, và
+  **xuất CSV** (có BOM để Excel đọc đúng tiếng Việt).
+- **Cài đặt:** tên cửa hàng, địa chỉ, điện thoại, email, giờ mở/đóng cửa, `capacity` (số chỗ làm việc
+  đồng thời) và `slotStep` (độ dài khung giờ) — hai giá trị này ảnh hưởng trực tiếp lưới giờ trống ở
+  trang đặt lịch. Kèm nút đặt lại dữ liệu mẫu.
+- **Giao diện trang chủ** (`/admin/trang-chu`): chỉnh sửa banner hero slider (tiêu đề, mô tả, ảnh,
+  nút bấm và liên kết, bật/tắt từng banner), ảnh không gian cửa hàng, tiêu đề các khối và phần giới
+  thiệu. Mọi ảnh nhập bằng dán URL hoặc tải từ máy.
 
 ---
 
 ## 7. Hệ thống thiết kế
 
-- Màu: `primary` (cam `#F97316`), `secondary` (xanh ngọc `#0D9488`), `neutral` (xám xanh), và bộ
-  `success` / `warning` / `danger`. Không viết mã màu rải rác trong component.
-- Font: **Be Vietnam Pro** (Google Fonts, `display=swap`) - hỗ trợ tốt tiếng Việt có dấu.
-- Bo góc `rounded-xl` cho thẻ, `rounded-lg` cho nút/ô nhập, bóng nhẹ `shadow-sm`, vùng chứa
-  `max-w-7xl`.
-- Mobile-first: kiểm tra ở 360px / 768px / 1280px. Menu dưới 1024px thành Drawer; bảng admin trên
-  mobile chuyển thành danh sách thẻ; lưới sản phẩm 2 cột (mobile) → 3 (tablet) → 4 (desktop).
-- Tiền tệ dùng `Intl.NumberFormat('vi-VN')` kèm "đ"; ngày giờ theo múi giờ `Asia/Ho_Chi_Minh`,
-  hiển thị `dd/MM/yyyy HH:mm`.
+Toàn bộ token nằm trong `tailwind.config.js`. Không viết mã màu rải rác trong component.
+
+### Bảng màu
+
+| Token | Sắc độ | Dùng cho |
+| --- | --- | --- |
+| `brand` | San hô cam `#FF5C1A` | Nút chính, giá, nhấn mạnh |
+| `mint` | Xanh ngọc `#10B981` | Dịch vụ, trạng thái thành công |
+| `lilac` | Tím lavender `#8B5CF6` | Đặt lịch, khu quản trị, gói cao cấp |
+| `coral` | Hồng san hô `#F43F5E` | Khuyến mãi, yêu thích, badge giảm giá |
+| `honey` | Vàng mật ong `#F59E0B` | Đánh giá sao, badge nổi bật, cảnh báo |
+| `sky` | Xanh mây `#0EA5E9` | Thông tin, link phụ |
+| `ink` | Nâu xám ấm `#1C1917` | Nền và chữ (thay `neutral` lạnh trước đây) |
+
+Mỗi màu có đủ 10 sắc độ `50 → 900` (riêng `ink` có thêm `950`). `primary` và `secondary` được giữ
+làm alias để không phá vỡ code cũ.
+
+> Đổi tên màu hàng loạt (neutral → ink, primary → brand, secondary → mint) đã thực hiện bằng
+> `scripts/rename-colors.mjs` trên 75 file.
+
+### Typography
+
+- Font: **Plus Jakarta Sans** (chính) + **Be Vietnam Pro** (dự phòng) — hỗ trợ đầy đủ tiếng Việt có
+  dấu, nạp qua Google Fonts với `display=swap`.
+- Thang chữ hiển thị: `text-display-xl` (4.5rem) → `display-lg` (3.5rem) → `display-md` (2.5rem) →
+  `display-sm` (2rem), kèm `letter-spacing` âm và `font-weight` 700–800.
+- Class `.eyebrow` cho nhãn nhỏ phía trên tiêu đề.
+
+### Bo góc, bóng, chuyển động
+
+- Bo góc: `rounded-xl` (ô nhập, nút nhỏ) → `rounded-2xl` → `rounded-3xl` (thẻ) → `rounded-4xl`
+  (khối lớn).
+- Bóng: `shadow-soft`, `shadow-card`, `shadow-lift` (khi hover), `shadow-glow` (nút brand),
+  `shadow-glow-lilac` (nút lilac).
+- Easing dùng chung: `ease-smooth` = `cubic-bezier(0.22, 1, 0.36, 1)`.
+- Keyframes: `fade-up`, `fade-in`, `scale-in`, `float`, `shimmer`, `gradient-x`, `marquee`.
+
+### Class tiện ích trong `index.css`
+
+| Class | Công dụng |
+| --- | --- |
+| `.container-page` | Khung nội dung `max-w-content` + padding responsive |
+| `.section-pad` / `.section-pad-sm` / `.section-hero` | Nhịp dọc của section |
+| `.card` / `.card-surface` / `.card-surface-hover` | Thẻ trắng chuẩn và trạng thái hover |
+| `.mesh-bg` / `.mesh-bg-strong` | Nền gradient mesh nhiều lớp |
+| `.glass` / `.glass-dark` | Kính mờ (header khi scroll) |
+| `.text-gradient-brand` | Chữ gradient brand → coral |
+| `.eyebrow` | Nhãn nhỏ uppercase |
+| `.shimmer` | Hiệu ứng quét sáng cho skeleton |
+| `.input-base` / `.label-base` | Style chuẩn cho ô nhập và nhãn |
+| `.blob` | Khối tròn mờ trang trí |
+| `.hide-scrollbar` | Ẩn thanh cuộn ngang khi cần cuộn ngang |
+
+### Component dùng chung
+
+- **Button** — variant `primary` / `gradient` / `secondary` / `lilac` / `outline` / `soft` / `ghost` /
+  `link` / `danger`.
+- **Badge** — tone `brand` / `mint` / `lilac` / `coral` / `honey` / `sky` / `ink` × variant `soft` /
+  `solid` / `outline`. Vẫn nhận prop `color` cũ để tương thích ngược.
+- **Card** — surface `flat` / `elevated` / `glass` / `gradient` / `muted`.
+- **Reveal** — animation khi cuộn dùng `IntersectionObserver`, tôn trọng `prefers-reduced-motion`.
+- `SectionHeading`, `Stat`, `Divider`, `Skeleton`, `EmptyState`, `ErrorState`, `ListState`.
+
+### Khác
+
+- Mobile-first: kiểm tra ở 375px / 768px / 1280px / 1440px. Không có tràn ngang ở bất kỳ trang nào.
+- Menu dưới 1024px thành Drawer; bảng admin trên mobile chuyển thành danh sách thẻ; lưới sản phẩm
+  2 cột (mobile) → 3 (tablet) → 4 (desktop).
+- Tiền tệ dùng `Intl.NumberFormat('vi-VN')` kèm "đ"; ngày giờ theo `Asia/Ho_Chi_Minh`, hiển thị
+  `dd/MM/yyyy HH:mm`.
 - Mọi danh sách có đủ 4 trạng thái: đang tải (skeleton), có dữ liệu, rỗng, lỗi (kèm nút thử lại).
 
 ### Accessibility
 
 - Thẻ ngữ nghĩa `header` / `nav` / `main` / `footer`, mọi ảnh có `alt`.
-- Nút chỉ có biểu tượng luôn có `aria-label`; điều hướng bằng bàn phím được và có vòng focus rõ.
-- `Modal` bẫy focus, đóng bằng phím `Esc`; `Drawer` cũng đóng bằng `Esc`.
+- Mỗi trang chỉ có **một** thẻ `h1` (hero slider dùng `h1` ẩn cho SEO, tiêu đề từng slide render
+  bằng `p`).
+- Nút chỉ có biểu tượng luôn có `aria-label`; nút lọc có `aria-pressed`; điều hướng bàn phím được và
+  có vòng focus rõ.
+- `Modal` bẫy focus, đóng bằng `Esc`; `Drawer` cũng đóng bằng `Esc`; lightbox thư viện ảnh hỗ trợ
+  `←` / `→` / `Esc`.
+- Tôn trọng `prefers-reduced-motion`: animation bị vô hiệu hoá khi người dùng bật chế độ giảm chuyển
+  động.
 
 ---
 
@@ -253,14 +360,18 @@ client/
 | Giao diện | Tailwind CSS 3, icon `lucide-react` |
 | Gọi API | axios (một instance dùng chung) |
 | Trạng thái toàn cục | React Context + `useReducer` (không dùng Redux) |
-| Form | `react-hook-form` + `zod` |
+| Form | `react-hook-form` + `@hookform/resolvers` + `zod` |
 | Slider | Swiper |
 | Biểu đồ | Recharts |
-| Bản đồ | `react-leaflet` + Leaflet |
+| Bản đồ | Google Maps embed (iframe) |
 | Ngày giờ | `dayjs` (`utc`, `timezone`, `customParseFormat`) |
 | Thông báo | `react-hot-toast` |
 | SEO | `react-helmet-async` |
-| Chất lượng mã | ESLint + Prettier (kiểm tra bằng `oxlint`) |
+| Chất lượng mã | `oxlint` |
+
+> `leaflet` và `react-leaflet` vẫn còn trong `package.json` nhưng **không được dùng** ở đâu trong
+> `src/` (bản đồ hiện là Google Maps iframe). Có thể gỡ bằng
+> `npm uninstall leaflet react-leaflet`.
 
 ---
 
@@ -272,3 +383,18 @@ client/
   lần gom vào `utils/constants.js`.
 - Mẫu dữ liệu giả có chủ đích (email trùng, hết hàng, khung giờ đã đầy) để dùng thử các thông báo lỗi.
 - Khi nối backend thật, giữ nguyên hình dạng dữ liệu trả về từ `src/mocks/` để không phải sửa UI.
+- `utils/lazyWithRetry.js`: bọc `React.lazy` với vài lần thử lại kèm backoff — giảm tình trạng trang
+  trắng khi mạng chập chờn lúc tải chunk.
+- `components/common/ErrorBoundary.jsx`: bắt lỗi render để không làm sập toàn bộ ứng dụng.
+
+### Việc còn lại (chưa triển khai)
+
+- Nút **yêu thích** trên thẻ sản phẩm chỉ đổi màu cục bộ, chưa lưu vào DB.
+- Trang **Tin tức** vẫn đọc mảng viết cứng trong `NewsPage.jsx`; backend đã có model `News` và dữ
+  liệu seed nhưng **chưa có route API** và chưa có trang quản trị.
+- Chưa có **quên mật khẩu** qua email.
+- Chưa có **mã giảm giá** (coupon) dù trang chủ có quảng cáo khuyến mãi.
+- Chưa có **thanh toán online** (VNPay/MoMo).
+- Chưa có **test tự động** (backend đã cài `vitest` + `supertest` nhưng chưa có file test nào).
+- Giai đoạn D của kế hoạch nâng cấp giao diện còn dở: chi tiết dịch vụ/sản phẩm, giỏ hàng, checkout,
+  trang đặt lịch và trang tài khoản chưa được làm lại theo design system mới.
