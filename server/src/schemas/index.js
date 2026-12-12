@@ -147,3 +147,27 @@ export const chatSchema = z.object({
     })
     .optional(),
 })
+
+// Form lien he nhanh: email khong bat buoc
+export const contactRequestSchema = z.object({
+  name: nameField('Họ tên'),
+  phone: z.string().trim().regex(phoneRegex, 'Số điện thoại không hợp lệ'),
+  email: z
+    .union([z.string().trim().email('Email không hợp lệ'), z.literal('')])
+    .optional()
+    .default(''),
+  message: z
+    .string()
+    .trim()
+    .min(5, 'Lời nhắn phải có ít nhất 5 ký tự')
+    .max(1000, 'Lời nhắn tối đa 1000 ký tự'),
+})
+
+export const contactStatusSchema = z.object({
+  status: z.enum(['new', 'done']),
+})
+
+// Dang ky nhan tin khuyen mai
+export const newsletterSchema = z.object({
+  email: z.string().trim().toLowerCase().email('Email không hợp lệ'),
+})

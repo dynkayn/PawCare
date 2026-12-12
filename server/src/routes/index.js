@@ -9,6 +9,12 @@ import { appointmentRouter } from './appointment.routes.js'
 import { orderRouter } from './order.routes.js'
 import { reportRouter } from './report.routes.js'
 import { homeContentRouter, chatRouter } from './content.routes.js'
+import {
+  contactRouter,
+  newsletterRouter,
+  adminContactRouter,
+  adminNewsletterRouter,
+} from './contact.routes.js'
 
 export const apiRouter = Router()
 
@@ -23,5 +29,9 @@ apiRouter.use('/appointments', appointmentRouter)
 apiRouter.use('/orders', orderRouter)
 apiRouter.use('/home-content', homeContentRouter)
 apiRouter.use('/chat', chatRouter)
+apiRouter.use('/contact-requests', contactRouter)
+apiRouter.use('/newsletter', newsletterRouter)
 apiRouter.use('/admin/reports', reportRouter)
+apiRouter.use('/admin/contact-requests', adminContactRouter)
+apiRouter.use('/admin/newsletter', adminNewsletterRouter)
 apiRouter.use('/admin', adminRouter)
