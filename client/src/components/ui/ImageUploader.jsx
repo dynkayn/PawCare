@@ -75,10 +75,10 @@ export default function ImageUploader({
             <img
               src={img.url}
               alt={img.name || `Ảnh ${index + 1}`}
-              className="h-full w-full rounded-lg border border-neutral-200 object-cover"
+              className="h-full w-full rounded-lg border border-ink-200 object-cover"
             />
             {index === 0 && (
-              <span className="absolute left-1 top-1 rounded bg-primary-500 px-1.5 py-0.5 text-[10px] font-medium text-white">
+              <span className="absolute left-1 top-1 rounded bg-brand-500 px-1.5 py-0.5 text-[10px] font-medium text-white">
                 Ảnh đại diện
               </span>
             )}
@@ -88,7 +88,7 @@ export default function ImageUploader({
                   type="button"
                   onClick={() => setPrimary(index)}
                   aria-label="Đặt làm ảnh đại diện"
-                  className="rounded bg-white/90 p-1 text-neutral-700 shadow"
+                  className="rounded bg-white/90 p-1 text-ink-700 shadow"
                 >
                   <Star className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -110,7 +110,7 @@ export default function ImageUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-neutral-300 text-neutral-500 transition hover:border-primary-400 hover:text-primary-600 disabled:opacity-50"
+            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-ink-300 text-ink-500 transition hover:border-brand-400 hover:text-brand-600 disabled:opacity-50"
           >
             {busy ? (
               <Upload className="h-5 w-5 animate-pulse" aria-hidden="true" />
@@ -130,7 +130,7 @@ export default function ImageUploader({
             </label>
             <div className="relative mt-1">
               <Link2
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
                 aria-hidden="true"
               />
               <input
@@ -147,7 +147,7 @@ export default function ImageUploader({
             type="button"
             onClick={handleAddUrl}
             disabled={!url.trim() || value.length >= max}
-            className="h-11 rounded-lg border border-neutral-300 px-4 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-11 rounded-lg border border-ink-300 px-4 text-sm font-medium text-ink-700 transition hover:bg-ink-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Thêm
           </button>
@@ -162,7 +162,7 @@ export default function ImageUploader({
         onChange={handleFiles}
         className="hidden"
       />
-      <p className="mt-2 text-xs text-neutral-500">
+      <p className="mt-2 text-xs text-ink-500">
         Tối đa {max} ảnh, mỗi ảnh không quá {IMAGE_MAX_SIZE_MB} MB (jpg, png, webp). Ảnh tải lên được
         nén lại để lưu trong trình duyệt.
       </p>

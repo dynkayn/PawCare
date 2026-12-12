@@ -16,7 +16,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         onClick={() => onChange(page - 1)}
         disabled={page <= 1}
         aria-label="Trang trước"
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-300 text-neutral-600 transition hover:bg-neutral-50 disabled:opacity-40"
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-300 text-ink-600 transition hover:bg-ink-50 disabled:opacity-40"
       >
         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -25,15 +25,15 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         const gap = index > 0 && p - visible[index - 1] > 1
         return (
           <span key={p} className="flex items-center gap-1">
-            {gap && <span className="px-1 text-neutral-400">…</span>}
+            {gap && <span className="px-1 text-ink-400">…</span>}
             <button
               type="button"
               onClick={() => onChange(p)}
               aria-current={p === page ? 'page' : undefined}
               className={`h-9 min-w-9 rounded-lg px-2 text-sm font-medium transition ${
                 p === page
-                  ? 'bg-primary-500 text-white'
-                  : 'border border-neutral-300 text-neutral-700 hover:bg-neutral-50'
+                  ? 'bg-brand-500 text-white'
+                  : 'border border-ink-300 text-ink-700 hover:bg-ink-50'
               }`}
             >
               {p}
@@ -47,7 +47,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         onClick={() => onChange(page + 1)}
         disabled={page >= totalPages}
         aria-label="Trang sau"
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-300 text-neutral-600 transition hover:bg-neutral-50 disabled:opacity-40"
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-300 text-ink-600 transition hover:bg-ink-50 disabled:opacity-40"
       >
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </button>

@@ -14,7 +14,7 @@ export default function PublicLayout() {
   const [categoriesOpen, setCategoriesOpen] = useState(false)
 
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-50">
+    <div className="flex min-h-screen flex-col bg-ink-50">
       <Header
         onOpenCart={() => setCartOpen(true)}
         onOpenCategories={() => setCategoriesOpen(true)}

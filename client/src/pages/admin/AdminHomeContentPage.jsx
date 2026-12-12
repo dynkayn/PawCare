@@ -131,7 +131,7 @@ export default function AdminHomeContentPage() {
 
   if (loading) {
     return (
-      <div className="card p-5 text-sm text-neutral-500">Đang tải nội dung trang chủ...</div>
+      <div className="card p-5 text-sm text-ink-500">Đang tải nội dung trang chủ...</div>
     )
   }
 
@@ -149,10 +149,10 @@ export default function AdminHomeContentPage() {
 
       <div className="flex flex-wrap items-center gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">
+          <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">
             Giao diện trang chủ
           </h1>
-          <p className="mt-1 text-sm text-neutral-600">
+          <p className="mt-1 text-sm text-ink-600">
             Chỉnh sửa banner, ảnh và tiêu đề hiển thị trên trang chủ PawCare.
           </p>
         </div>
@@ -169,12 +169,12 @@ export default function AdminHomeContentPage() {
       </div>
 
       <section className="card mt-5 p-5">
-        <h2 className="mb-4 font-bold text-neutral-900">Banner hero (slider)</h2>
+        <h2 className="mb-4 font-bold text-ink-900">Banner hero (slider)</h2>
         <div className="space-y-4">
           {form.banners.map((banner, index) => (
-            <div key={banner.id || index} className="rounded-xl border border-neutral-200 p-4">
+            <div key={banner.id || index} className="rounded-xl border border-ink-200 p-4">
               <div className="mb-3 flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-neutral-900">Banner {index + 1}</span>
+                <span className="text-sm font-bold text-ink-900">Banner {index + 1}</span>
                 <Button
                   size="sm"
                   variant="ghost"
@@ -258,7 +258,7 @@ export default function AdminHomeContentPage() {
       </section>
 
       <section className="card mt-4 p-5">
-        <h2 className="mb-4 font-bold text-neutral-900">Ảnh không gian cửa hàng</h2>
+        <h2 className="mb-4 font-bold text-ink-900">Ảnh không gian cửa hàng</h2>
         <div className="space-y-3">
           {form.galleryImages.map((src, index) => (
             <div key={index} className="flex items-end gap-2">
@@ -288,7 +288,7 @@ export default function AdminHomeContentPage() {
       </section>
 
       <section className="card mt-4 p-5">
-        <h2 className="mb-4 font-bold text-neutral-900">Tiêu đề các khối</h2>
+        <h2 className="mb-4 font-bold text-ink-900">Tiêu đề các khối</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {TEXT_FIELDS.map((field) => (
             <Input
@@ -302,7 +302,7 @@ export default function AdminHomeContentPage() {
       </section>
 
       <section className="card mt-4 p-5">
-        <h2 className="mb-4 font-bold text-neutral-900">Giới thiệu về PawCare</h2>
+        <h2 className="mb-4 font-bold text-ink-900">Giới thiệu về PawCare</h2>
         <div className="space-y-4">
           <Input
             label="Tiêu đề"

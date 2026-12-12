@@ -12,12 +12,12 @@ export default function NotFoundPage() {
       </Helmet>
 
       <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
-        <SearchX className="h-16 w-16 text-neutral-300" aria-hidden="true" />
-        <p className="mt-5 text-6xl font-extrabold text-primary-500">404</p>
-        <h1 className="mt-3 text-xl font-bold text-neutral-900 md:text-2xl">
+        <SearchX className="h-16 w-16 text-ink-300" aria-hidden="true" />
+        <p className="mt-5 text-6xl font-extrabold text-brand-500">404</p>
+        <h1 className="mt-3 text-xl font-bold text-ink-900 md:text-2xl">
           Rất tiếc, trang bạn tìm không tồn tại
         </h1>
-        <p className="mt-2 max-w-md text-sm text-neutral-600">
+        <p className="mt-2 max-w-md text-sm text-ink-600">
           Trang này có thể đã được chuyển hoặc không còn tồn tại. Bạn hãy quay lại trang chủ để tiếp
           tục nhé.
         </p>

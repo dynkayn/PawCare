@@ -60,7 +60,7 @@ export default function Modal({
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
       <div
-        className="absolute inset-0 bg-neutral-900/50"
+        className="absolute inset-0 bg-ink-900/50"
         onClick={closeOnOverlay ? onClose : undefined}
         aria-hidden="true"
       />
@@ -73,12 +73,12 @@ export default function Modal({
         className={`relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl ${SIZES[size]}`}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 className="text-lg font-bold text-neutral-900">{title}</h2>
+          <h2 className="text-lg font-bold text-ink-900">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="rounded-lg p-1 text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-700"
+            className="rounded-lg p-1 text-ink-500 transition hover:bg-ink-100 hover:text-ink-700"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

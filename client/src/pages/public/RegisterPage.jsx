@@ -55,9 +55,9 @@ export default function RegisterPage() {
         <title>Đăng ký - PawCare</title>
       </Helmet>
 
-      <div className="card p-6 md:p-8">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Đăng ký tài khoản</h1>
-        <p className="mt-1.5 text-sm text-neutral-600">
+      <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card md:p-8">
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Đăng ký tài khoản</h1>
+        <p className="mt-1.5 text-sm text-ink-600">
           Tạo tài khoản để đặt lịch và theo dõi đơn hàng của bạn.
         </p>
 
@@ -108,7 +108,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              className="absolute right-3 top-[34px] text-neutral-400 transition hover:text-neutral-600"
+              className="absolute right-3 top-[34px] text-ink-400 transition hover:text-ink-600"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -132,9 +132,9 @@ export default function RegisterPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-neutral-600">
+        <p className="mt-6 text-center text-sm text-ink-600">
           Đã có tài khoản?{' '}
-          <Link to={ROUTES.login} className="font-semibold text-primary-600 hover:underline">
+          <Link to={ROUTES.login} className="font-semibold text-brand-600 hover:underline">
             Đăng nhập ngay
           </Link>
         </p>

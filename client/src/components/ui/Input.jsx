@@ -26,7 +26,7 @@ const Input = forwardRef(function Input(
         </p>
       )}
       {!error && hint && (
-        <p id={`${inputId}-hint`} className="mt-1 text-xs text-neutral-500">
+        <p id={`${inputId}-hint`} className="mt-1 text-xs text-ink-500">
           {hint}
         </p>
       )}

@@ -19,7 +19,9 @@ const numberFormatter = new Intl.NumberFormat('vi-VN')
 
 export function formatPrice(value) {
   const amount = Number(value) || 0
-  return `${currencyFormatter.format(amount).replace(/\u00a0/g, '')} đ`
+  // Intl tra ve "350.000 ₫" -> bo ky hieu tien te de noi " d" thong nhat toan app
+  const raw = currencyFormatter.format(amount).replace(/\u00a0/g, ' ')
+  return `${raw.replace(/\s*₫$/, '').trim()} đ`
 }
 
 export function formatNumber(value) {

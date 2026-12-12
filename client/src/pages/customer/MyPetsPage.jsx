@@ -52,10 +52,10 @@ export default function MyPetsPage() {
       <div className="container-page py-8 md:py-12">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">
+            <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">
               Thú cưng của tôi
             </h1>
-            <p className="mt-1.5 text-sm text-neutral-600">
+            <p className="mt-1.5 text-sm text-ink-600">
               Quản lý hồ sơ thú cưng để đặt lịch nhanh hơn.
             </p>
           </div>
@@ -79,12 +79,12 @@ export default function MyPetsPage() {
               {pets?.map((pet) => (
                 <article key={pet.id} className="card p-5">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
                       <PawPrint className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h2 className="truncate text-base font-bold text-neutral-900">{pet.name}</h2>
-                      <p className="mt-0.5 text-xs text-neutral-500">
+                      <h2 className="truncate text-base font-bold text-ink-900">{pet.name}</h2>
+                      <p className="mt-0.5 text-xs text-ink-500">
                         {PET_TYPE_LABELS[pet.species]} · {pet.breed}
                       </p>
                     </div>
@@ -92,18 +92,18 @@ export default function MyPetsPage() {
 
                   <dl className="mt-4 space-y-1.5 text-sm">
                     <div className="flex items-center justify-between">
-                      <dt className="text-neutral-500">Ngày sinh</dt>
-                      <dd className="font-medium text-neutral-800">{pet.birthDate}</dd>
+                      <dt className="text-ink-500">Ngày sinh</dt>
+                      <dd className="font-medium text-ink-800">{pet.birthDate}</dd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <dt className="text-neutral-500">Tuổi</dt>
-                      <dd className="font-medium text-neutral-800">
+                      <dt className="text-ink-500">Tuổi</dt>
+                      <dd className="font-medium text-ink-800">
                         {calculateAge(pet.birthDate)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
-                      <dt className="text-neutral-500">Cân nặng</dt>
-                      <dd className="inline-flex items-center gap-1 font-medium text-neutral-800">
+                      <dt className="text-ink-500">Cân nặng</dt>
+                      <dd className="inline-flex items-center gap-1 font-medium text-ink-800">
                         <Scale className="h-3.5 w-3.5" aria-hidden="true" />
                         {pet.weight} kg
                       </dd>
@@ -111,12 +111,12 @@ export default function MyPetsPage() {
                   </dl>
 
                   {pet.note && (
-                    <p className="mt-3 rounded-lg bg-neutral-50 p-2.5 text-xs text-neutral-600">
+                    <p className="mt-3 rounded-lg bg-ink-50 p-2.5 text-xs text-ink-600">
                       {pet.note}
                     </p>
                   )}
 
-                  <div className="mt-4 flex gap-2 border-t border-neutral-100 pt-4">
+                  <div className="mt-4 flex gap-2 border-t border-ink-100 pt-4">
                     <Button
                       size="sm"
                       variant="outline"

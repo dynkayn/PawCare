@@ -86,10 +86,10 @@ export default function BookingPage() {
 
       <div className="container-page py-8 md:py-12">
         <div className="flex items-center gap-2">
-          <CalendarCheck className="h-6 w-6 text-primary-600" aria-hidden="true" />
-          <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">Đặt lịch</h1>
+          <CalendarCheck className="h-6 w-6 text-brand-600" aria-hidden="true" />
+          <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Đặt lịch</h1>
         </div>
-        <p className="mt-1.5 text-sm text-neutral-600">
+        <p className="mt-1.5 text-sm text-ink-600">
           Điền thông tin theo từng bước, dữ liệu được giữ lại khi bạn quay lại bước trước.
         </p>
 
@@ -141,7 +141,7 @@ export default function BookingPage() {
             )}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 pt-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink-200 pt-5">
             <Button variant="outline" onClick={handleBack} disabled={step === 0 || submitting}>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Quay lại

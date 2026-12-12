@@ -22,7 +22,7 @@ export default function Avatar({ name = '', src, size = 40, className = '' }) {
     <span
       style={{ width: size, height: size, fontSize: size / 2.6 }}
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full bg-primary-100 font-semibold text-primary-700 ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-700 ${className}`}
     >
       {initials || '?'}
     </span>

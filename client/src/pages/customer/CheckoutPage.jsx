@@ -63,24 +63,24 @@ export default function CheckoutPage() {
         <div className="container-page py-12 md:py-20">
           <div className="card mx-auto max-w-lg p-8 text-center">
             <CheckCircle2 className="mx-auto h-16 w-16 text-emerald-500" aria-hidden="true" />
-            <h1 className="mt-4 text-xl font-extrabold text-neutral-900 md:text-2xl">
+            <h1 className="mt-4 text-xl font-extrabold text-ink-900 md:text-2xl">
               Cảm ơn bạn đã đặt hàng!
             </h1>
-            <p className="mt-2 text-sm text-neutral-600">
+            <p className="mt-2 text-sm text-ink-600">
               PawCare sẽ gọi điện xác nhận đơn hàng trong thời gian sớm nhất.
             </p>
-            <dl className="mt-6 space-y-2 rounded-xl bg-neutral-50 p-4 text-left text-sm">
+            <dl className="mt-6 space-y-2 rounded-xl bg-ink-50 p-4 text-left text-sm">
               <div className="flex justify-between">
-                <dt className="text-neutral-500">Mã đơn hàng</dt>
-                <dd className="font-semibold text-neutral-900">{done.id}</dd>
+                <dt className="text-ink-500">Mã đơn hàng</dt>
+                <dd className="font-semibold text-ink-900">{done.id}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-neutral-500">Tổng thanh toán</dt>
-                <dd className="font-semibold text-primary-600">{formatPrice(done.totalPrice)}</dd>
+                <dt className="text-ink-500">Tổng thanh toán</dt>
+                <dd className="font-semibold text-brand-600">{formatPrice(done.totalPrice)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-neutral-500">Thanh toán</dt>
-                <dd className="font-semibold text-neutral-900">Khi nhận hàng (COD)</dd>
+                <dt className="text-ink-500">Thanh toán</dt>
+                <dd className="font-semibold text-ink-900">Khi nhận hàng (COD)</dd>
               </div>
             </dl>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -122,14 +122,14 @@ export default function CheckoutPage() {
       </Helmet>
 
       <div className="container-page py-8 md:py-12">
-        <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">Thanh toán</h1>
-        <p className="mt-1.5 text-sm text-neutral-600">
+        <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Thanh toán</h1>
+        <p className="mt-1.5 text-sm text-ink-600">
           PawCare chỉ áp dụng phương thức thanh toán khi nhận hàng (COD).
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]">
           <form onSubmit={handleSubmit(onSubmit)} className="card p-5 md:p-6" noValidate>
-            <h2 className="text-base font-bold text-neutral-900">Thông tin nhận hàng</h2>
+            <h2 className="text-base font-bold text-ink-900">Thông tin nhận hàng</h2>
             <div className="mt-5 space-y-4">
               <Input
                 label="Họ và tên"
@@ -157,12 +157,12 @@ export default function CheckoutPage() {
               />
             </div>
 
-            <div className="mt-6 rounded-lg border border-secondary-200 bg-secondary-50 p-4">
-              <p className="flex items-center gap-2 text-sm font-semibold text-secondary-800">
+            <div className="mt-6 rounded-lg border border-mint-200 bg-mint-50 p-4">
+              <p className="flex items-center gap-2 text-sm font-semibold text-mint-800">
                 <Banknote className="h-4 w-4" aria-hidden="true" />
                 Thanh toán khi nhận hàng (COD)
               </p>
-              <p className="mt-1 text-xs text-secondary-700">
+              <p className="mt-1 text-xs text-mint-700">
                 Bạn sẽ thanh toán trực tiếp cho nhân viên PawCare khi nhận được hàng.
               </p>
             </div>
@@ -173,7 +173,7 @@ export default function CheckoutPage() {
           </form>
 
           <aside className="card h-fit p-5 lg:sticky lg:top-24">
-            <h2 className="text-base font-bold text-neutral-900">Tóm tắt đơn hàng</h2>
+            <h2 className="text-base font-bold text-ink-900">Tóm tắt đơn hàng</h2>
             <ul className="mt-4 space-y-3">
               {items.map((item) => (
                 <li key={item.product.id} className="flex gap-3 text-sm">
@@ -183,10 +183,10 @@ export default function CheckoutPage() {
                     className="h-14 w-14 shrink-0 rounded-lg object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-neutral-800">{item.product.name}</p>
-                    <p className="text-xs text-neutral-500">Số lượng: {item.qty}</p>
+                    <p className="truncate font-medium text-ink-800">{item.product.name}</p>
+                    <p className="text-xs text-ink-500">Số lượng: {item.qty}</p>
                   </div>
-                  <span className="font-semibold text-neutral-800">
+                  <span className="font-semibold text-ink-800">
                     {formatPrice(
                       (item.product.salePrice ?? item.product.price) * item.qty
                     )}
@@ -194,9 +194,9 @@ export default function CheckoutPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex items-center justify-between border-t border-neutral-200 pt-4">
-              <span className="font-semibold text-neutral-800">Tổng cộng</span>
-              <span className="text-lg font-extrabold text-primary-600">
+            <div className="mt-4 flex items-center justify-between border-t border-ink-200 pt-4">
+              <span className="font-semibold text-ink-800">Tổng cộng</span>
+              <span className="text-lg font-extrabold text-brand-600">
                 {formatPrice(totalPrice)}
               </span>
             </div>

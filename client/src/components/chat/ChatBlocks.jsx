@@ -13,9 +13,9 @@ export default function ChatBlocks({ blocks = [], onAction }) {
         switch (block.type) {
           case 'slots':
             return (
-              <div key={index} className="rounded-lg bg-white p-2.5 text-neutral-800 shadow-sm">
+              <div key={index} className="rounded-lg bg-white p-2.5 text-ink-800 shadow-sm">
                 {block.label && (
-                  <p className="mb-2 text-xs font-medium text-neutral-600">{block.label}</p>
+                  <p className="mb-2 text-xs font-medium text-ink-600">{block.label}</p>
                 )}
                 <div className="flex flex-wrap gap-1.5">
                   {block.items?.map((item) => (
@@ -26,7 +26,7 @@ export default function ChatBlocks({ blocks = [], onAction }) {
                       onClick={() =>
                         onAction?.({ name: 'select_slot', payload: { value: item.value } })
                       }
-                      className="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium transition hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through"
+                      className="rounded-md border border-ink-300 px-2.5 py-1 text-xs font-medium transition hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:line-through"
                     >
                       {item.label}
                     </button>
@@ -51,8 +51,8 @@ export default function ChatBlocks({ blocks = [], onAction }) {
                       className="h-11 w-11 shrink-0 rounded-md object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-medium text-neutral-800">{item.name}</p>
-                      <p className="text-xs font-bold text-primary-600">{formatPrice(item.price)}</p>
+                      <p className="truncate text-xs font-medium text-ink-800">{item.name}</p>
+                      <p className="text-xs font-bold text-brand-600">{formatPrice(item.price)}</p>
                     </div>
                   </Link>
                 ))}
@@ -62,17 +62,17 @@ export default function ChatBlocks({ blocks = [], onAction }) {
           case 'service':
             return (
               <div key={index} className="rounded-lg bg-white p-3 shadow-sm">
-                <p className="text-sm font-bold text-neutral-900">{block.name}</p>
-                <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-neutral-500">
+                <p className="text-sm font-bold text-ink-900">{block.name}</p>
+                <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-ink-500">
                   <Clock className="h-3 w-3" aria-hidden="true" />
                   {formatDuration(block.duration)}
                 </p>
                 {block.priceTiers?.length > 0 && (
-                  <ul className="mt-2 space-y-1 text-[11px] text-neutral-600">
+                  <ul className="mt-2 space-y-1 text-[11px] text-ink-600">
                     {block.priceTiers.map((tier, i) => (
                       <li key={i} className="flex justify-between">
                         <span>{tier.label}</span>
-                        <span className="font-semibold text-neutral-800">
+                        <span className="font-semibold text-ink-800">
                           {formatPrice(tier.price)}
                         </span>
                       </li>
@@ -91,8 +91,8 @@ export default function ChatBlocks({ blocks = [], onAction }) {
           case 'confirm':
             return (
               <div key={index} className="rounded-lg bg-white p-3 shadow-sm">
-                <p className="text-sm font-bold text-neutral-900">{block.title}</p>
-                <p className="mt-1 text-xs text-neutral-600">
+                <p className="text-sm font-bold text-ink-900">{block.title}</p>
+                <p className="mt-1 text-xs text-ink-600">
                   Thời gian: {block.summary?.date} - {block.summary?.time}
                 </p>
                 <div className="mt-3 flex gap-2">

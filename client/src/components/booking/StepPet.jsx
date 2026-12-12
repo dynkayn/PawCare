@@ -15,8 +15,8 @@ export default function StepPet({ selectedId, onSelect, service }) {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900">Chọn thú cưng</h2>
-          <p className="mt-1 text-sm text-neutral-600">
+          <h2 className="text-lg font-bold text-ink-900">Chọn thú cưng</h2>
+          <p className="mt-1 text-sm text-ink-600">
             Chọn bé cưng sẽ được chăm sóc. Giá dịch vụ được tính theo cân nặng.
           </p>
         </div>
@@ -46,24 +46,24 @@ export default function StepPet({ selectedId, onSelect, service }) {
                   onClick={() => onSelect(pet)}
                   className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
                     isSelected
-                      ? 'border-primary-500 bg-primary-50 ring-2 ring-primary-500/20'
-                      : 'border-neutral-200 bg-white hover:border-neutral-300'
+                      ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-500/20'
+                      : 'border-ink-200 bg-white hover:border-ink-300'
                   }`}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary-50 text-secondary-600">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint-50 text-mint-600">
                     <PawPrint className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-neutral-900">{pet.name}</p>
-                    <p className="mt-0.5 text-xs text-neutral-500">
+                    <p className="font-semibold text-ink-900">{pet.name}</p>
+                    <p className="mt-0.5 text-xs text-ink-500">
                       {PET_TYPE_LABELS[pet.species]} · {pet.breed} · {calculateAge(pet.birthDate)}
                     </p>
-                    <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-neutral-700">
+                    <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ink-700">
                       <Scale className="h-3.5 w-3.5" aria-hidden="true" />
                       {pet.weight} kg
                     </p>
                     {service && (
-                      <p className="mt-1.5 text-xs text-primary-600">
+                      <p className="mt-1.5 text-xs text-brand-600">
                         Giá dịch vụ:{' '}
                         {service.priceTiers?.length
                           ? service.priceTiers.find(

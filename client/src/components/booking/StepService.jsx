@@ -8,8 +8,8 @@ export default function StepService({ selectedId, onSelect }) {
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-neutral-900">Chọn dịch vụ</h2>
-      <p className="mt-1 text-sm text-neutral-600">
+      <h2 className="text-lg font-bold text-ink-900">Chọn dịch vụ</h2>
+      <p className="mt-1 text-sm text-ink-600">
         Chọn dịch vụ bạn muốn sử dụng cho bé cưng.
       </p>
 
@@ -34,8 +34,8 @@ export default function StepService({ selectedId, onSelect }) {
                 <div
                   className={`rounded-xl ring-offset-2 transition ${
                     selectedId === service.id
-                      ? 'ring-2 ring-primary-500'
-                      : 'hover:ring-2 hover:ring-neutral-200'
+                      ? 'ring-2 ring-brand-500'
+                      : 'hover:ring-2 hover:ring-ink-200'
                   }`}
                 >
                   <ServiceCard service={service} />

@@ -74,8 +74,8 @@ export default function MyAppointmentsPage() {
       </Helmet>
 
       <div className="container-page py-8 md:py-12">
-        <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">Lịch hẹn của tôi</h1>
-        <p className="mt-1.5 text-sm text-neutral-600">
+        <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Lịch hẹn của tôi</h1>
+        <p className="mt-1.5 text-sm text-ink-600">
           Theo dõi, hủy hoặc đổi lịch các cuộc hẹn tại PawCare.
         </p>
 
@@ -127,11 +127,11 @@ export default function MyAppointmentsPage() {
                   <article key={item.id} className="card p-4 md:p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="flex items-center gap-2 text-base font-bold text-neutral-900">
-                          <Scissors className="h-4 w-4 shrink-0 text-primary-600" aria-hidden="true" />
+                        <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
+                          <Scissors className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
                           {service?.name || 'Dịch vụ'}
                         </h2>
-                        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-600">
+                        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-600">
                           <span className="inline-flex items-center gap-1.5">
                             <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
                             {formatDateTime(item.startTime)}
@@ -152,13 +152,13 @@ export default function MyAppointmentsPage() {
                     </div>
 
                     {item.note && (
-                      <p className="mt-3 rounded-lg bg-neutral-50 p-2.5 text-xs text-neutral-600">
+                      <p className="mt-3 rounded-lg bg-ink-50 p-2.5 text-xs text-ink-600">
                         Ghi chú: {item.note}
                       </p>
                     )}
 
-                    <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-neutral-100 pt-4">
-                      <span className="text-base font-bold text-primary-600">
+                    <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink-100 pt-4">
+                      <span className="text-base font-bold text-brand-600">
                         {formatPrice(item.totalPrice)}
                       </span>
                       <div className="ml-auto flex gap-2">

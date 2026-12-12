@@ -178,8 +178,8 @@ export default function AdminProductsPage() {
             className="h-11 w-11 rounded-lg object-cover"
           />
           <div>
-            <p className="font-semibold text-neutral-900">{r.name}</p>
-            <p className="text-xs text-neutral-500">{r.brand}</p>
+            <p className="font-semibold text-ink-900">{r.name}</p>
+            <p className="text-xs text-ink-500">{r.brand}</p>
           </div>
         </div>
       ),
@@ -195,11 +195,11 @@ export default function AdminProductsPage() {
       title: 'Giá',
       render: (r) => (
         <div>
-          <p className="font-semibold text-primary-600">
+          <p className="font-semibold text-brand-600">
             {formatPrice(r.salePrice ?? r.price)}
           </p>
           {r.salePrice != null && (
-            <p className="text-xs text-neutral-400 line-through">{formatPrice(r.price)}</p>
+            <p className="text-xs text-ink-400 line-through">{formatPrice(r.price)}</p>
           )}
         </div>
       ),
@@ -277,7 +277,7 @@ export default function AdminProductsPage() {
       </Helmet>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Quản lý sản phẩm</h1>
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Quản lý sản phẩm</h1>
         <Button className="ml-auto" onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
           Thêm sản phẩm
@@ -321,7 +321,7 @@ export default function AdminProductsPage() {
             loading={loading}
             emptyMessage="Không có sản phẩm nào phù hợp"
             renderCard={(r) => (
-              <div key={r.id} className="rounded-xl border border-neutral-200 bg-white p-4">
+              <div key={r.id} className="rounded-xl border border-ink-200 bg-white p-4">
                 <div className="flex items-start gap-3">
                   <img
                     src={r.images?.[0]?.url || PLACEHOLDER_IMAGES.product}
@@ -329,14 +329,14 @@ export default function AdminProductsPage() {
                     className="h-14 w-14 rounded-lg object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-neutral-900">{r.name}</p>
-                    <p className="text-xs text-neutral-500">{r.brand}</p>
+                    <p className="font-semibold text-ink-900">{r.name}</p>
+                    <p className="text-xs text-ink-500">{r.brand}</p>
                   </div>
                   <Badge color={r.stock <= LOW_STOCK_THRESHOLD ? 'danger' : 'success'}>
                     {r.stock}
                   </Badge>
                 </div>
-                <p className="mt-2 font-bold text-primary-600">
+                <p className="mt-2 font-bold text-brand-600">
                   {formatPrice(r.salePrice ?? r.price)}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">

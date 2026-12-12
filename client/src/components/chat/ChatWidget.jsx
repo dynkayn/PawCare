@@ -129,7 +129,7 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Đóng khung chat' : 'Mở khung chat PawCare'}
-        className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary-500 text-white shadow-lg transition hover:bg-primary-600 md:bottom-6 md:right-6"
+        className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-white shadow-lg transition hover:bg-brand-600 md:bottom-6 md:right-6"
       >
         {open ? (
           <X className="h-6 w-6" aria-hidden="true" />
@@ -139,8 +139,8 @@ export default function ChatWidget() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-0 z-40 flex flex-col bg-white md:inset-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl md:border md:border-neutral-200 md:shadow-xl">
-          <div className="flex items-center gap-3 border-b border-neutral-200 bg-primary-500 px-4 py-3 text-white">
+        <div className="fixed inset-x-0 bottom-0 top-0 z-40 flex flex-col bg-white md:inset-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl md:border md:border-ink-200 md:shadow-xl">
+          <div className="flex items-center gap-3 border-b border-ink-200 bg-brand-500 px-4 py-3 text-white">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
             </span>
@@ -170,10 +170,10 @@ export default function ChatWidget() {
 
           {!minimized && (
             <>
-              <div ref={bodyRef} className="flex-1 space-y-3 overflow-y-auto bg-neutral-50 p-3">
+              <div ref={bodyRef} className="flex-1 space-y-3 overflow-y-auto bg-ink-50 p-3">
                 {messages.length === 0 && (
                   <div className="rounded-lg bg-white p-3 shadow-sm">
-                    <p className="text-sm text-neutral-700">
+                    <p className="text-sm text-ink-700">
                       Xin chào! Mình là trợ lý ảo của PawCare. Bạn có thể hỏi mình về bảng giá, giờ mở
                       cửa, đặt lịch hoặc gợi ý sản phẩm nhé!
                     </p>
@@ -183,7 +183,7 @@ export default function ChatWidget() {
                           key={item}
                           type="button"
                           onClick={() => handleSend(item)}
-                          className="rounded-full border border-primary-300 bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700 transition hover:bg-primary-100"
+                          className="rounded-full border border-brand-300 bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 transition hover:bg-brand-100"
                         >
                           {item}
                         </button>
@@ -200,8 +200,8 @@ export default function ChatWidget() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm ${
                         msg.role === 'user'
-                          ? 'rounded-br-sm bg-primary-500 text-white'
-                          : 'rounded-bl-sm bg-white text-neutral-800'
+                          ? 'rounded-br-sm bg-brand-500 text-white'
+                          : 'rounded-bl-sm bg-white text-ink-800'
                       }`}
                     >
                       {msg.content && <p className="whitespace-pre-line">{msg.content}</p>}
@@ -209,7 +209,7 @@ export default function ChatWidget() {
                         <ChatBlocks blocks={msg.blocks} onAction={handleSend} />
                       )}
                     </div>
-                    <span className="mt-1 px-1 text-[10px] text-neutral-400">
+                    <span className="mt-1 px-1 text-[10px] text-ink-400">
                       {formatTime(msg.time)}
                     </span>
                   </div>
@@ -220,7 +220,7 @@ export default function ChatWidget() {
                     {[0, 1, 2].map((i) => (
                       <span
                         key={i}
-                        className="h-2 w-2 animate-typing-bounce rounded-full bg-neutral-400"
+                        className="h-2 w-2 animate-typing-bounce rounded-full bg-ink-400"
                         style={{ animationDelay: `${i * 0.15}s` }}
                       />
                     ))}
@@ -252,7 +252,7 @@ export default function ChatWidget() {
                 )}
               </div>
 
-              <div className="border-t border-neutral-200 bg-white p-3">
+              <div className="border-t border-ink-200 bg-white p-3">
                 <div className="flex items-end gap-2">
                   <textarea
                     ref={inputRef}
@@ -263,19 +263,19 @@ export default function ChatWidget() {
                     onKeyDown={handleKeyDown}
                     placeholder="Nhập tin nhắn..."
                     aria-label="Nội dung tin nhắn"
-                    className="max-h-28 min-h-[42px] flex-1 resize-none rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                    className="max-h-28 min-h-[42px] flex-1 resize-none rounded-lg border border-ink-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                   <button
                     type="button"
                     onClick={() => handleSend()}
                     disabled={!input.trim() || typing}
                     aria-label="Gửi tin nhắn"
-                    className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg bg-primary-500 text-white transition hover:bg-primary-600 disabled:opacity-40"
+                    className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-40"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-                <div className="mt-1.5 flex items-center justify-between text-[11px] text-neutral-400">
+                <div className="mt-1.5 flex items-center justify-between text-[11px] text-ink-400">
                   <span>Enter để gửi, Shift+Enter để xuống dòng</span>
                   <span className={input.length > CHAT_MAX_LENGTH - 50 ? 'text-amber-600' : ''}>
                     {input.length}/{CHAT_MAX_LENGTH}

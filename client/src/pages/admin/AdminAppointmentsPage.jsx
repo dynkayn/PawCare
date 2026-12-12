@@ -118,7 +118,7 @@ export default function AdminAppointmentsPage() {
     {
       key: 'id',
       title: 'Mã',
-      render: (r) => <span className="font-mono text-xs text-neutral-500">{r.id}</span>,
+      render: (r) => <span className="font-mono text-xs text-ink-500">{r.id}</span>,
     },
     { key: 'customerName', title: 'Khách hàng' },
     { key: 'petName', title: 'Thú cưng' },
@@ -127,7 +127,7 @@ export default function AdminAppointmentsPage() {
     {
       key: 'totalPrice',
       title: 'Giá',
-      render: (r) => <span className="font-semibold text-primary-600">{formatPrice(r.totalPrice)}</span>,
+      render: (r) => <span className="font-semibold text-brand-600">{formatPrice(r.totalPrice)}</span>,
     },
     {
       key: 'status',
@@ -173,15 +173,15 @@ export default function AdminAppointmentsPage() {
       </Helmet>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Quản lý lịch hẹn</h1>
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Quản lý lịch hẹn</h1>
         <div className="ml-auto flex gap-2">
-          <div className="flex rounded-lg border border-neutral-200 bg-white p-0.5">
+          <div className="flex rounded-lg border border-ink-200 bg-white p-0.5">
             <button
               type="button"
               onClick={() => setView('list')}
               aria-label="Chế độ danh sách"
               className={`rounded-md p-1.5 transition ${
-                view === 'list' ? 'bg-primary-500 text-white' : 'text-neutral-500'
+                view === 'list' ? 'bg-brand-500 text-white' : 'text-ink-500'
               }`}
             >
               <List className="h-4 w-4" aria-hidden="true" />
@@ -191,7 +191,7 @@ export default function AdminAppointmentsPage() {
               onClick={() => setView('grid')}
               aria-label="Chế độ lịch tuần"
               className={`rounded-md p-1.5 transition ${
-                view === 'grid' ? 'bg-primary-500 text-white' : 'text-neutral-500'
+                view === 'grid' ? 'bg-brand-500 text-white' : 'text-ink-500'
               }`}
             >
               <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -253,17 +253,17 @@ export default function AdminAppointmentsPage() {
             renderCard={(r) => {
               const info = APPOINTMENT_STATUS[r.status] || APPOINTMENT_STATUS.pending
               return (
-                <div key={r.id} className="rounded-xl border border-neutral-200 bg-white p-4">
+                <div key={r.id} className="rounded-xl border border-ink-200 bg-white p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-sm font-bold text-neutral-900">{r.serviceName}</p>
-                      <p className="text-xs text-neutral-500">{r.customerName}</p>
+                      <p className="text-sm font-bold text-ink-900">{r.serviceName}</p>
+                      <p className="text-xs text-ink-500">{r.customerName}</p>
                     </div>
                     <Badge color={info.color}>{info.label}</Badge>
                   </div>
-                  <p className="mt-2 text-xs text-neutral-600">
+                  <p className="mt-2 text-xs text-ink-600">
                     {r.petName} · {formatDateTime(r.startTime)} ·{' '}
-                    <span className="font-bold text-primary-600">{formatPrice(r.totalPrice)}</span>
+                    <span className="font-bold text-brand-600">{formatPrice(r.totalPrice)}</span>
                   </p>
                   <div className="mt-3 flex gap-1.5">
                     {r.status === 'pending' && (
@@ -287,7 +287,7 @@ export default function AdminAppointmentsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b border-neutral-200 text-xs uppercase text-neutral-500">
+              <thead className="border-b border-ink-200 text-xs uppercase text-ink-500">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-semibold">Giờ</th>
                   {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((day) => (
@@ -297,12 +297,12 @@ export default function AdminAppointmentsPage() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100">
+              <tbody className="divide-y divide-ink-100">
                 {Array.from({ length: 10 }, (_, i) => {
                   const hour = `${String(8 + i).padStart(2, '0')}:00`
                   return (
                     <tr key={hour}>
-                      <td className="px-3 py-2 text-xs font-medium text-neutral-500">{hour}</td>
+                      <td className="px-3 py-2 text-xs font-medium text-ink-500">{hour}</td>
                       {Array.from({ length: 7 }, (_, d) => {
                         const row = rows[d]
                         return (
@@ -311,7 +311,7 @@ export default function AdminAppointmentsPage() {
                               <button
                                 type="button"
                                 onClick={() => setDetail(row)}
-                                className="w-full rounded-md bg-primary-50 px-2 py-1.5 text-left text-[11px] text-primary-800 transition hover:bg-primary-100"
+                                className="w-full rounded-md bg-brand-50 px-2 py-1.5 text-left text-[11px] text-brand-800 transition hover:bg-brand-100"
                               >
                                 <span className="block font-semibold">{row.petName}</span>
                                 <span className="block truncate">{row.serviceName}</span>
@@ -374,9 +374,9 @@ export default function AdminAppointmentsPage() {
               ['Giá', formatPrice(detail.totalPrice)],
               ['Ghi chú', detail.note || 'Không có'],
             ].map(([label, value]) => (
-              <div key={label} className="flex justify-between gap-4 border-b border-neutral-100 pb-2">
-                <dt className="shrink-0 text-neutral-500">{label}</dt>
-                <dd className="text-right font-medium text-neutral-900">{value}</dd>
+              <div key={label} className="flex justify-between gap-4 border-b border-ink-100 pb-2">
+                <dt className="shrink-0 text-ink-500">{label}</dt>
+                <dd className="text-right font-medium text-ink-900">{value}</dd>
               </div>
             ))}
           </dl>

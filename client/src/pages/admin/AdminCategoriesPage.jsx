@@ -90,7 +90,7 @@ export default function AdminCategoriesPage() {
       </Helmet>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Quản lý danh mục</h1>
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Quản lý danh mục</h1>
         <Button className="ml-auto" onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
           Thêm danh mục
@@ -101,22 +101,22 @@ export default function AdminCategoriesPage() {
         {error ? (
           <div className="py-10 text-center text-sm text-red-600">{error}</div>
         ) : loading ? (
-          <div className="py-10 text-center text-sm text-neutral-500">Đang tải dữ liệu...</div>
+          <div className="py-10 text-center text-sm text-ink-500">Đang tải dữ liệu...</div>
         ) : rows.length === 0 ? (
-          <div className="py-10 text-center text-sm text-neutral-500">Chưa có danh mục nào</div>
+          <div className="py-10 text-center text-sm text-ink-500">Chưa có danh mục nào</div>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((category) => (
               <li
                 key={category.id}
-                className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-4"
+                className="flex items-center gap-3 rounded-xl border border-ink-200 bg-white p-4"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
                   <FolderTree className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-neutral-900">{category.name}</p>
-                  <p className="truncate text-xs text-neutral-500">/{category.slug}</p>
+                  <p className="truncate font-semibold text-ink-900">{category.name}</p>
+                  <p className="truncate text-xs text-ink-500">/{category.slug}</p>
                 </div>
                 <Badge color={category.productCount > 0 ? 'info' : 'neutral'}>
                   {category.productCount} SP

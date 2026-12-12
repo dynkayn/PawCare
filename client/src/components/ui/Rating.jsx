@@ -8,13 +8,13 @@ export default function Rating({ value = 5, count, size = 16, showValue = false 
           <Star
             key={i}
             style={{ width: size, height: size }}
-            className={i < value ? 'fill-amber-400 text-amber-400' : 'text-neutral-300'}
+            className={i < value ? 'fill-amber-400 text-amber-400' : 'text-ink-300'}
             aria-hidden="true"
           />
         ))}
       </div>
-      {showValue && <span className="text-xs font-medium text-neutral-700">{value}.0</span>}
-      {count != null && <span className="text-xs text-neutral-500">({count} đánh giá)</span>}
+      {showValue && <span className="text-xs font-medium text-ink-700">{value}.0</span>}
+      {count != null && <span className="text-xs text-ink-500">({count} đánh giá)</span>}
     </div>
   )
 }

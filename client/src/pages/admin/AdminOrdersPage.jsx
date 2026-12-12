@@ -63,15 +63,15 @@ export default function AdminOrdersPage() {
     {
       key: 'id',
       title: 'Mã đơn',
-      render: (r) => <span className="font-mono text-xs text-neutral-500">{r.id}</span>,
+      render: (r) => <span className="font-mono text-xs text-ink-500">{r.id}</span>,
     },
     {
       key: 'customer',
       title: 'Khách hàng',
       render: (r) => (
         <div>
-          <p className="font-semibold text-neutral-900">{r.name || 'Khách vãng lai'}</p>
-          <p className="text-xs text-neutral-500">{r.phone}</p>
+          <p className="font-semibold text-ink-900">{r.name || 'Khách vãng lai'}</p>
+          <p className="text-xs text-ink-500">{r.phone}</p>
         </div>
       ),
     },
@@ -84,7 +84,7 @@ export default function AdminOrdersPage() {
       key: 'totalPrice',
       title: 'Tổng tiền',
       render: (r) => (
-        <span className="font-semibold text-primary-600">{formatPrice(r.totalPrice)}</span>
+        <span className="font-semibold text-brand-600">{formatPrice(r.totalPrice)}</span>
       ),
     },
     {
@@ -144,7 +144,7 @@ export default function AdminOrdersPage() {
       </Helmet>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Quản lý đơn hàng</h1>
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Quản lý đơn hàng</h1>
       </div>
 
       <div className="card mt-5 p-4">
@@ -183,15 +183,15 @@ export default function AdminOrdersPage() {
             renderCard={(r) => {
               const info = ORDER_STATUS[r.status] || ORDER_STATUS.pending
               return (
-                <div key={r.id} className="rounded-xl border border-neutral-200 bg-white p-4">
+                <div key={r.id} className="rounded-xl border border-ink-200 bg-white p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-sm font-bold text-neutral-900">{r.name}</p>
-                      <p className="text-xs text-neutral-500">{formatDateTime(r.createdAt)}</p>
+                      <p className="text-sm font-bold text-ink-900">{r.name}</p>
+                      <p className="text-xs text-ink-500">{formatDateTime(r.createdAt)}</p>
                     </div>
                     <Badge color={info.color}>{info.label}</Badge>
                   </div>
-                  <p className="mt-2 text-sm font-bold text-primary-600">
+                  <p className="mt-2 text-sm font-bold text-brand-600">
                     {formatPrice(r.totalPrice)}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -271,15 +271,15 @@ export default function AdminOrdersPage() {
                 ['Ngày đặt', formatDateTime(detail.createdAt)],
                 ['Ghi chú', detail.note || 'Không có'],
               ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 border-b border-neutral-100 pb-2">
-                  <dt className="shrink-0 text-neutral-500">{label}</dt>
-                  <dd className="text-right font-medium text-neutral-900">{value}</dd>
+                <div key={label} className="flex justify-between gap-4 border-b border-ink-100 pb-2">
+                  <dt className="shrink-0 text-ink-500">{label}</dt>
+                  <dd className="text-right font-medium text-ink-900">{value}</dd>
                 </div>
               ))}
             </dl>
 
             <div>
-              <p className="mb-2 flex items-center gap-2 font-semibold text-neutral-900">
+              <p className="mb-2 flex items-center gap-2 font-semibold text-ink-900">
                 <Package className="h-4 w-4" aria-hidden="true" />
                 Sản phẩm ({detail.items?.length || 0})
               </p>
@@ -287,12 +287,12 @@ export default function AdminOrdersPage() {
                 {(detail.items || []).map((item) => (
                   <li
                     key={item.productId}
-                    className="flex items-center justify-between gap-3 rounded-lg bg-neutral-50 px-3 py-2"
+                    className="flex items-center justify-between gap-3 rounded-lg bg-ink-50 px-3 py-2"
                   >
-                    <span className="text-neutral-700">
+                    <span className="text-ink-700">
                       {item.name} x{item.qty}
                     </span>
-                    <span className="font-semibold text-neutral-900">
+                    <span className="font-semibold text-ink-900">
                       {formatPrice(item.price * item.qty)}
                     </span>
                   </li>
@@ -300,9 +300,9 @@ export default function AdminOrdersPage() {
               </ul>
             </div>
 
-            <div className="flex items-center justify-between rounded-lg bg-primary-50 px-4 py-3">
-              <span className="font-semibold text-neutral-800">Tổng cộng</span>
-              <span className="text-lg font-extrabold text-primary-600">
+            <div className="flex items-center justify-between rounded-lg bg-brand-50 px-4 py-3">
+              <span className="font-semibold text-ink-800">Tổng cộng</span>
+              <span className="text-lg font-extrabold text-brand-600">
                 {formatPrice(detail.totalPrice)}
               </span>
             </div>

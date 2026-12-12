@@ -70,12 +70,12 @@ export default function AdminSettingsPage() {
         <title>Cài đặt cửa hàng - PawCare Admin</title>
       </Helmet>
 
-      <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Cài đặt cửa hàng</h1>
+      <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Cài đặt cửa hàng</h1>
 
       {error ? (
         <div className="card mt-5 p-5 text-sm text-red-600">{error}</div>
       ) : loading ? (
-        <div className="card mt-5 p-5 text-sm text-neutral-500">Đang tải cài đặt...</div>
+        <div className="card mt-5 p-5 text-sm text-ink-500">Đang tải cài đặt...</div>
       ) : (
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -83,8 +83,8 @@ export default function AdminSettingsPage() {
           noValidate
         >
           <section className="card p-5">
-            <h2 className="mb-4 flex items-center gap-2 font-bold text-neutral-900">
-              <Store className="h-5 w-5 text-primary-500" aria-hidden="true" />
+            <h2 className="mb-4 flex items-center gap-2 font-bold text-ink-900">
+              <Store className="h-5 w-5 text-brand-500" aria-hidden="true" />
               Thông tin cửa hàng
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -115,8 +115,8 @@ export default function AdminSettingsPage() {
           </section>
 
           <section className="card p-5">
-            <h2 className="mb-4 flex items-center gap-2 font-bold text-neutral-900">
-              <Clock className="h-5 w-5 text-secondary-600" aria-hidden="true" />
+            <h2 className="mb-4 flex items-center gap-2 font-bold text-ink-900">
+              <Clock className="h-5 w-5 text-mint-600" aria-hidden="true" />
               Giờ làm việc &amp; khung giờ
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -153,20 +153,20 @@ export default function AdminSettingsPage() {
           </section>
 
           <section className="card p-5">
-            <h2 className="mb-4 flex items-center gap-2 font-bold text-neutral-900">
-              <Users className="h-5 w-5 text-primary-500" aria-hidden="true" />
+            <h2 className="mb-4 flex items-center gap-2 font-bold text-ink-900">
+              <Users className="h-5 w-5 text-brand-500" aria-hidden="true" />
               Phân quyền tài khoản quản trị
             </h2>
-            <p className="text-sm text-neutral-600">
+            <p className="text-sm text-ink-600">
               Tài khoản quản trị mẫu: <span className="font-semibold">admin@pawcare.vn</span> /{' '}
               <span className="font-semibold">admin123</span>. Có thể thêm tài khoản quản trị qua
-              API thật khi chuyển sang <code className="rounded bg-neutral-100 px-1">VITE_USE_MOCK=false</code>.
+              API thật khi chuyển sang <code className="rounded bg-ink-100 px-1">VITE_USE_MOCK=false</code>.
             </p>
           </section>
 
           <section className="card border-red-200 p-5">
-            <h2 className="mb-2 font-bold text-neutral-900">Đặt lại dữ liệu mẫu</h2>
-            <p className="mb-4 text-sm text-neutral-600">
+            <h2 className="mb-2 font-bold text-ink-900">Đặt lại dữ liệu mẫu</h2>
+            <p className="mb-4 text-sm text-ink-600">
               Khôi phục toàn bộ dịch vụ, sản phẩm, lịch hẹn và đơn hàng về trạng thái ban đầu. Dùng khi
               demo và muốn lấy lại dữ liệu sạch.
             </p>

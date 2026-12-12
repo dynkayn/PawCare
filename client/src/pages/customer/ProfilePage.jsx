@@ -58,15 +58,15 @@ export default function ProfilePage() {
       </Helmet>
 
       <div className="container-page py-8 md:py-12">
-        <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">Hồ sơ cá nhân</h1>
-        <p className="mt-1.5 text-sm text-neutral-600">
+        <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Hồ sơ cá nhân</h1>
+        <p className="mt-1.5 text-sm text-ink-600">
           Cập nhật thông tin liên hệ và mật khẩu của bạn.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <section className="card p-5 md:p-6">
-            <h2 className="flex items-center gap-2 text-base font-bold text-neutral-900">
-              <User className="h-4 w-4 text-primary-600" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <User className="h-4 w-4 text-brand-600" aria-hidden="true" />
               Thông tin cá nhân
             </h2>
             <form
@@ -99,8 +99,8 @@ export default function ProfilePage() {
           </section>
 
           <section className="card p-5 md:p-6">
-            <h2 className="flex items-center gap-2 text-base font-bold text-neutral-900">
-              <KeyRound className="h-4 w-4 text-primary-600" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
+              <KeyRound className="h-4 w-4 text-brand-600" aria-hidden="true" />
               Đổi mật khẩu
             </h2>
             <form

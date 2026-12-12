@@ -13,11 +13,11 @@ export default function ForbiddenPage() {
 
       <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
         <ShieldAlert className="h-16 w-16 text-amber-400" aria-hidden="true" />
-        <p className="mt-5 text-6xl font-extrabold text-primary-500">403</p>
-        <h1 className="mt-3 text-xl font-bold text-neutral-900 md:text-2xl">
+        <p className="mt-5 text-6xl font-extrabold text-brand-500">403</p>
+        <h1 className="mt-3 text-xl font-bold text-ink-900 md:text-2xl">
           Bạn không có quyền truy cập trang này
         </h1>
-        <p className="mt-2 max-w-md text-sm text-neutral-600">
+        <p className="mt-2 max-w-md text-sm text-ink-600">
           Khu vực quản trị chỉ dành cho quản lý viên PawCare. Nếu bạn cần hỗ trợ, hãy liên hệ với
           chúng tôi.
         </p>

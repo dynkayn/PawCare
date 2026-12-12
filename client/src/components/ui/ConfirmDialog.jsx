@@ -29,7 +29,7 @@ export default function ConfirmDialog({
         </>
       }
     >
-      <p className="text-sm text-neutral-600">{message}</p>
+      <p className="text-sm text-ink-600">{message}</p>
     </Modal>
   )
 }

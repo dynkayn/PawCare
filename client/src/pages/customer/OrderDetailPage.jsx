@@ -47,7 +47,7 @@ export default function OrderDetailPage() {
       <div className="container-page py-8 md:py-12">
         <Link
           to={ROUTES.orders}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 transition hover:text-primary-600"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-600 transition hover:text-brand-600"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Quay lại danh sách đơn hàng
@@ -66,10 +66,10 @@ export default function OrderDetailPage() {
               <article className="card p-4 md:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h1 className="text-lg font-extrabold text-neutral-900 md:text-xl">
+                    <h1 className="text-lg font-extrabold text-ink-900 md:text-xl">
                       Đơn #{order?.id}
                     </h1>
-                    <p className="mt-1 text-xs text-neutral-500">
+                    <p className="mt-1 text-xs text-ink-500">
                       Đặt lúc {formatDateTime(order?.createdAt)}
                     </p>
                   </div>
@@ -89,12 +89,12 @@ export default function OrderDetailPage() {
                           <div className="min-w-0 flex-1">
                             <span
                               className={`block h-1.5 rounded ${
-                                reached ? 'bg-secondary-600' : 'bg-neutral-200'
+                                reached ? 'bg-mint-600' : 'bg-ink-200'
                               }`}
                             />
                             <span
                               className={`mt-1.5 block truncate text-[11px] ${
-                                reached ? 'font-medium text-secondary-700' : 'text-neutral-400'
+                                reached ? 'font-medium text-mint-700' : 'text-ink-400'
                               }`}
                             >
                               {info.label}
@@ -108,20 +108,20 @@ export default function OrderDetailPage() {
               </article>
 
               <article className="card p-4 md:p-6">
-                <h2 className="text-base font-bold text-neutral-900">Sản phẩm trong đơn</h2>
-                <ul className="mt-4 divide-y divide-neutral-100">
+                <h2 className="text-base font-bold text-ink-900">Sản phẩm trong đơn</h2>
+                <ul className="mt-4 divide-y divide-ink-100">
                   {order?.items?.map((item, index) => (
                     <li key={`${item.productId}-${index}`} className="flex gap-3 py-3 text-sm">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-400">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-400">
                         <Package className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-neutral-800">{item.name}</p>
-                        <p className="text-xs text-neutral-500">
+                        <p className="truncate font-medium text-ink-800">{item.name}</p>
+                        <p className="text-xs text-ink-500">
                           {formatPrice(item.price)} × {item.qty}
                         </p>
                       </div>
-                      <span className="font-semibold text-neutral-800">
+                      <span className="font-semibold text-ink-800">
                         {formatPrice(item.price * item.qty)}
                       </span>
                     </li>
@@ -132,8 +132,8 @@ export default function OrderDetailPage() {
 
             <aside className="space-y-6">
               <article className="card p-4 md:p-5">
-                <h2 className="text-base font-bold text-neutral-900">Địa chỉ nhận hàng</h2>
-                <ul className="mt-3 space-y-2 text-sm text-neutral-600">
+                <h2 className="text-base font-bold text-ink-900">Địa chỉ nhận hàng</h2>
+                <ul className="mt-3 space-y-2 text-sm text-ink-600">
                   <li className="flex items-start gap-2">
                     <User className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     {order?.name}
@@ -156,14 +156,14 @@ export default function OrderDetailPage() {
               </article>
 
               <article className="card p-4 md:p-5">
-                <h2 className="text-base font-bold text-neutral-900">Thanh toán</h2>
-                <div className="mt-3 flex items-center gap-2 text-sm text-neutral-600">
+                <h2 className="text-base font-bold text-ink-900">Thanh toán</h2>
+                <div className="mt-3 flex items-center gap-2 text-sm text-ink-600">
                   <CreditCard className="h-4 w-4" aria-hidden="true" />
                   Thanh toán khi nhận hàng (COD)
                 </div>
-                <div className="mt-4 flex items-baseline justify-between border-t border-neutral-100 pt-4">
-                  <span className="text-sm text-neutral-600">Tổng cộng</span>
-                  <span className="text-xl font-extrabold text-primary-600">
+                <div className="mt-4 flex items-baseline justify-between border-t border-ink-100 pt-4">
+                  <span className="text-sm text-ink-600">Tổng cộng</span>
+                  <span className="text-xl font-extrabold text-brand-600">
                     {formatPrice(order?.totalPrice || 0)}
                   </span>
                 </div>

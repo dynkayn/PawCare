@@ -26,7 +26,7 @@ export default function CartPage() {
             { label: 'Giỏ hàng' },
           ]}
         />
-        <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">Giỏ hàng</h1>
+        <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Giỏ hàng</h1>
 
         {items.length === 0 ? (
           <div className="mt-8">
@@ -58,12 +58,12 @@ export default function CartPage() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <Link
                       to={`/san-pham/${item.product.slug}`}
-                      className="text-sm font-semibold text-neutral-800 hover:text-primary-600"
+                      className="text-sm font-semibold text-ink-800 hover:text-brand-600"
                     >
                       {item.product.name}
                     </Link>
-                    <p className="mt-0.5 text-xs text-neutral-500">{item.product.brand}</p>
-                    <p className="mt-1 text-sm font-bold text-primary-600">
+                    <p className="mt-0.5 text-xs text-ink-500">{item.product.brand}</p>
+                    <p className="mt-1 text-sm font-bold text-brand-600">
                       {formatPrice(item.product.salePrice ?? item.product.price)}
                     </p>
                     <div className="mt-auto flex items-center gap-3 pt-2">
@@ -90,19 +90,19 @@ export default function CartPage() {
             </div>
 
             <aside className="card h-fit p-5 lg:sticky lg:top-24">
-              <h2 className="text-base font-bold text-neutral-900">Tóm tắt đơn hàng</h2>
+              <h2 className="text-base font-bold text-ink-900">Tóm tắt đơn hàng</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-neutral-600">Số lượng sản phẩm</dt>
-                  <dd className="font-medium text-neutral-800">{totalQuantity}</dd>
+                  <dt className="text-ink-600">Số lượng sản phẩm</dt>
+                  <dd className="font-medium text-ink-800">{totalQuantity}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-neutral-600">Phí vận chuyển</dt>
-                  <dd className="font-medium text-neutral-800">Miễn phí</dd>
+                  <dt className="text-ink-600">Phí vận chuyển</dt>
+                  <dd className="font-medium text-ink-800">Miễn phí</dd>
                 </div>
-                <div className="flex justify-between border-t border-neutral-200 pt-3">
-                  <dt className="font-semibold text-neutral-800">Tổng cộng</dt>
-                  <dd className="text-lg font-extrabold text-primary-600">{formatPrice(totalPrice)}</dd>
+                <div className="flex justify-between border-t border-ink-200 pt-3">
+                  <dt className="font-semibold text-ink-800">Tổng cộng</dt>
+                  <dd className="text-lg font-extrabold text-brand-600">{formatPrice(totalPrice)}</dd>
                 </div>
               </dl>
               <Link to={ROUTES.checkout} className="mt-5 block">

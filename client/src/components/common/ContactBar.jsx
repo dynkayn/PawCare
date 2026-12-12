@@ -17,16 +17,16 @@ export default function ContactBar() {
   const phoneHref = `tel:${String(settings.phone || '').replace(/\s/g, '')}`
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 shadow-[0_-2px_8px_rgba(15,23,42,0.06)] backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-200 bg-white/95 shadow-[0_-2px_8px_rgba(15,23,42,0.06)] backdrop-blur md:hidden">
       <div className="grid grid-cols-5">
         {ACTIONS.map((action) => {
           const Icon = action.icon
           const className =
-            'flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium text-neutral-600 transition active:bg-neutral-100'
+            'flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium text-ink-600 transition active:bg-ink-100'
           if (action.to) {
             return (
               <Link key={action.key} to={action.to} className={className}>
-                <Icon className="h-5 w-5 text-primary-600" aria-hidden="true" />
+                <Icon className="h-5 w-5 text-brand-600" aria-hidden="true" />
                 {action.label}
               </Link>
             )
@@ -41,9 +41,9 @@ export default function ContactBar() {
               className={className}
             >
               {action.social ? (
-                <SocialIcon name={action.social} className="h-5 w-5 text-primary-600" />
+                <SocialIcon name={action.social} className="h-5 w-5 text-brand-600" />
               ) : (
-                <Icon className="h-5 w-5 text-primary-600" aria-hidden="true" />
+                <Icon className="h-5 w-5 text-brand-600" aria-hidden="true" />
               )}
               {action.label}
             </a>

@@ -29,15 +29,15 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-neutral-900">Chọn ngày và giờ</h2>
-      <p className="mt-1 text-sm text-neutral-600">
+      <h2 className="text-lg font-bold text-ink-900">Chọn ngày và giờ</h2>
+      <p className="mt-1 text-sm text-ink-600">
         Chọn ngày bạn muốn đưa bé đến PawCare, sau đó chọn khung giờ còn trống.
       </p>
 
       <div className="mt-6">
         <div className="flex items-center justify-between">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-neutral-800">
-            <CalendarDays className="h-4 w-4 text-primary-600" aria-hidden="true" />
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-800">
+            <CalendarDays className="h-4 w-4 text-brand-600" aria-hidden="true" />
             Chọn ngày
           </h3>
           <div className="flex gap-1">
@@ -46,7 +46,7 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
               onClick={() => setMonthOffset((v) => v + 1)}
               disabled={monthOffset >= 2}
               aria-label="Tuần sau"
-              className="rounded-lg p-1.5 text-neutral-500 transition hover:bg-neutral-100 disabled:opacity-40"
+              className="rounded-lg p-1.5 text-ink-500 transition hover:bg-ink-100 disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -64,8 +64,8 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
                 aria-label={`Ngày ${day.weekday}`}
                 className={`rounded-xl border px-1 py-2.5 text-center transition ${
                   isSelected
-                    ? 'border-primary-500 bg-primary-500 text-white'
-                    : 'border-neutral-200 bg-white text-neutral-700 hover:border-primary-300'
+                    ? 'border-brand-500 bg-brand-500 text-white'
+                    : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
                 }`}
               >
                 <span className="block text-[11px] uppercase opacity-70">{day.label.slice(0, 3)}</span>
@@ -77,24 +77,24 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
       </div>
 
       <div className="mt-8">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-neutral-800">
-          <Clock className="h-4 w-4 text-primary-600" aria-hidden="true" />
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-800">
+          <Clock className="h-4 w-4 text-brand-600" aria-hidden="true" />
           Chọn khung giờ
           {date && (
-            <span className="font-normal text-neutral-500">
+            <span className="font-normal text-ink-500">
               ({new Date(`${date}T00:00:00`).toLocaleDateString('vi-VN')})
             </span>
           )}
         </h3>
 
         {!date ? (
-          <p className="mt-4 rounded-lg bg-neutral-100 px-4 py-6 text-center text-sm text-neutral-500">
+          <p className="mt-4 rounded-lg bg-ink-100 px-4 py-6 text-center text-sm text-ink-500">
             Vui lòng chọn ngày trước để xem các khung giờ còn trống.
           </p>
         ) : loading ? (
           <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6">
             {[...Array(12)].map((_, i) => (
-              <div key={i} className="h-10 animate-pulse rounded-lg bg-neutral-200" />
+              <div key={i} className="h-10 animate-pulse rounded-lg bg-ink-200" />
             ))}
           </div>
         ) : error ? (
@@ -122,10 +122,10 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
                   disabled={!slot.available}
                   className={`rounded-lg border px-2 py-2.5 text-sm font-medium transition ${
                     isSelected
-                      ? 'border-primary-500 bg-primary-500 text-white'
+                      ? 'border-brand-500 bg-brand-500 text-white'
                       : slot.available
-                        ? 'border-neutral-200 bg-white text-neutral-700 hover:border-primary-400 hover:text-primary-600'
-                        : 'cursor-not-allowed border-neutral-100 bg-neutral-100 text-neutral-400 line-through'
+                        ? 'border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-brand-600'
+                        : 'cursor-not-allowed border-ink-100 bg-ink-100 text-ink-400 line-through'
                   }`}
                 >
                   {slot.time}

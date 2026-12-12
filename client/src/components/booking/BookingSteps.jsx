@@ -21,10 +21,10 @@ export default function BookingSteps({ current }) {
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition ${
                   isDone
-                    ? 'bg-secondary-600 text-white'
+                    ? 'bg-mint-600 text-white'
                     : isActive
-                      ? 'bg-primary-500 text-white'
-                      : 'bg-neutral-200 text-neutral-500'
+                      ? 'bg-brand-500 text-white'
+                      : 'bg-ink-200 text-ink-500'
                 }`}
                 aria-current={isActive ? 'step' : undefined}
               >
@@ -32,7 +32,7 @@ export default function BookingSteps({ current }) {
               </span>
               <span
                 className={`hidden whitespace-nowrap text-sm font-medium sm:inline ${
-                  isActive ? 'text-primary-600' : 'text-neutral-500'
+                  isActive ? 'text-brand-600' : 'text-ink-500'
                 }`}
               >
                 {step.label}
@@ -41,7 +41,7 @@ export default function BookingSteps({ current }) {
             {index < STEPS.length - 1 && (
               <span
                 className={`h-0.5 flex-1 rounded ${
-                  isDone ? 'bg-secondary-600' : 'bg-neutral-200'
+                  isDone ? 'bg-mint-600' : 'bg-ink-200'
                 }`}
                 aria-hidden="true"
               />

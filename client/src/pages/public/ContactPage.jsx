@@ -51,7 +51,7 @@ export default function ContactPage() {
         />
       </Helmet>
 
-      <div className="border-b border-neutral-200 bg-white">
+      <div className="border-b border-ink-200 bg-white">
         <div className="container-page py-8 md:py-12">
           <SectionTitle
             title="Liên hệ với PawCare"
@@ -67,17 +67,17 @@ export default function ContactPage() {
               const Icon = item.icon
               return (
                 <div key={item.label} className="card flex items-start gap-4 p-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h2 className="text-sm font-semibold text-neutral-900">{item.label}</h2>
-                    <p className="mt-0.5 text-sm text-neutral-600">{item.value}</p>
+                    <h2 className="text-sm font-semibold text-ink-900">{item.label}</h2>
+                    <p className="mt-0.5 text-sm text-ink-600">{item.value}</p>
                   </div>
                 </div>
               )
             })}
-            <div className="overflow-hidden rounded-xl border border-neutral-200">
+            <div className="overflow-hidden rounded-xl border border-ink-200">
               <iframe
                 src={MAP_SRC}
                 title="Bản đồ vị trí PawCare"
@@ -89,7 +89,7 @@ export default function ContactPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="card h-fit p-5 md:p-6">
-            <h2 className="text-lg font-bold text-neutral-900">Gửi tin nhắn cho chúng tôi</h2>
+            <h2 className="text-lg font-bold text-ink-900">Gửi tin nhắn cho chúng tôi</h2>
             <div className="mt-5 space-y-4">
               <Input
                 label="Họ và tên"

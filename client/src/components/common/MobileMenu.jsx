@@ -17,7 +17,7 @@ export default function MobileMenu({ open, onClose }) {
   const { settings } = useSettings()
 
   const linkClass =
-    'block border-b border-neutral-100 py-3 text-base font-medium text-neutral-800 transition hover:text-primary-600'
+    'block border-b border-ink-100 py-3 text-base font-medium text-ink-800 transition hover:text-brand-600'
 
   return (
     <Drawer open={open} onClose={onClose} title="Menu" side="left">
@@ -28,13 +28,13 @@ export default function MobileMenu({ open, onClose }) {
           </Link>
         ))}
 
-        <p className="mt-4 text-xs font-semibold uppercase text-neutral-400">Danh mục sản phẩm</p>
+        <p className="mt-4 text-xs font-semibold uppercase text-ink-400">Danh mục sản phẩm</p>
         {CATEGORY_SLUGS.map((cat) => (
           <Link
             key={cat.slug}
             to={`${ROUTES.products}?category=${cat.slug}`}
             onClick={onClose}
-            className="block border-b border-neutral-100 py-2.5 text-sm text-neutral-600"
+            className="block border-b border-ink-100 py-2.5 text-sm text-ink-600"
           >
             {cat.label}
           </Link>
@@ -43,7 +43,7 @@ export default function MobileMenu({ open, onClose }) {
         <div className="mt-5 flex flex-col gap-2">
           {isAuthenticated ? (
             <>
-              <p className="text-sm text-neutral-500">Xin chào, {user?.name}</p>
+              <p className="text-sm text-ink-500">Xin chào, {user?.name}</p>
               <Link to={ROUTES.account} onClick={onClose} className={linkClass}>
                 Hồ sơ cá nhân
               </Link>
@@ -77,14 +77,14 @@ export default function MobileMenu({ open, onClose }) {
               <Link
                 to={ROUTES.login}
                 onClick={onClose}
-                className="rounded-lg border border-neutral-300 py-2 text-center text-sm font-medium text-neutral-700"
+                className="rounded-lg border border-ink-300 py-2 text-center text-sm font-medium text-ink-700"
               >
                 Đăng nhập
               </Link>
               <Link
                 to={ROUTES.register}
                 onClick={onClose}
-                className="rounded-lg bg-primary-500 py-2 text-center text-sm font-medium text-white"
+                className="rounded-lg bg-brand-500 py-2 text-center text-sm font-medium text-white"
               >
                 Đăng ký
               </Link>
@@ -92,7 +92,7 @@ export default function MobileMenu({ open, onClose }) {
           )}
         </div>
 
-        <div className="mt-6 space-y-2 border-t border-neutral-100 pt-4 text-sm text-neutral-600">
+        <div className="mt-6 space-y-2 border-t border-ink-100 pt-4 text-sm text-ink-600">
           <p className="flex items-start gap-2">
             <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {settings.phone}

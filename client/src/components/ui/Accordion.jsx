@@ -13,7 +13,7 @@ export default function Accordion({ items = [], allowMultiple = false, className
   }
 
   return (
-    <div className={`divide-y divide-neutral-200 rounded-xl border border-neutral-200 ${className}`}>
+    <div className={`divide-y divide-ink-200 rounded-xl border border-ink-200 ${className}`}>
       {items.map((item, index) => {
         const isOpen = open.includes(index)
         return (
@@ -25,9 +25,9 @@ export default function Accordion({ items = [], allowMultiple = false, className
                 aria-expanded={isOpen}
                 className="flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left"
               >
-                <span className="text-sm font-medium text-neutral-800">{item.title}</span>
+                <span className="text-sm font-medium text-ink-800">{item.title}</span>
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-neutral-500 transition ${
+                  className={`h-4 w-4 shrink-0 text-ink-500 transition ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -35,7 +35,7 @@ export default function Accordion({ items = [], allowMultiple = false, className
               </button>
             </h3>
             {isOpen && (
-              <div className="px-4 pb-4 text-sm text-neutral-600">{item.content}</div>
+              <div className="px-4 pb-4 text-sm text-ink-600">{item.content}</div>
             )}
           </div>
         )

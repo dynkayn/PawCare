@@ -44,8 +44,8 @@ export default function AdminCustomersPage() {
       title: 'Khách hàng',
       render: (r) => (
         <div>
-          <p className="font-semibold text-neutral-900">{r.name}</p>
-          <p className="text-xs text-neutral-500">{r.email}</p>
+          <p className="font-semibold text-ink-900">{r.name}</p>
+          <p className="text-xs text-ink-500">{r.email}</p>
         </div>
       ),
     },
@@ -55,7 +55,7 @@ export default function AdminCustomersPage() {
       title: 'Thú cưng',
       render: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <PawPrint className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
+          <PawPrint className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
           {r.petCount}
         </span>
       ),
@@ -65,7 +65,7 @@ export default function AdminCustomersPage() {
       title: 'Lịch hẹn',
       render: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <CalendarCheck className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
+          <CalendarCheck className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
           {r.appointmentCount}
         </span>
       ),
@@ -75,7 +75,7 @@ export default function AdminCustomersPage() {
       title: 'Đơn hàng',
       render: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <ShoppingBag className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
+          <ShoppingBag className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
           {r.orderCount}
         </span>
       ),
@@ -103,7 +103,7 @@ export default function AdminCustomersPage() {
       </Helmet>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Quản lý khách hàng</h1>
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Quản lý khách hàng</h1>
       </div>
 
       <div className="card mt-5 p-4">
@@ -129,9 +129,9 @@ export default function AdminCustomersPage() {
             loading={loading}
             emptyMessage="Không có khách hàng nào phù hợp"
             renderCard={(r) => (
-              <div key={r.id} className="rounded-xl border border-neutral-200 bg-white p-4">
-                <p className="font-semibold text-neutral-900">{r.name}</p>
-                <p className="text-xs text-neutral-500">{r.email}</p>
+              <div key={r.id} className="rounded-xl border border-ink-200 bg-white p-4">
+                <p className="font-semibold text-ink-900">{r.name}</p>
+                <p className="text-xs text-ink-500">{r.email}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <Badge color="primary">{r.petCount} thú cưng</Badge>
                   <Badge color="info">{r.appointmentCount} lịch hẹn</Badge>
@@ -154,27 +154,27 @@ export default function AdminCustomersPage() {
         title="Hồ sơ khách hàng"
       >
         {loadingDetail && (
-          <p className="py-6 text-center text-sm text-neutral-500">Đang tải hồ sơ...</p>
+          <p className="py-6 text-center text-sm text-ink-500">Đang tải hồ sơ...</p>
         )}
         {detail && !loadingDetail && (
           <div className="space-y-5 text-sm">
-            <div className="rounded-xl bg-neutral-50 p-4">
-              <p className="text-base font-bold text-neutral-900">{detail.name}</p>
-              <p className="mt-1 flex items-center gap-2 text-neutral-600">
+            <div className="rounded-xl bg-ink-50 p-4">
+              <p className="text-base font-bold text-ink-900">{detail.name}</p>
+              <p className="mt-1 flex items-center gap-2 text-ink-600">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {detail.email}
               </p>
-              <p className="mt-1 flex items-center gap-2 text-neutral-600">
+              <p className="mt-1 flex items-center gap-2 text-ink-600">
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {detail.phone}
               </p>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="mt-1 text-xs text-ink-500">
                 Đăng ký ngày {formatDate(detail.createdAt)}
               </p>
             </div>
 
             <section>
-              <h3 className="mb-2 font-semibold text-neutral-900">
+              <h3 className="mb-2 font-semibold text-ink-900">
                 Thú cưng ({detail.pets?.length || 0})
               </h3>
               {detail.pets?.length ? (
@@ -182,22 +182,22 @@ export default function AdminCustomersPage() {
                   {detail.pets.map((pet) => (
                     <li
                       key={pet.id}
-                      className="flex items-center justify-between rounded-lg border border-neutral-200 px-3 py-2"
+                      className="flex items-center justify-between rounded-lg border border-ink-200 px-3 py-2"
                     >
-                      <span className="font-medium text-neutral-800">{pet.name}</span>
-                      <span className="text-xs text-neutral-500">
+                      <span className="font-medium text-ink-800">{pet.name}</span>
+                      <span className="text-xs text-ink-500">
                         {pet.breed} · {pet.weight} kg
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-neutral-500">Chưa có thú cưng nào</p>
+                <p className="text-xs text-ink-500">Chưa có thú cưng nào</p>
               )}
             </section>
 
             <section>
-              <h3 className="mb-2 font-semibold text-neutral-900">
+              <h3 className="mb-2 font-semibold text-ink-900">
                 Lịch hẹn ({detail.appointments?.length || 0})
               </h3>
               {detail.appointments?.length ? (
@@ -207,11 +207,11 @@ export default function AdminCustomersPage() {
                     return (
                       <li
                         key={appt.id}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-neutral-200 px-3 py-2"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-ink-200 px-3 py-2"
                       >
                         <div>
-                          <p className="font-medium text-neutral-800">{appt.serviceName}</p>
-                          <p className="text-xs text-neutral-500">
+                          <p className="font-medium text-ink-800">{appt.serviceName}</p>
+                          <p className="text-xs text-ink-500">
                             {appt.petName} · {formatDateTime(appt.startTime)}
                           </p>
                         </div>
@@ -221,12 +221,12 @@ export default function AdminCustomersPage() {
                   })}
                 </ul>
               ) : (
-                <p className="text-xs text-neutral-500">Chưa có lịch hẹn nào</p>
+                <p className="text-xs text-ink-500">Chưa có lịch hẹn nào</p>
               )}
             </section>
 
             <section>
-              <h3 className="mb-2 font-semibold text-neutral-900">
+              <h3 className="mb-2 font-semibold text-ink-900">
                 Đơn hàng ({detail.orders?.length || 0})
               </h3>
               {detail.orders?.length ? (
@@ -236,13 +236,13 @@ export default function AdminCustomersPage() {
                     return (
                       <li
                         key={order.id}
-                        className="flex items-center justify-between gap-3 rounded-lg border border-neutral-200 px-3 py-2"
+                        className="flex items-center justify-between gap-3 rounded-lg border border-ink-200 px-3 py-2"
                       >
                         <div>
-                          <p className="font-medium text-neutral-800">
+                          <p className="font-medium text-ink-800">
                             {formatPrice(order.totalPrice)}
                           </p>
-                          <p className="text-xs text-neutral-500">
+                          <p className="text-xs text-ink-500">
                             {formatDateTime(order.createdAt)}
                           </p>
                         </div>
@@ -252,7 +252,7 @@ export default function AdminCustomersPage() {
                   })}
                 </ul>
               ) : (
-                <p className="text-xs text-neutral-500">Chưa có đơn hàng nào</p>
+                <p className="text-xs text-ink-500">Chưa có đơn hàng nào</p>
               )}
             </section>
           </div>

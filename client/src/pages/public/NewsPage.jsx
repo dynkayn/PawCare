@@ -71,7 +71,7 @@ export default function NewsPage() {
         />
       </Helmet>
 
-      <div className="border-b border-neutral-200 bg-white">
+      <div className="border-b border-ink-200 bg-white">
         <div className="container-page py-8 md:py-12">
           <SectionTitle
             title="Tin tức & Khuyến mãi"
@@ -92,7 +92,7 @@ export default function NewsPage() {
             {NEWS.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-card transition hover:shadow-card-hover"
+                className="flex flex-col overflow-hidden rounded-xl border border-ink-200 bg-white shadow-card transition hover:shadow-card-hover"
               >
                 <img
                   src={item.image}
@@ -101,13 +101,13 @@ export default function NewsPage() {
                   className="aspect-[16/9] w-full object-cover"
                 />
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
                     <Tag className="h-3 w-3" aria-hidden="true" />
                     {item.type === 'promotion' ? 'Khuyến mãi' : 'Tin tức'}
                   </span>
-                  <h2 className="mt-3 text-base font-bold text-neutral-900">{item.title}</h2>
-                  <p className="mt-1.5 line-clamp-3 text-sm text-neutral-600">{item.excerpt}</p>
-                  <p className="mt-auto pt-4 text-xs text-neutral-400">
+                  <h2 className="mt-3 text-base font-bold text-ink-900">{item.title}</h2>
+                  <p className="mt-1.5 line-clamp-3 text-sm text-ink-600">{item.excerpt}</p>
+                  <p className="mt-auto pt-4 text-xs text-ink-400">
                     {formatDate(item.publishedAt)}
                   </p>
                 </div>

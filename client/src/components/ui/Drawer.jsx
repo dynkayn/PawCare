@@ -25,7 +25,7 @@ export default function Drawer({ open, onClose, title, children, footer, side = 
 
   return createPortal(
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-neutral-900/50" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-ink-900/50" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         tabIndex={-1}
@@ -36,19 +36,19 @@ export default function Drawer({ open, onClose, title, children, footer, side = 
           side === 'right' ? 'right-0' : 'left-0'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
-          <h2 className="text-base font-bold text-neutral-900">{title}</h2>
+        <div className="flex items-center justify-between border-b border-ink-200 px-4 py-3">
+          <h2 className="text-base font-bold text-ink-900">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="rounded-lg p-1 text-neutral-500 transition hover:bg-neutral-100"
+            className="rounded-lg p-1 text-ink-500 transition hover:bg-ink-100"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>
-        {footer && <div className="border-t border-neutral-200 px-4 py-3">{footer}</div>}
+        {footer && <div className="border-t border-ink-200 px-4 py-3">{footer}</div>}
       </div>
     </div>,
     document.body

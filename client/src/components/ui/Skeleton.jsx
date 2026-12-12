@@ -1,9 +1,9 @@
 export default function Skeleton({ className = '', variant = 'text' }) {
   if (variant === 'circle') {
-    return <div className={`animate-pulse rounded-full bg-neutral-200 ${className}`} />
+    return <div className={`shimmer rounded-full bg-ink-200/70 ${className}`} aria-hidden="true" />
   }
   if (variant === 'card') {
-    return <div className={`animate-pulse rounded-xl bg-neutral-200 ${className}`} />
+    return <div className={`shimmer rounded-3xl bg-ink-200/70 ${className}`} aria-hidden="true" />
   }
-  return <div className={`animate-pulse rounded bg-neutral-200 ${className}`} />
+  return <div className={`shimmer rounded-lg bg-ink-200/70 ${className}`} aria-hidden="true" />
 }

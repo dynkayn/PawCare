@@ -46,9 +46,9 @@ export default function LoginPage() {
         <title>Đăng nhập - PawCare</title>
       </Helmet>
 
-      <div className="card p-6 md:p-8">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Đăng nhập</h1>
-        <p className="mt-1.5 text-sm text-neutral-600">
+      <div className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card md:p-8">
+        <h1 className="font-display text-xl font-extrabold text-ink-900 md:text-2xl">Đăng nhập</h1>
+        <p className="mt-1.5 text-sm text-ink-600">
           Chào mừng bạn quay lại với PawCare.
         </p>
 
@@ -84,7 +84,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              className="absolute right-3 top-[34px] text-neutral-400 transition hover:text-neutral-600"
+              className="absolute right-3 top-[34px] text-ink-400 transition hover:text-ink-600"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -99,15 +99,15 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-neutral-600">
+        <p className="mt-6 text-center text-sm text-ink-600">
           Chưa có tài khoản?{' '}
-          <Link to={ROUTES.register} className="font-semibold text-primary-600 hover:underline">
+          <Link to={ROUTES.register} className="font-semibold text-brand-600 hover:underline">
             Đăng ký ngay
           </Link>
         </p>
 
-        <div className="mt-6 rounded-lg bg-neutral-50 p-3.5 text-xs text-neutral-600">
-          <p className="font-semibold text-neutral-700">Tài khoản mẫu để thử:</p>
+        <div className="mt-6 rounded-lg bg-ink-50 p-3.5 text-xs text-ink-600">
+          <p className="font-semibold text-ink-700">Tài khoản mẫu để thử:</p>
           <p className="mt-1">Admin: admin@pawcare.vn / admin123</p>
           <p>Khách: anh@gmail.com / khach123</p>
         </div>

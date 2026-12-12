@@ -17,14 +17,14 @@ export default function Table({
   }
 
   if (!loading && rows.length === 0) {
-    return <p className="py-10 text-center text-sm text-neutral-500">{emptyMessage}</p>
+    return <p className="py-10 text-center text-sm text-ink-500">{emptyMessage}</p>
   }
 
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="border-b border-neutral-200 bg-neutral-50 text-xs uppercase text-neutral-500">
+          <thead className="border-b border-ink-200 bg-ink-50 text-xs uppercase text-ink-500">
             <tr>
               {columns.map((col) => (
                 <th key={col.key} scope="col" className="px-4 py-3 font-semibold">
@@ -32,7 +32,7 @@ export default function Table({
                     <button
                       type="button"
                       onClick={() => handleSort(col)}
-                      className="inline-flex items-center gap-1 transition hover:text-neutral-700"
+                      className="inline-flex items-center gap-1 transition hover:text-ink-700"
                     >
                       {col.title}
                       {sort?.key === col.key ? (
@@ -52,11 +52,11 @@ export default function Table({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-100">
+          <tbody className="divide-y divide-ink-100">
             {rows.map((row) => (
-              <tr key={row[keyField]} className="transition hover:bg-neutral-50">
+              <tr key={row[keyField]} className="transition hover:bg-ink-50">
                 {columns.map((col) => (
-                  <td key={col.key} className="px-4 py-3 text-neutral-700">
+                  <td key={col.key} className="px-4 py-3 text-ink-700">
                     {col.render ? col.render(row) : row[col.key]}
                   </td>
                 ))}

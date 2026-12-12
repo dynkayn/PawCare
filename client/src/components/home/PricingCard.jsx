@@ -52,32 +52,64 @@ export const PRICING_PLANS = [
 export default function PricingCard({ plan }) {
   return (
     <article
-      className={`relative flex flex-col rounded-2xl border p-6 ${
+      className={`relative flex flex-col p-7 ${
         plan.highlight
-          ? 'border-primary-500 bg-white shadow-card-hover lg:-mt-4 lg:mb-4'
-          : 'border-neutral-200 bg-white shadow-card'
+          ? 'rounded-3xl bg-gradient-to-br from-brand-500 via-brand-500 to-coral-500 text-white shadow-glow lg:-mt-4 lg:mb-4 lg:scale-[1.03]'
+          : 'rounded-3xl border border-ink-100 bg-white shadow-soft'
       }`}
     >
       {plan.highlight && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-500 px-3 py-1 text-xs font-semibold text-white">
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-honey-400 px-3.5 py-1 text-xs font-bold text-ink-950 shadow-md">
           Phổ biến nhất
         </span>
       )}
-      <h3 className="text-lg font-bold text-neutral-900">{plan.name}</h3>
-      <p className="text-sm text-neutral-500">{plan.subtitle}</p>
-      <p className="mt-4">
-        <span className="text-3xl font-extrabold text-primary-600">{formatPrice(plan.price)}</span>
+
+      <h3
+        className={`font-display text-lg font-extrabold ${
+          plan.highlight ? 'text-white' : 'text-ink-900'
+        }`}
+      >
+        {plan.name}
+      </h3>
+      <p className={`text-sm ${plan.highlight ? 'text-white/80' : 'text-ink-500'}`}>
+        {plan.subtitle}
       </p>
-      <ul className="mt-5 flex-1 space-y-2.5">
+
+      <p className="mt-4 flex items-baseline gap-1">
+        <span
+          className={`font-display text-3xl font-extrabold tracking-tight ${
+            plan.highlight ? 'text-white' : 'text-brand-600'
+          }`}
+        >
+          {formatPrice(plan.price)}
+        </span>
+      </p>
+
+      <ul className="mt-6 flex-1 space-y-3">
         {plan.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2 text-sm text-neutral-700">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-secondary-600" aria-hidden="true" />
+          <li
+            key={feature}
+            className={`flex items-start gap-2.5 text-sm ${
+              plan.highlight ? 'text-white/90' : 'text-ink-700'
+            }`}
+          >
+            <span
+              className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                plan.highlight ? 'bg-white/25 text-white' : 'bg-mint-100 text-mint-600'
+              }`}
+            >
+              <Check className="h-3 w-3" aria-hidden="true" strokeWidth={3} />
+            </span>
             {feature}
           </li>
         ))}
       </ul>
-      <Link to={ROUTES.booking} className="mt-6">
-        <Button className="w-full" variant={plan.highlight ? 'primary' : 'outline'}>
+
+      <Link to={ROUTES.booking} className="mt-7">
+        <Button
+          className="w-full rounded-xl"
+          variant={plan.highlight ? 'secondary' : 'outline'}
+        >
           Đặt lịch ngay
         </Button>
       </Link>

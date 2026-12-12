@@ -79,7 +79,7 @@ export default function RescheduleModal({ appointment, onClose, onDone }) {
           {loading ? (
             <div className="grid grid-cols-4 gap-2">
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-200" />
+                <div key={i} className="h-9 animate-pulse rounded-lg bg-ink-200" />
               ))}
             </div>
           ) : slots.filter((s) => s.available).length === 0 ? (
@@ -97,8 +97,8 @@ export default function RescheduleModal({ appointment, onClose, onDone }) {
                     onClick={() => setTime(slot.time)}
                     className={`rounded-lg border px-2 py-2 text-sm font-medium transition ${
                       time === slot.time
-                        ? 'border-primary-500 bg-primary-500 text-white'
-                        : 'border-neutral-200 bg-white text-neutral-700 hover:border-primary-400'
+                        ? 'border-brand-500 bg-brand-500 text-white'
+                        : 'border-ink-200 bg-white text-ink-700 hover:border-brand-400'
                     }`}
                   >
                     {slot.time}

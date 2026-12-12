@@ -133,7 +133,7 @@ export default function AdminServicesPage() {
       </Helmet>
 
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-extrabold text-neutral-900 md:text-2xl">Quản lý dịch vụ</h1>
+        <h1 className="text-xl font-extrabold text-ink-900 md:text-2xl">Quản lý dịch vụ</h1>
         <Button className="ml-auto" onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden="true" />
           Thêm dịch vụ
@@ -146,13 +146,13 @@ export default function AdminServicesPage() {
         ) : loading ? (
           <div className="space-y-2 p-4">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-16 animate-pulse rounded-lg bg-neutral-200" />
+              <div key={i} className="h-16 animate-pulse rounded-lg bg-ink-200" />
             ))}
           </div>
         ) : data?.items?.length === 0 ? (
-          <p className="py-10 text-center text-sm text-neutral-500">Chưa có dịch vụ nào.</p>
+          <p className="py-10 text-center text-sm text-ink-500">Chưa có dịch vụ nào.</p>
         ) : (
-          <div className="divide-y divide-neutral-100">
+          <div className="divide-y divide-ink-100">
             {data?.items?.map((service) => (
               <div key={service.id} className="flex items-center gap-4 p-4">
                 <img
@@ -163,16 +163,16 @@ export default function AdminServicesPage() {
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-sm font-bold text-neutral-900">{service.name}</h2>
+                    <h2 className="text-sm font-bold text-ink-900">{service.name}</h2>
                     <Badge color={service.isActive ? 'success' : 'neutral'}>
                       {service.isActive ? 'Hiển thị' : 'Đã ẩn'}
                     </Badge>
                   </div>
-                  <p className="mt-0.5 truncate text-xs text-neutral-500">
+                  <p className="mt-0.5 truncate text-xs text-ink-500">
                     {SERVICE_TYPES.find((t) => t.value === service.type)?.label} ·{' '}
                     {formatDuration(service.duration)}
                   </p>
-                  <p className="mt-1 text-xs text-neutral-600">
+                  <p className="mt-1 text-xs text-ink-600">
                     {service.priceTiers
                       .map((t) => `${tierLabel(t)}: ${formatPrice(t.price)}`)
                       .join(' · ')}

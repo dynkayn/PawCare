@@ -38,7 +38,7 @@ export default function ServiceDetailPage() {
           title="Không tìm thấy dịch vụ"
         >
           <div className="grid gap-8 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-2xl bg-neutral-100">
+            <div className="overflow-hidden rounded-2xl bg-ink-100">
               <img
                 src={service.image}
                 alt={service.name}
@@ -47,24 +47,24 @@ export default function ServiceDetailPage() {
             </div>
 
             <div>
-              <span className="inline-block rounded-full bg-secondary-50 px-3 py-1 text-xs font-medium text-secondary-700">
+              <span className="inline-block rounded-full bg-mint-50 px-3 py-1 text-xs font-medium text-mint-700">
                 {SERVICE_TYPE_LABELS[service.type]}
               </span>
-              <h1 className="mt-3 text-2xl font-extrabold text-neutral-900 md:text-3xl">
+              <h1 className="mt-3 text-2xl font-extrabold text-ink-900 md:text-3xl">
                 {service.name}
               </h1>
-              <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-neutral-600">
+              <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-ink-600">
                 <Clock className="h-4 w-4" aria-hidden="true" />
                 Thời lượng: {formatDuration(service.duration)}
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-700 md:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-ink-700 md:text-base">
                 {service.description}
               </p>
 
-              <h2 className="mt-7 text-lg font-bold text-neutral-900">Bảng giá</h2>
-              <div className="mt-3 overflow-hidden rounded-xl border border-neutral-200">
+              <h2 className="mt-7 text-lg font-bold text-ink-900">Bảng giá</h2>
+              <div className="mt-3 overflow-hidden rounded-xl border border-ink-200">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-neutral-50 text-xs uppercase text-neutral-500">
+                  <thead className="bg-ink-50 text-xs uppercase text-ink-500">
                     <tr>
                       <th scope="col" className="px-4 py-2.5 font-semibold">
                         Cân nặng
@@ -74,11 +74,11 @@ export default function ServiceDetailPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-100">
+                  <tbody className="divide-y divide-ink-100">
                     {service.priceTiers.map((tier, index) => (
                       <tr key={index}>
-                        <td className="px-4 py-2.5 text-neutral-700">{tierLabel(tier)}</td>
-                        <td className="px-4 py-2.5 font-semibold text-primary-600">
+                        <td className="px-4 py-2.5 text-ink-700">{tierLabel(tier)}</td>
+                        <td className="px-4 py-2.5 font-semibold text-brand-600">
                           {formatPrice(tier.price)}
                         </td>
                       </tr>

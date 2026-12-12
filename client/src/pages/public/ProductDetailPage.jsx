@@ -68,7 +68,7 @@ export default function ProductDetailPage() {
         >
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
-              <div className="overflow-hidden rounded-2xl bg-neutral-100">
+              <div className="overflow-hidden rounded-2xl bg-ink-100">
                 <img
                   src={product?.images?.[activeImage]?.url}
                   alt={product?.name || ''}
@@ -85,8 +85,8 @@ export default function ProductDetailPage() {
                       aria-label={`Xem ảnh ${index + 1}`}
                       className={`h-20 w-20 overflow-hidden rounded-lg border-2 transition ${
                         activeImage === index
-                          ? 'border-primary-500'
-                          : 'border-transparent hover:border-neutral-300'
+                          ? 'border-brand-500'
+                          : 'border-transparent hover:border-ink-300'
                       }`}
                     >
                       <img src={img.url} alt="" className="h-full w-full object-cover" />
@@ -97,17 +97,17 @@ export default function ProductDetailPage() {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-neutral-400">{product?.brand}</p>
-              <h1 className="mt-1.5 text-2xl font-extrabold text-neutral-900 md:text-3xl">
+              <p className="text-xs uppercase tracking-wide text-ink-400">{product?.brand}</p>
+              <h1 className="mt-1.5 text-2xl font-extrabold text-ink-900 md:text-3xl">
                 {product?.name}
               </h1>
 
               <div className="mt-4 flex flex-wrap items-baseline gap-3">
-                <span className="text-2xl font-extrabold text-primary-600">
+                <span className="text-2xl font-extrabold text-brand-600">
                   {formatPrice(price)}
                 </span>
                 {product?.salePrice != null && (
-                  <span className="text-base text-neutral-400 line-through">
+                  <span className="text-base text-ink-400 line-through">
                     {formatPrice(product.price)}
                   </span>
                 )}
@@ -127,8 +127,8 @@ export default function ProductDetailPage() {
                 )}
               </p>
 
-              <div className="mt-6 border-t border-neutral-200 pt-6">
-                <p className="mb-3 text-sm font-semibold text-neutral-800">Số lượng</p>
+              <div className="mt-6 border-t border-ink-200 pt-6">
+                <p className="mb-3 text-sm font-semibold text-ink-800">Số lượng</p>
                 <QuantityInput
                   value={qty}
                   onChange={setQty}
@@ -152,9 +152,9 @@ export default function ProductDetailPage() {
                 </Button>
               </div>
 
-              <div className="mt-7 border-t border-neutral-200 pt-6">
-                <h2 className="text-base font-bold text-neutral-900">Mô tả sản phẩm</h2>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+              <div className="mt-7 border-t border-ink-200 pt-6">
+                <h2 className="text-base font-bold text-ink-900">Mô tả sản phẩm</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-700">
                   {product?.description}
                 </p>
               </div>
@@ -163,7 +163,7 @@ export default function ProductDetailPage() {
 
           {relatedItems.length > 0 && (
             <section className="mt-14">
-              <h2 className="text-xl font-bold text-neutral-900">Sản phẩm liên quan</h2>
+              <h2 className="text-xl font-bold text-ink-900">Sản phẩm liên quan</h2>
               <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4">
                 {relatedItems.map((item) => (
                   <ProductCard key={item.id} product={item} />

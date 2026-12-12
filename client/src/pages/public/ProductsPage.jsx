@@ -80,15 +80,15 @@ export default function ProductsPage() {
   const filterPanel = (
     <div className="space-y-5">
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-neutral-800">Danh mục</h3>
+        <h3 className="mb-2 text-sm font-semibold text-ink-800">Danh mục</h3>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => update('category', 'all')}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
               category === 'all'
-                ? 'bg-primary-500 text-white'
-                : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                ? 'bg-brand-500 text-white'
+                : 'bg-ink-100 text-ink-700 hover:bg-ink-200'
             }`}
           >
             Tất cả
@@ -100,8 +100,8 @@ export default function ProductsPage() {
               onClick={() => update('category', cat.slug)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 category === cat.slug
-                  ? 'bg-primary-500 text-white'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                  ? 'bg-brand-500 text-white'
+                  : 'bg-ink-100 text-ink-700 hover:bg-ink-200'
               }`}
             >
               {cat.label}
@@ -111,15 +111,15 @@ export default function ProductsPage() {
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-neutral-800">Loài thú cưng</h3>
+        <h3 className="mb-2 text-sm font-semibold text-ink-800">Loài thú cưng</h3>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => update('petType', 'all')}
             className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
               petType === 'all'
-                ? 'bg-primary-500 text-white'
-                : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                ? 'bg-brand-500 text-white'
+                : 'bg-ink-100 text-ink-700 hover:bg-ink-200'
             }`}
           >
             Tất cả
@@ -131,8 +131,8 @@ export default function ProductsPage() {
               onClick={() => update('petType', item.value)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 petType === item.value
-                  ? 'bg-primary-500 text-white'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                  ? 'bg-brand-500 text-white'
+                  : 'bg-ink-100 text-ink-700 hover:bg-ink-200'
               }`}
             >
               {item.label}
@@ -142,7 +142,7 @@ export default function ProductsPage() {
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-neutral-800">Khoảng giá</h3>
+        <h3 className="mb-2 text-sm font-semibold text-ink-800">Khoảng giá</h3>
         <div className="grid grid-cols-2 gap-3">
           <Input
             type="number"
@@ -185,10 +185,17 @@ export default function ProductsPage() {
         />
       </Helmet>
 
-      <div className="border-b border-neutral-200 bg-white">
-        <div className="container-page py-8 md:py-10">
-          <h1 className="text-2xl font-extrabold text-neutral-900 md:text-3xl">Sản phẩm</h1>
-          <p className="mt-1 text-sm text-neutral-600">
+      <div className="relative overflow-hidden border-b border-ink-200 bg-ink-50">
+        <div className="mesh-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+        <div className="container-page relative py-10 md:py-12">
+          <p className="eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-coral-500 to-brand-500" />
+            Cửa hàng
+          </p>
+          <h1 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-ink-900 md:text-3xl">
+            Sản phẩm
+          </h1>
+          <p className="mt-1.5 text-sm text-ink-600">
             {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn, đồ chơi và phụ kiện cho bé
             cưng
           </p>
@@ -226,7 +233,7 @@ export default function ProductsPage() {
       <div className="container-page py-8 md:py-12">
         <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
           <aside className="hidden lg:block">
-            <div className="card sticky top-24 p-5">{filterPanel}</div>
+            <div className="sticky top-24 rounded-3xl border border-ink-100 bg-white p-5 shadow-card">{filterPanel}</div>
           </aside>
 
           <div>
