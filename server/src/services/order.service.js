@@ -3,6 +3,11 @@ import { Product } from '../models/Product.js'
 import { User } from '../models/User.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
+import {
+  sendMail,
+  buildOrderMail,
+  buildOrderStatusMail,
+} from './mail.service.js'
 
 const ORDER_FLOW = {
   pending: ['shipping', 'cancelled'],
@@ -75,7 +80,34 @@ export async function createOrder(userId, payload) {
     note,
     paymentStatus: 'unpaid',
   })
+
+  // Gui mail xac nhan don hang (fire-and-forget)
+  void notifyOrderCreated({ userId, order: serialize(created) })
+
   return serialize(created)
+}
+
+async function notifyOrderCreated({ userId, order }) {
+  try {
+    const user = await User.findById(userId)
+    if (!user?.email) return
+    await sendMail({ to: user.email, ...buildOrderMail({ customerName: user.name, order }) })
+  } catch (error) {
+    console.error('[mail] Không gửi được mail xác nhận đơn hàng:', error.message)
+  }
+}
+
+async function notifyOrderStatus({ order, status }) {
+  try {
+    const user = await User.findById(order.userId)
+    if (!user?.email) return
+    await sendMail({
+      to: user.email,
+      ...buildOrderStatusMail({ customerName: user.name, order: serialize(order), status }),
+    })
+  } catch (error) {
+    console.error('[mail] Không gửi được mail cập nhật đơn hàng:', error.message)
+  }
 }
 
 export async function listMyOrders(userId, { status, page = 1, pageSize = 20 }) {
@@ -158,6 +190,9 @@ export async function updateOrderStatus(id, { status }) {
   order.status = status
   if (status === 'completed') order.paymentStatus = 'paid'
   await order.save()
+
+  void notifyOrderStatus({ order, status })
+
   return serialize(order)
 }
 

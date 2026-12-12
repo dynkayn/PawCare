@@ -2,6 +2,7 @@ import { User } from '../models/User.js'
 import { ApiError } from '../utils/ApiError.js'
 import { signToken } from '../middlewares/auth.js'
 import { publicUser } from './user.service.js'
+import { sendMail, buildWelcomeMail } from './mail.service.js'
 
 export async function register({ name, email, phone, password }) {
   const existing = await User.findOne({ email: email.toLowerCase() })
@@ -9,6 +10,10 @@ export async function register({ name, email, phone, password }) {
     throw ApiError.conflict('Email này đã được sử dụng')
   }
   const user = await User.create({ name, email, phone, password, role: 'customer' })
+
+  // Mail chao mung - khong await, khong anh huong ket qua dang ky
+  void sendMail({ to: user.email, ...buildWelcomeMail({ customerName: user.name }) })
+
   return { token: signToken(user), user: publicUser(user) }
 }
 

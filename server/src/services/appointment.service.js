@@ -6,6 +6,11 @@ import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 import { getSettings } from './settings.service.js'
 import {
+  sendMail,
+  buildAppointmentMail,
+  buildAppointmentStatusMail,
+} from './mail.service.js'
+import {
   fromLocal,
   minutesOf,
   formatMinutes,
@@ -121,7 +126,60 @@ export async function createAppointment(userId, { serviceId, petId, startTime, n
     paymentStatus: 'unpaid',
     paidAt: null,
   })
+
+  // Gui email xac nhan - khong await de khong lam cham / hong response.
+  // sendMail tu nuot loi ben trong nen khong the crash process.
+  void notifyAppointmentCreated({
+    userId,
+    petName: pet.name,
+    serviceName: service.name,
+    startTime: start,
+    totalPrice: tier.price || 0,
+    appointmentId: idOf(created),
+  })
+
   return serialize(created)
+}
+
+// Gui mail xac nhan dat lich (fire-and-forget)
+async function notifyAppointmentCreated(payload) {
+  try {
+    const user = await User.findById(payload.userId)
+    if (!user?.email) return
+    const mail = buildAppointmentMail({
+      customerName: user.name,
+      petName: payload.petName,
+      serviceName: payload.serviceName,
+      startTime: payload.startTime,
+      totalPrice: payload.totalPrice,
+      appointmentId: payload.appointmentId,
+    })
+    await sendMail({ to: user.email, ...mail })
+  } catch (error) {
+    console.error('[mail] Không gửi được mail xác nhận lịch hẹn:', error.message)
+  }
+}
+
+// Gui mail khi trang thai lich hen doi (fire-and-forget)
+async function notifyAppointmentStatus(appointment, status) {
+  try {
+    const [user, pet, service] = await Promise.all([
+      User.findById(appointment.userId),
+      Pet.findById(appointment.petId),
+      Service.findById(appointment.serviceId),
+    ])
+    if (!user?.email) return
+    const mail = buildAppointmentStatusMail({
+      customerName: user.name,
+      petName: pet?.name || 'bé cưng',
+      serviceName: service?.name || 'Dịch vụ',
+      startTime: appointment.startTime,
+      status,
+    })
+    await sendMail({ to: user.email, ...mail })
+  } catch (error) {
+    console.error('[mail] Không gửi được mail cập nhật lịch hẹn:', error.message)
+  }
 }
 
 export async function listMyAppointments(userId, { status, page = 1, pageSize = 20 }) {
@@ -267,6 +325,9 @@ export async function updateAppointmentStatus(id, { status }) {
     appointment.paidAt = new Date()
   }
   await appointment.save()
+
+  void notifyAppointmentStatus(appointment, status)
+
   return serialize(appointment)
 }
 

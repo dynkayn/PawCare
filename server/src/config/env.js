@@ -17,6 +17,24 @@ export const env = {
   jwtSecret: required('JWT_SECRET', 'pawcare_dev_secret'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+
+  // Email (SMTP). Mac dinh la che do "json transport": khong gui that,
+  // chi log ra console de dev xem truoc noi dung mail.
+  mail: {
+    host: process.env.SMTP_HOST || '',
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: String(process.env.SMTP_SECURE || 'false') === 'true',
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.MAIL_FROM || 'PawCare <no-reply@pawcare.vn>',
+    // Ghi de email nguoi nhan khi test - tranh gui nham cho khach that
+    overrideTo: process.env.MAIL_OVERRIDE_TO || '',
+    // 'log' = chi log, 'smtp' = gui that qua SMTP
+    driver: process.env.MAIL_DRIVER || (process.env.SMTP_HOST ? 'smtp' : 'log'),
+  },
+
+  // Dia chi frontend de tao link trong email
+  clientUrl: process.env.CLIENT_URL || process.env.CORS_ORIGIN || 'http://localhost:5173',
 }
 
 export const isDev = env.nodeEnv !== 'production'
