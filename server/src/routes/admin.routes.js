@@ -12,6 +12,7 @@ import { idOf } from '../utils/ids.js'
 import { customerCounts } from '../services/user.service.js'
 import { serializePet } from '../services/pet.service.js'
 import { serializeAppointment } from '../services/appointment.service.js'
+import { vnRegex } from '../utils/vnSearch.js'
 
 export const adminRouter = Router()
 
@@ -37,7 +38,7 @@ adminRouter.get(
     const { search, page = 1, pageSize = 10 } = req.query
     const match = { role: 'customer' }
     if (search) {
-      const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+      const rx = vnRegex(search)
       match.$or = [{ name: rx }, { email: rx }]
     }
     const p = Math.max(1, Number(page) || 1)

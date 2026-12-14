@@ -1,6 +1,7 @@
 import { Service } from '../models/Service.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
+import { vnRegex } from '../utils/vnSearch.js'
 
 // Kiem tra cac khoang can nang khong chong lan
 export function assertNoTierOverlap(tiers = []) {
@@ -38,7 +39,7 @@ export async function listServices(query = {}) {
   if (includeHidden !== 'true' && includeHidden !== true) match.isActive = true
   if (type && type !== 'all') match.type = type
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.name = rx
   }
   const p = Math.max(1, Number(page) || 1)

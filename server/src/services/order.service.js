@@ -3,6 +3,7 @@ import { Product } from '../models/Product.js'
 import { User } from '../models/User.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
+import { vnIncludes } from '../utils/vnSearch.js'
 import {
   sendMail,
   buildOrderMail,
@@ -183,9 +184,8 @@ export async function listOrders({ status, search, page = 1, pageSize = 10 } = {
   })
 
   if (search) {
-    const q = String(search).toLowerCase()
     enriched = enriched.filter(
-      (o) => o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q)
+      (o) => vnIncludes(o.id, search) || vnIncludes(o.customerName, search)
     )
   }
 

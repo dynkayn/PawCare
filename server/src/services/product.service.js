@@ -3,6 +3,7 @@ import { Category } from '../models/Category.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 import { slugify } from '../utils/slugify.js'
+import { vnRegex } from '../utils/vnSearch.js'
 
 // Gia hieu dung: salePrice ?? price
 export function effectivePrice(product) {
@@ -57,7 +58,7 @@ export async function listProducts(query = {}) {
   if (petType && petType !== 'all') match.petType = petType
   if (featured === 'true' || featured === true) match.isFeatured = true
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.$or = [{ name: rx }, { brand: rx }]
   }
 

@@ -18,6 +18,7 @@ import {
   startOfLocalDay,
   endOfLocalDay,
 } from '../utils/datetime.js'
+import { vnIncludes } from '../utils/vnSearch.js'
 
 export const CANCEL_WINDOW_HOURS = 2
 // So ngay toi da duoc dat truoc (khop voi lich 30 ngay o giao dien)
@@ -415,12 +416,11 @@ export async function listAppointments(query = {}) {
   })
 
   if (search) {
-    const q = String(search).toLowerCase()
     enriched = enriched.filter(
       (a) =>
-        a.customerName.toLowerCase().includes(q) ||
-        a.petName.toLowerCase().includes(q) ||
-        a.id.toLowerCase().includes(q)
+        vnIncludes(a.customerName, search) ||
+        vnIncludes(a.petName, search) ||
+        vnIncludes(a.id, search)
     )
   }
 

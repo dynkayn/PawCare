@@ -4,6 +4,7 @@ import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 import { sendMail, escapeHtml } from './mail.service.js'
 import { getSettings } from './settings.service.js'
+import { vnRegex } from '../utils/vnSearch.js'
 
 function serializeContact(doc) {
   const c = typeof doc.toObject === 'function' ? doc.toObject() : doc
@@ -121,7 +122,7 @@ export async function listContactRequests({ status, search, page = 1, pageSize =
   const match = {}
   if (status && status !== 'all') match.status = status
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.$or = [{ name: rx }, { phone: rx }, { email: rx }]
   }
 
@@ -188,7 +189,7 @@ export async function listSubscribers({ status, search, page = 1, pageSize = 20 
   const match = {}
   if (status && status !== 'all') match.status = status
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.email = rx
   }
 
