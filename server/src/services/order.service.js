@@ -1,3 +1,4 @@
+import { toPage, toPageSize } from '../utils/paginate.js'
 import { Order } from '../models/Order.js'
 import { Product } from '../models/Product.js'
 import { User } from '../models/User.js'
@@ -134,8 +135,8 @@ async function notifyOrderStatus({ order, status }) {
 export async function listMyOrders(userId, { status, page = 1, pageSize = 20 }) {
   const match = { userId: String(userId) }
   if (status && status !== 'all') match.status = status
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 20)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 20)
   const [items, total] = await Promise.all([
     Order.find(match).sort({ createdAt: -1 }).skip((p - 1) * size).limit(size),
     Order.countDocuments(match),
@@ -189,8 +190,8 @@ export async function listOrders({ status, search, page = 1, pageSize = 10 } = {
     )
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 10)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 10)
   return {
     items: enriched.slice((p - 1) * size, p * size),
     total: enriched.length,

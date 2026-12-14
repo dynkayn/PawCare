@@ -4,6 +4,7 @@ import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 import { slugify } from '../utils/slugify.js'
 import { vnRegex } from '../utils/vnSearch.js'
+import { toPage, toPageSize } from '../utils/paginate.js'
 
 // Gia hieu dung: salePrice ?? price
 export function effectivePrice(product) {
@@ -83,8 +84,8 @@ export async function listProducts(query = {}) {
     'name-asc': { name: 1 },
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 12)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 12)
 
   if (sort === 'price-asc' || sort === 'price-desc') {
     // Sap xep theo gia hieu dung bang aggregate

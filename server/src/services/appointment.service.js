@@ -1,3 +1,4 @@
+import { toPage, toPageSize } from '../utils/paginate.js'
 import { Appointment } from '../models/Appointment.js'
 import { Pet } from '../models/Pet.js'
 import { Service } from '../models/Service.js'
@@ -293,8 +294,8 @@ async function notifyAppointmentStatus(appointment, status) {
 export async function listMyAppointments(userId, { status, page = 1, pageSize = 20 }) {
   const match = { userId: String(userId) }
   if (status && status !== 'all') match.status = status
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 20)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 20)
   const [items, total] = await Promise.all([
     Appointment.find(match).sort({ startTime: -1 }).skip((p - 1) * size).limit(size),
     Appointment.countDocuments(match),
@@ -424,8 +425,8 @@ export async function listAppointments(query = {}) {
     )
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 10)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 10)
   return {
     items: enriched.slice((p - 1) * size, p * size),
     total: enriched.length,
