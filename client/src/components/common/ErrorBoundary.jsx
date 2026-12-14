@@ -15,6 +15,8 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
+    // Co y in loi ra console de dev biet trang nao bi crash
+    // eslint-disable-next-line no-console
     console.error('PawCare render error:', error, info?.componentStack)
   }
 
