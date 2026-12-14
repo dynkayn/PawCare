@@ -168,6 +168,7 @@ export default function MyAppointmentsPage() {
                               size="sm"
                               variant="outline"
                               onClick={() => setRescheduling(item)}
+                              disabled={!canCancel}
                               aria-label="Đổi lịch hẹn"
                             >
                               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -189,7 +190,7 @@ export default function MyAppointmentsPage() {
                     </div>
                     {!canCancel && (item.status === 'pending' || item.status === 'confirmed') && (
                       <p className="mt-2 text-xs text-amber-600">
-                        Chỉ hủy được khi còn trên 2 giờ trước giờ hẹn.
+                        Chỉ hủy hoặc đổi lịch được khi còn trên 2 giờ trước giờ hẹn.
                       </p>
                     )}
                   </article>
