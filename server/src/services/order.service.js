@@ -44,12 +44,21 @@ export async function createOrder(userId, payload) {
   const { name, phone, address, note = '', items } = payload
   if (!items || items.length === 0) throw ApiError.badRequest('Giỏ hàng đang trống')
 
-  const snapshot = []
+  // Gop cac dong trung san pham de khong lach duoc kiem tra ton kho
+  const merged = new Map()
   for (const item of items) {
+    const key = String(item.productId)
+    merged.set(key, (merged.get(key) || 0) + item.qty)
+  }
+
+  const snapshot = []
+  for (const [productId, qty] of merged) {
     // eslint-disable-next-line no-await-in-loop
-    const product = await Product.findById(item.productId)
-    if (!product) throw ApiError.notFound('Sản phẩm không tồn tại')
-    if (product.stock < item.qty) {
+    const product = await Product.findById(productId)
+    if (!product || product.isActive === false) {
+      throw ApiError.notFound('Sản phẩm không tồn tại hoặc đã ngừng bán')
+    }
+    if (product.stock < qty) {
       throw ApiError.conflict(
         `Sản phẩm "${product.name}" chỉ còn ${product.stock} sản phẩm trong kho`
       )
@@ -58,14 +67,25 @@ export async function createOrder(userId, payload) {
       productId: idOf(product),
       name: product.name,
       price: product.salePrice ?? product.price,
-      qty: item.qty,
+      qty,
     })
   }
 
-  // Tru kho
+  // Tru kho nguyen tu: chi tru khi con du hang (chong ban vuot khi nhieu nguoi dat cung luc).
+  // Neu 1 san pham het hang giua chung thi hoan lai phan da tru.
+  const reserved = []
   for (const item of snapshot) {
     // eslint-disable-next-line no-await-in-loop
-    await Product.updateOne({ _id: item.productId }, { $inc: { stock: -item.qty } })
+    const result = await Product.updateOne(
+      { _id: item.productId, stock: { $gte: item.qty }, isActive: { $ne: false } },
+      { $inc: { stock: -item.qty } }
+    )
+    if (result.modifiedCount !== 1) {
+      // eslint-disable-next-line no-await-in-loop
+      await restock({ items: reserved })
+      throw ApiError.conflict(`Sản phẩm "${item.name}" vừa hết hàng, vui lòng cập nhật giỏ hàng`)
+    }
+    reserved.push(item)
   }
 
   const totalPrice = snapshot.reduce((sum, i) => sum + i.price * i.qty, 0)
@@ -131,16 +151,20 @@ async function restock(order) {
 }
 
 export async function cancelOrder(userId, id) {
-  const order = await Order.findById(id)
-  if (!order || String(order.userId) !== String(userId)) {
+  const existing = await Order.findById(id)
+  if (!existing || String(existing.userId) !== String(userId)) {
     throw ApiError.notFound('Không tìm thấy đơn hàng')
   }
-  if (order.status !== 'pending') {
+  // Doi trang thai nguyen tu de bam huy 2 lan cung luc khong hoan kho 2 lan
+  const order = await Order.findOneAndUpdate(
+    { _id: id, status: 'pending' },
+    { $set: { status: 'cancelled' } },
+    { new: true }
+  )
+  if (!order) {
     throw ApiError.badRequest('Chỉ hủy được đơn hàng đang chờ xử lý')
   }
-  order.status = 'cancelled'
   await restock(order)
-  await order.save()
   return serialize(order)
 }
 
@@ -176,20 +200,28 @@ export async function listOrders({ status, search, page = 1, pageSize = 10 } = {
 }
 
 export async function updateOrderStatus(id, { status }) {
-  const order = await Order.findById(id)
-  if (!order) throw ApiError.notFound('Không tìm thấy đơn hàng')
-  const allowed = ORDER_FLOW[order.status] || []
+  const current = await Order.findById(id)
+  if (!current) throw ApiError.notFound('Không tìm thấy đơn hàng')
+  const allowed = ORDER_FLOW[current.status] || []
   if (!allowed.includes(status)) {
     throw ApiError.badRequest(
-      `Không thể chuyển trạng thái từ "${order.status}" sang "${status}"`
+      `Không thể chuyển trạng thái từ "${current.status}" sang "${status}"`
     )
+  }
+  // Chi cap nhat neu trang thai chua bi nguoi khac doi trong luc nay
+  const update = { status }
+  if (status === 'completed') update.paymentStatus = 'paid'
+  const order = await Order.findOneAndUpdate(
+    { _id: id, status: current.status },
+    { $set: update },
+    { new: true }
+  )
+  if (!order) {
+    throw ApiError.conflict('Đơn hàng vừa được cập nhật bởi người khác, vui lòng tải lại')
   }
   if (status === 'cancelled') {
     await restock(order)
   }
-  order.status = status
-  if (status === 'completed') order.paymentStatus = 'paid'
-  await order.save()
 
   void notifyOrderStatus({ order, status })
 
