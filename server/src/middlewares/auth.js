@@ -32,6 +32,21 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
   next()
 })
 
+// Doc token neu co, khong bat buoc dang nhap (vd: chatbot).
+// Token sai/het han thi coi nhu khach vang lai, khong bao loi.
+export const optionalAuth = asyncHandler(async (req, _res, next) => {
+  const [scheme, token] = (req.headers.authorization || '').split(' ')
+  if (scheme === 'Bearer' && token) {
+    try {
+      const payload = jwt.verify(token, env.jwtSecret)
+      req.user = (await User.findById(payload.sub)) || undefined
+    } catch {
+      req.user = undefined
+    }
+  }
+  next()
+})
+
 export function requireAdmin(req, _res, next) {
   if (req.user?.role !== 'admin') {
     return next(ApiError.forbidden('Chỉ quản trị viên mới được thực hiện thao tác này'))

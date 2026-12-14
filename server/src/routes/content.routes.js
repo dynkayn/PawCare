@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { validate } from '../middlewares/validate.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requireAdmin, optionalAuth } from '../middlewares/auth.js'
 import { chatSchema } from '../schemas/index.js'
 import { getHomeContent, updateHomeContent } from '../services/homeContent.service.js'
 import { sendMessage } from '../services/chat.service.js'
@@ -28,8 +28,9 @@ export const chatRouter = Router()
 
 chatRouter.post(
   '/',
+  optionalAuth,
   validate(chatSchema),
   asyncHandler(async (req, res) => {
-    res.json(await sendMessage(req.body))
+    res.json(await sendMessage(req.body, req.user))
   })
 )
