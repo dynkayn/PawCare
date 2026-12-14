@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit'
+import { rateLimit } from 'express-rate-limit'
 
 // Gioi han so lan goi API theo IP.
 // Dung chung mot kho dem trong RAM: du cho 1 instance, neu scale ngang thi

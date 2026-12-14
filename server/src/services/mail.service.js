@@ -175,7 +175,8 @@ export async function sendMail({ to, subject, html, text, replyTo }) {
       ...(replyTo ? { replyTo } : {}),
     })
 
-    if (env.mail.driver !== 'smtp' && isDev) {
+    // Khi chay test tu dong thi khong in mail de log de doc
+    if (env.mail.driver !== 'smtp' && isDev && env.nodeEnv !== 'test') {
       console.info(`\n[mail:log] ── ${safe} ──> ${recipient}`)
       console.info(info.message?.toString?.() ?? '(rendered)')
       console.info('[mail:log] ─────────────────────────────\n')
