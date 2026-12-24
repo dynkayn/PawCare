@@ -1,6 +1,8 @@
 import { Service } from '../models/Service.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
+import { vnRegex } from '../utils/vnSearch.js'
+import { toPage, toPageSize } from '../utils/paginate.js'
 
 // Kiem tra cac khoang can nang khong chong lan
 export function assertNoTierOverlap(tiers = []) {
@@ -38,11 +40,11 @@ export async function listServices(query = {}) {
   if (includeHidden !== 'true' && includeHidden !== true) match.isActive = true
   if (type && type !== 'all') match.type = type
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.name = rx
   }
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 20)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 20)
   const [items, total] = await Promise.all([
     Service.find(match).sort({ name: 1 }).skip((p - 1) * size).limit(size),
     Service.countDocuments(match),

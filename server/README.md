@@ -115,7 +115,25 @@ liên hệ và đăng ký nhận tin. Cấu hình ở `src/middlewares/rateLimit
 | `npm run dev` | chạy có nodemon |
 | `npm start` | chạy production |
 | `npm run seed` | xoá và tạo lại dữ liệu mẫu |
-| `npm test` | vitest |
+| `npm test` | chạy test tự động (vitest + supertest) |
+| `npm run test:watch` | chạy test và tự chạy lại khi sửa code |
+
+### Test tự động
+
+`tests/api.test.js` kiểm tra có đúng/sai (28 test): phân quyền, quy tắc đặt lịch / đổi lịch,
+giờ trống, tồn kho khi đặt hàng, tìm kiếm không dấu, danh mục trùng, giới hạn `pageSize`.
+
+Test dùng CSDL riêng **`pawcare_test`** (cấu hình trong `vitest.config.js`) và tự nạp lại dữ liệu mẫu
+mỗi lần chạy, nên **không đụng vào dữ liệu dev** `pawcare`. Chỉ cần MongoDB đang chạy.
+
+### Quy tắc đặt lịch (server kiểm tra)
+
+- Không đặt vào thời điểm đã qua, tối đa trước **30 ngày**.
+- Giờ hẹn phải đúng khung (`openTime` + bội số `slotStep`) và dịch vụ phải **kết thúc trước giờ đóng cửa**.
+- Một lịch chiếm chỗ **suốt thời lượng dịch vụ**; số lịch đồng thời không vượt `capacity`.
+- Một bé không có 2 lịch chồng giờ. Dịch vụ đang ẩn không đặt được.
+- Dịch vụ **lưu trú** (`type: boarding`): chỉ cần giờ gửi bé nằm trong giờ mở cửa, không tính vào `capacity`.
+- Đổi lịch: chỉ với lịch `pending`/`confirmed`, còn trên 2 giờ, và áp dụng đủ các quy tắc trên.
 
 ### Test tay từng giai đoạn
 

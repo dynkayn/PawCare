@@ -4,6 +4,8 @@ import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 import { sendMail, escapeHtml } from './mail.service.js'
 import { getSettings } from './settings.service.js'
+import { vnRegex } from '../utils/vnSearch.js'
+import { toPage, toPageSize } from '../utils/paginate.js'
 
 function serializeContact(doc) {
   const c = typeof doc.toObject === 'function' ? doc.toObject() : doc
@@ -121,12 +123,12 @@ export async function listContactRequests({ status, search, page = 1, pageSize =
   const match = {}
   if (status && status !== 'all') match.status = status
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.$or = [{ name: rx }, { phone: rx }, { email: rx }]
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 10)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 10)
 
   const [items, total, newCount] = await Promise.all([
     ContactRequest.find(match).sort({ createdAt: -1 }).skip((p - 1) * size).limit(size),
@@ -188,12 +190,12 @@ export async function listSubscribers({ status, search, page = 1, pageSize = 20 
   const match = {}
   if (status && status !== 'all') match.status = status
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.email = rx
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 20)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 20)
 
   const [items, total, activeCount] = await Promise.all([
     NewsletterSubscriber.find(match).sort({ createdAt: -1 }).skip((p - 1) * size).limit(size),

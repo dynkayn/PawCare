@@ -1,3 +1,4 @@
+import { toPage, toPageSize } from '../utils/paginate.js'
 import { Appointment } from '../models/Appointment.js'
 import { Pet } from '../models/Pet.js'
 import { Service } from '../models/Service.js'
@@ -18,8 +19,11 @@ import {
   startOfLocalDay,
   endOfLocalDay,
 } from '../utils/datetime.js'
+import { vnIncludes } from '../utils/vnSearch.js'
 
 export const CANCEL_WINDOW_HOURS = 2
+// So ngay toi da duoc dat truoc (khop voi lich 30 ngay o giao dien)
+export const MAX_BOOKING_DAYS = 30
 
 const STATUS_FLOW = {
   pending: ['confirmed', 'cancelled'],
@@ -56,15 +60,109 @@ function serialize(appointment, extra = {}) {
   }
 }
 
-// Dem so lich trong 1 khung gio (khong tinh da huy)
-async function countAtSlot(startOfSlot, endOfSlot) {
-  return Appointment.countDocuments({
+const MINUTE = 60000
+
+// Lay cac lich (chua huy) giao voi khoang [from, to)
+function findOverlapping(from, to, extra = {}) {
+  return Appointment.find({
     status: { $ne: 'cancelled' },
-    startTime: { $gte: startOfSlot, $lt: endOfSlot },
+    startTime: { $lt: to },
+    endTime: { $gt: from },
+    ...extra,
   })
 }
 
-// 6.1: thuật toan gio trong
+// So lich dong thoi lon nhat trong [start, end), xet tung buoc slotStep.
+// Mot lich chiem cho suot thoi luong dich vu, khong chi khung bat dau.
+function peakConcurrency(appointments, start, end, step) {
+  let peak = 0
+  for (let t = start.getTime(); t < end.getTime(); t += step * MINUTE) {
+    const subEnd = t + step * MINUTE
+    const count = appointments.filter(
+      (a) => new Date(a.startTime).getTime() < subEnd && new Date(a.endTime).getTime() > t
+    ).length
+    peak = Math.max(peak, count)
+  }
+  return peak
+}
+
+// Dich vu luu tru: khach chi can gui be trong gio mo cua, be o lai qua gio dong cua.
+// Luu tru khong dung nhan vien spa/kham nen khong tinh vao capacity.
+export function isBoarding(service) {
+  return service?.type === 'boarding'
+}
+
+async function boardingServiceIds() {
+  const list = await Service.find({ type: 'boarding' }, { _id: 1 }).lean()
+  return list.map((s) => String(s._id))
+}
+
+// Dieu kien loc cac lich cung "nhom" voi dich vu dang dat:
+// luu tru chi so voi luu tru, dich vu thuong chi so voi dich vu thuong.
+async function sameTrackFilter(boarding) {
+  const ids = await boardingServiceIds()
+  return { serviceId: boarding ? { $in: ids } : { $nin: ids } }
+}
+
+// Kiem tra mot gio hen co hop le khong; nem ApiError neu sai.
+// Dung chung cho dat lich moi va doi lich.
+async function assertBookable({ start, service, petId, excludeId }) {
+  if (Number.isNaN(start.getTime())) throw ApiError.badRequest('Giờ hẹn không hợp lệ')
+  const durationMin = Number(service?.duration) || 60
+  const boarding = isBoarding(service)
+
+  const now = Date.now()
+  if (start.getTime() <= now) {
+    throw ApiError.badRequest('Không thể đặt lịch vào thời điểm đã qua')
+  }
+  const maxDate = startOfLocalDay(toLocal(new Date()).dateKey).getTime() + MAX_BOOKING_DAYS * 86400000
+  if (start.getTime() >= maxDate) {
+    throw ApiError.badRequest(`Chỉ được đặt lịch trước tối đa ${MAX_BOOKING_DAYS} ngày`)
+  }
+
+  const settings = await getSettings()
+  const step = Number(settings.slotStep) || 30
+  const capacity = Number(settings.capacity) || 1
+  const openMin = minutesOf(settings.openTime)
+  const closeMin = minutesOf(settings.closeTime)
+  const local = toLocal(start)
+  const startMin = local.hour * 60 + local.minute
+
+  if (start.getUTCSeconds() !== 0 || start.getUTCMilliseconds() !== 0 || (startMin - openMin) % step !== 0) {
+    throw ApiError.badRequest('Giờ hẹn phải đúng theo các khung giờ của cửa hàng')
+  }
+  if (boarding) {
+    // Chi can gio gui be nam trong gio mo cua
+    if (startMin < openMin || startMin >= closeMin) {
+      throw ApiError.badRequest(
+        `Giờ gửi bé phải nằm trong giờ mở cửa (${settings.openTime} - ${settings.closeTime})`
+      )
+    }
+  } else if (startMin < openMin || startMin + durationMin > closeMin) {
+    throw ApiError.badRequest(
+      `Giờ hẹn phải nằm trong giờ mở cửa (${settings.openTime} - ${settings.closeTime}) và kết thúc trước giờ đóng cửa`
+    )
+  }
+
+  const end = new Date(start.getTime() + durationMin * MINUTE)
+  const exclude = excludeId ? { _id: { $ne: excludeId } } : {}
+  const track = await sameTrackFilter(boarding)
+
+  const samePet = await findOverlapping(start, end, { petId: String(petId), ...exclude, ...track })
+  if (samePet.length > 0) {
+    throw ApiError.conflict('Thú cưng này đã có lịch hẹn khác trùng khung giờ')
+  }
+
+  if (!boarding) {
+    const others = await findOverlapping(start, end, { ...exclude, ...track })
+    if (peakConcurrency(others, start, end, step) >= capacity) {
+      throw ApiError.conflict('Khung giờ này đã kín, vui lòng chọn giờ khác')
+    }
+  }
+  return end
+}
+
+// 6.1: thuat toan gio trong
 export async function getAvailability({ date, serviceId }) {
   if (!date) throw ApiError.badRequest('Vui lòng chọn ngày')
   const settings = await getSettings()
@@ -73,46 +171,57 @@ export async function getAvailability({ date, serviceId }) {
   const startMin = minutesOf(settings.openTime)
   const endMin = minutesOf(settings.closeTime)
 
-  const slots = []
-  const now = new Date()
-  for (let m = startMin; m <= endMin; m += step) {
-    const time = formatMinutes(m)
-    const slotStart = fromLocal(date, time)
-    const slotEnd = new Date(slotStart.getTime() + step * 60000)
-    // eslint-disable-next-line no-await-in-loop
-    const count = await countAtSlot(slotStart, slotEnd)
-    const inPast = slotStart.getTime() < now.getTime()
-    slots.push({ time, available: !inPast && count < capacity })
-  }
-
+  let duration = step
+  let boarding = false
   if (serviceId) {
     const service = await Service.findById(serviceId)
     if (!service) throw ApiError.notFound('Không tìm thấy dịch vụ')
+    duration = Number(service.duration) || step
+    boarding = isBoarding(service)
+  }
+
+  const slots = []
+  const now = Date.now()
+
+  if (boarding) {
+    // Luu tru: moi khung trong gio mo cua deu nhan gui be (khong gioi han capacity)
+    for (let m = startMin; m < endMin; m += step) {
+      const time = formatMinutes(m)
+      slots.push({ time, available: fromLocal(date, time).getTime() > now })
+    }
+    return slots
+  }
+
+  // Lay 1 lan toan bo lich (khong tinh luu tru) trong ngay roi tinh tren bo nho
+  const dayAppointments = await findOverlapping(
+    fromLocal(date, settings.openTime),
+    fromLocal(date, settings.closeTime),
+    await sameTrackFilter(false)
+  )
+
+  // Chi hien khung ma dich vu ket thuc truoc hoac dung gio dong cua
+  for (let m = startMin; m + duration <= endMin; m += step) {
+    const time = formatMinutes(m)
+    const slotStart = fromLocal(date, time)
+    const slotEnd = new Date(slotStart.getTime() + duration * MINUTE)
+    const inPast = slotStart.getTime() <= now
+    const full = peakConcurrency(dayAppointments, slotStart, slotEnd, step) >= capacity
+    slots.push({ time, available: !inPast && !full })
   }
   return slots
 }
 
 export async function createAppointment(userId, { serviceId, petId, startTime, note }) {
   const service = await Service.findById(serviceId)
-  if (!service) throw ApiError.notFound('Không tìm thấy dịch vụ')
+  if (!service || service.isActive === false) throw ApiError.notFound('Không tìm thấy dịch vụ')
 
   const pet = await Pet.findOne({ _id: petId, ownerId: String(userId) })
   if (!pet) throw ApiError.notFound('Không tìm thấy thú cưng')
 
   const start = new Date(startTime)
-  if (Number.isNaN(start.getTime())) throw ApiError.badRequest('Giờ hẹn không hợp lệ')
-
-  const settings = await getSettings()
-  const capacity = Number(settings.capacity) || 1
-  const step = Number(settings.slotStep) || 30
-  const slotEnd = new Date(start.getTime() + step * 60000)
-  const occupied = await countAtSlot(start, slotEnd)
-  if (occupied >= capacity) {
-    throw ApiError.conflict('Khung giờ này đã kín, vui lòng chọn giờ khác')
-  }
+  const endTime = await assertBookable({ start, service, petId: idOf(pet) })
 
   const tier = priceForWeight(service, pet.weight)
-  const endTime = new Date(start.getTime() + service.duration * 60000)
 
   const created = await Appointment.create({
     userId: String(userId),
@@ -185,8 +294,8 @@ async function notifyAppointmentStatus(appointment, status) {
 export async function listMyAppointments(userId, { status, page = 1, pageSize = 20 }) {
   const match = { userId: String(userId) }
   if (status && status !== 'all') match.status = status
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 20)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 20)
   const [items, total] = await Promise.all([
     Appointment.find(match).sort({ startTime: -1 }).skip((p - 1) * size).limit(size),
     Appointment.countDocuments(match),
@@ -223,6 +332,9 @@ export async function cancelAppointment(userId, id) {
   if (appointment.status === 'cancelled') {
     throw ApiError.badRequest('Lịch hẹn đã bị hủy')
   }
+  if (appointment.status === 'completed') {
+    throw ApiError.badRequest('Không thể hủy lịch hẹn đã hoàn thành')
+  }
   const hoursLeft = (new Date(appointment.startTime).getTime() - Date.now()) / 3600000
   if (hoursLeft < CANCEL_WINDOW_HOURS) {
     throw ApiError.badRequest('Chỉ hủy được khi còn trên 2 giờ trước giờ hẹn')
@@ -238,12 +350,26 @@ export async function rescheduleAppointment(userId, id, { startTime }) {
   if (String(appointment.userId) !== String(userId)) {
     throw ApiError.notFound('Không tìm thấy lịch hẹn')
   }
+  // Chi doi duoc lich dang cho xac nhan / da xac nhan
+  if (!['pending', 'confirmed'].includes(appointment.status)) {
+    throw ApiError.badRequest('Chỉ đổi được lịch hẹn đang chờ xác nhận hoặc đã xác nhận')
+  }
+  const hoursLeft = (new Date(appointment.startTime).getTime() - Date.now()) / 3600000
+  if (hoursLeft < CANCEL_WINDOW_HOURS) {
+    throw ApiError.badRequest('Chỉ đổi được lịch khi còn trên 2 giờ trước giờ hẹn')
+  }
+
   const service = await Service.findById(appointment.serviceId)
   const start = new Date(startTime)
-  if (Number.isNaN(start.getTime())) throw ApiError.badRequest('Giờ hẹn không hợp lệ')
+  const endTime = await assertBookable({
+    start,
+    service,
+    petId: appointment.petId,
+    excludeId: appointment._id,
+  })
 
   appointment.startTime = start
-  appointment.endTime = new Date(start.getTime() + (service ? service.duration : 60) * 60000)
+  appointment.endTime = endTime
   appointment.status = 'pending'
   await appointment.save()
   return serialize(appointment)
@@ -291,17 +417,16 @@ export async function listAppointments(query = {}) {
   })
 
   if (search) {
-    const q = String(search).toLowerCase()
     enriched = enriched.filter(
       (a) =>
-        a.customerName.toLowerCase().includes(q) ||
-        a.petName.toLowerCase().includes(q) ||
-        a.id.toLowerCase().includes(q)
+        vnIncludes(a.customerName, search) ||
+        vnIncludes(a.petName, search) ||
+        vnIncludes(a.id, search)
     )
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 10)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 10)
   return {
     items: enriched.slice((p - 1) * size, p * size),
     total: enriched.length,

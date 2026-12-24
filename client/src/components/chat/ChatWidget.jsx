@@ -92,8 +92,9 @@ export default function ChatWidget() {
     }
     setError('')
     setRateLimited(false)
-    setInput('')
-    await pushMessage('user', content)
+    // Chi xoa o nhap khi gui tu o nhap (bam chip/nut thi giu nguyen noi dung dang go)
+    if (text == null) setInput('')
+    if (content) await pushMessage('user', content)
     setTyping(true)
     try {
       const data = await sendMessage({ message: content, sessionId, action })
@@ -206,7 +207,11 @@ export default function ChatWidget() {
                     >
                       {msg.content && <p className="whitespace-pre-line">{msg.content}</p>}
                       {msg.role === 'bot' && (
-                        <ChatBlocks blocks={msg.blocks} onAction={handleSend} />
+                        <ChatBlocks
+                          blocks={msg.blocks}
+                          // Hien nhan cua chip/nut lam tin nhan cua khach, gui kem action
+                          onAction={(action, label) => handleSend(label || '', action)}
+                        />
                       )}
                     </div>
                     <span className="mt-1 px-1 text-[10px] text-ink-400">

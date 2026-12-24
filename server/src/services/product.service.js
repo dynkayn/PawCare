@@ -3,6 +3,8 @@ import { Category } from '../models/Category.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 import { slugify } from '../utils/slugify.js'
+import { vnRegex } from '../utils/vnSearch.js'
+import { toPage, toPageSize } from '../utils/paginate.js'
 
 // Gia hieu dung: salePrice ?? price
 export function effectivePrice(product) {
@@ -57,7 +59,7 @@ export async function listProducts(query = {}) {
   if (petType && petType !== 'all') match.petType = petType
   if (featured === 'true' || featured === true) match.isFeatured = true
   if (search) {
-    const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+    const rx = vnRegex(search)
     match.$or = [{ name: rx }, { brand: rx }]
   }
 
@@ -82,8 +84,8 @@ export async function listProducts(query = {}) {
     'name-asc': { name: 1 },
   }
 
-  const p = Math.max(1, Number(page) || 1)
-  const size = Math.max(1, Number(pageSize) || 12)
+  const p = toPage(page)
+  const size = toPageSize(pageSize, 12)
 
   if (sort === 'price-asc' || sort === 'price-desc') {
     // Sap xep theo gia hieu dung bang aggregate

@@ -82,12 +82,12 @@
 
   /* Label nho phia tren heading */
   .eyebrow {
-    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-600;
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-500;
   }
 
-  /* Chu gradient thuong hieu */
+  /* Chu mau thuong hieu (thiet ke moi dung mau phang, khong gradient) */
   .text-gradient-brand {
-    @apply bg-gradient-to-r from-brand-600 via-coral-500 to-honey-500 bg-clip-text text-transparent;
+    @apply text-brand-500;
   }
 
   /* Nen gradient mesh nhieu lop - dung cho section hero / footer */
@@ -170,10 +170,10 @@
   }
 
   .hero-swiper .swiper-pagination-bullet {
-    @apply h-1.5 w-6 rounded-full bg-white/45 opacity-100 transition-all duration-300;
+    @apply h-2.5 w-2.5 rounded-full bg-white/60 opacity-100 shadow transition-all duration-300;
   }
 
   .hero-swiper .swiper-pagination-bullet-active {
-    @apply w-10 bg-gradient-to-r from-brand-400 to-coral-400;
+    @apply w-6 bg-white;
   }
 }

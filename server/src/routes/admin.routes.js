@@ -12,6 +12,8 @@ import { idOf } from '../utils/ids.js'
 import { customerCounts } from '../services/user.service.js'
 import { serializePet } from '../services/pet.service.js'
 import { serializeAppointment } from '../services/appointment.service.js'
+import { vnRegex } from '../utils/vnSearch.js'
+import { toPage, toPageSize } from '../utils/paginate.js'
 
 export const adminRouter = Router()
 
@@ -37,11 +39,11 @@ adminRouter.get(
     const { search, page = 1, pageSize = 10 } = req.query
     const match = { role: 'customer' }
     if (search) {
-      const rx = new RegExp(String(search).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+      const rx = vnRegex(search)
       match.$or = [{ name: rx }, { email: rx }]
     }
-    const p = Math.max(1, Number(page) || 1)
-    const size = Math.max(1, Number(pageSize) || 10)
+    const p = toPage(page)
+    const size = toPageSize(pageSize, 10)
 
     const [users, total] = await Promise.all([
       User.find(match).sort({ createdAt: -1 }).skip((p - 1) * size).limit(size),

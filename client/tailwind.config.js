@@ -4,18 +4,57 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Mau thuong hieu: san ho cam (am, than thien voi thu cung)
+        // Mau thuong hieu: xanh ngoc dam (nut chinh, tieu de) - theo pawiepethouse.com
         brand: {
-          50: '#FFF4ED',
-          100: '#FFE6D5',
-          200: '#FFC9AB',
-          300: '#FFA375',
-          400: '#FF7A3D',
-          500: '#FF5C1A',
-          600: '#F03D00',
-          700: '#C72D02',
-          800: '#9E260B',
-          900: '#7F230D',
+          50: '#EAF4F5',
+          100: '#CFE6E9',
+          200: '#A3CFD5',
+          300: '#6FB2BC',
+          400: '#3F95A2',
+          500: '#1C7A88',
+          600: '#0F6472',
+          700: '#0E5260',
+          800: '#0F444F',
+          900: '#0F3942',
+        },
+        // Xanh ngoc dam cho thanh tren cung, nen dam
+        forest: {
+          50: '#EAF4F5',
+          100: '#CFE6E9',
+          200: '#A3CFD5',
+          300: '#6FB2BC',
+          400: '#3F95A2',
+          500: '#1C7A88',
+          600: '#127082',
+          700: '#0E5F6E',
+          800: '#0D4F5C',
+          900: '#0C414B',
+          950: '#082D34',
+        },
+        // Xanh ngoc sang cho the tin tuc / feedback
+        aqua: {
+          100: '#D7F0F4',
+          300: '#7CCAD6',
+          400: '#4DB3C4',
+          500: '#38A3B5',
+          600: '#2B8A9B',
+        },
+        // Be cat: the san pham, chan trang, khoi gia tri
+        sand: {
+          50: '#FAF5EC',
+          100: '#F3EADB',
+          200: '#EADCC3',
+          300: '#E6D5B8',
+          400: '#D8C29C',
+          500: '#C5A877',
+          600: '#A88A57',
+        },
+        // Nen kem cua trang
+        cream: {
+          50: '#FBF8F4',
+          100: '#F6F1EA',
+          200: '#EFE6D8',
+          300: '#E6D5B8',
         },
         // Accent 1: mint tuoi (dich vu, thanh cong, suc khoe)
         mint: {
@@ -98,16 +137,16 @@ export default {
         },
         // Alias tuong thich nguoc (code cu dung primary/secondary van chay)
         primary: {
-          50: '#FFF4ED',
-          100: '#FFE6D5',
-          200: '#FFC9AB',
-          300: '#FFA375',
-          400: '#FF7A3D',
-          500: '#FF5C1A',
-          600: '#F03D00',
-          700: '#C72D02',
-          800: '#9E260B',
-          900: '#7F230D',
+          50: '#EAF4F5',
+          100: '#CFE6E9',
+          200: '#A3CFD5',
+          300: '#6FB2BC',
+          400: '#3F95A2',
+          500: '#1C7A88',
+          600: '#0F6472',
+          700: '#0E5260',
+          800: '#0F444F',
+          900: '#0F3942',
         },
         secondary: {
           50: '#ECFDF7',
@@ -123,8 +162,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+        sans: ['Quicksand', 'system-ui', 'sans-serif'],
+        display: ['Montserrat', 'sans-serif'],
+        script: ['"Dancing Script"', 'cursive'],
       },
       fontSize: {
         xs: ['0.75rem', { lineHeight: '1.35rem' }],
@@ -151,7 +191,7 @@ export default {
         card: '0 4px 16px -4px rgb(28 25 23 / 0.08), 0 2px 6px -2px rgb(28 25 23 / 0.05)',
         'card-hover': '0 12px 32px -8px rgb(28 25 23 / 0.14), 0 4px 12px -4px rgb(28 25 23 / 0.08)',
         lift: '0 12px 32px -8px rgb(28 25 23 / 0.14), 0 4px 12px -4px rgb(28 25 23 / 0.08)',
-        glow: '0 8px 32px -6px rgb(255 92 26 / 0.35)',
+        glow: '0 8px 24px -6px rgb(14 95 110 / 0.35)',
         'glow-lilac': '0 8px 32px -6px rgb(139 92 246 / 0.32)',
         inner: 'inset 0 1px 2px 0 rgb(28 25 23 / 0.06)',
       },

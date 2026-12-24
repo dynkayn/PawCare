@@ -21,11 +21,19 @@ export async function listCategories() {
   }))
 }
 
-export async function createCategory({ name }) {
+// Trung neu slug trung HOAC ten (bo dau, khong phan biet hoa/thuong) trung.
+// Can so ca ten vi slug co the da duoc dat tay khac ten (vd "Thức ăn hạt" -> "thuc-an").
+async function assertUniqueCategory(name, excludeId) {
   const slug = slugify(name)
-  if (await Category.findOne({ slug })) {
+  const others = await Category.find(excludeId ? { _id: { $ne: excludeId } } : {}).lean()
+  if (others.some((c) => c.slug === slug || slugify(c.name) === slug)) {
     throw ApiError.conflict('Danh mục này đã tồn tại')
   }
+  return slug
+}
+
+export async function createCategory({ name }) {
+  const slug = await assertUniqueCategory(name)
   const created = await Category.create({ name, slug })
   return { id: idOf(created), name: created.name, slug: created.slug, productCount: 0 }
 }
@@ -33,9 +41,7 @@ export async function createCategory({ name }) {
 export async function updateCategory(id, { name }) {
   const category = await Category.findById(id)
   if (!category) throw ApiError.notFound('Không tìm thấy danh mục')
-  const slug = slugify(name)
-  const dup = await Category.findOne({ slug, _id: { $ne: id } })
-  if (dup) throw ApiError.conflict('Danh mục này đã tồn tại')
+  const slug = await assertUniqueCategory(name, id)
   category.name = name
   category.slug = slug
   await category.save()
