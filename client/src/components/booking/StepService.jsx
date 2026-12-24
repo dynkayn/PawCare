@@ -38,7 +38,7 @@ export default function StepService({ selectedId, onSelect }) {
                       : 'hover:ring-2 hover:ring-ink-200'
                   }`}
                 >
-                  <ServiceCard service={service} />
+                  <ServiceCard service={service} linked={false} />
                 </div>
               </button>
             ))}
