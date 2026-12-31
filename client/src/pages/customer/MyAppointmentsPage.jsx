@@ -12,7 +12,7 @@ import { useFetch } from '../../hooks/useFetch'
 import { getMyAppointments, cancelAppointment } from '../../api/appointments.api'
 import { getServices } from '../../api/services.api'
 import { getMyPets } from '../../api/pets.api'
-import { APPOINTMENT_STATUS, ROUTES } from '../../utils/constants'
+import { APPOINTMENT_STATUS, CANCEL_WINDOW_HOURS, ROUTES } from '../../utils/constants'
 import { formatDateTime, formatPrice, formatDuration, hoursUntil } from '../../utils/format'
 
 const TABS = [
@@ -27,15 +27,18 @@ export default function MyAppointmentsPage() {
   const [rescheduling, setRescheduling] = useState(null)
   const [cancelLoading, setCancelLoading] = useState(false)
 
-  const { data, loading, error, reload } = useFetch(
-    () => getMyAppointments({ pageSize: 100 }),
-    []
-  )
+  const [fetchedAt, setFetchedAt] = useState(() => Date.now())
+  const { data, loading, error, reload } = useFetch(async () => {
+    const result = await getMyAppointments({ pageSize: 100 })
+    setFetchedAt(Date.now())
+    return result
+  }, [])
   const { data: services } = useFetch(() => getServices({ pageSize: 50 }), [])
   const { data: pets } = useFetch(() => getMyPets(), [])
 
   const all = data?.items || []
-  const now = Date.now()
+  // Moc thoi gian de chia tab "Sap toi", cap nhat lai moi lan tai danh sach
+  const now = fetchedAt
   const filtered = all.filter((item) => {
     const start = new Date(item.startTime).getTime()
     if (tab === 'upcoming') {
@@ -120,7 +123,7 @@ export default function MyAppointmentsPage() {
                 const canCancel =
                   item.status !== 'cancelled' &&
                   item.status !== 'completed' &&
-                  hoursUntil(item.startTime) >= 2
+                  hoursUntil(item.startTime) >= CANCEL_WINDOW_HOURS
                 const statusInfo = APPOINTMENT_STATUS[item.status] || APPOINTMENT_STATUS.pending
 
                 return (

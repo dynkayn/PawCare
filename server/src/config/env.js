@@ -33,6 +33,13 @@ export const env = {
     driver: process.env.MAIL_DRIVER || (process.env.SMTP_HOST ? 'smtp' : 'log'),
   },
 
+  // Tai khoan nhan chuyen khoan mac dinh. Admin doi duoc o trang Cai dat; de trong thi chi nhan COD
+  bank: {
+    bin: process.env.BANK_BIN || '970407',
+    account: process.env.BANK_ACCOUNT || '',
+    holder: process.env.BANK_HOLDER || '',
+  },
+
   // Dia chi frontend de tao link trong email
   clientUrl: process.env.CLIENT_URL || process.env.CORS_ORIGIN || 'http://localhost:5173',
 }

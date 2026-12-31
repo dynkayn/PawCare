@@ -1,19 +1,19 @@
 import { Link } from 'react-router-dom'
 import { PawPrint } from 'lucide-react'
 
-// Tieu de khoi kieu Pawie: dau chan nho phia tren + chu in hoa dam mau xanh ngoc
+// Tieu de khoi kieu Pawie: logo vang phia tren + chu in hoa dam mau xanh ngoc
 export function PawHeading({ title, subtitle, light = false, align = 'center', className = '' }) {
   const center = align === 'center'
   return (
     <div className={`mb-10 ${center ? 'text-center' : ''} ${className}`}>
-      <span
-        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border-2 ${
-          light ? 'border-white/60 text-white' : 'border-sand-400 text-sand-500'
-        }`}
+      <img
+        src="/images/pawie/trangchu/logo.webp"
+        alt=""
         aria-hidden="true"
-      >
-        <PawPrint className="h-5 w-5" />
-      </span>
+        width="480"
+        height="350"
+        className={`h-14 w-auto ${center ? 'mx-auto' : 'mx-auto lg:mx-0'}`}
+      />
       <h2
         className={`mt-3 font-display text-3xl font-extrabold uppercase tracking-tight md:text-[2.6rem] ${
           light ? 'text-white' : 'text-forest-700'

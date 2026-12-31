@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 const Select = forwardRef(function Select(
@@ -16,7 +16,8 @@ const Select = forwardRef(function Select(
   },
   ref
 ) {
-  const inputId = id || rest.name
+  const autoId = useId()
+  const inputId = id || rest.name || autoId
   return (
     <div className={containerClassName}>
       {label && (
@@ -41,7 +42,7 @@ const Select = forwardRef(function Select(
           {children}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+          className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500"
           aria-hidden="true"
         />
       </div>

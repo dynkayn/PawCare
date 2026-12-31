@@ -5,7 +5,9 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import prettier from 'eslint-config-prettier'
 
 export default [
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', 'scripts'] },
+  // Comment eslint-disable dung chung voi oxlint (vd. no-console), nen khong bao "thua"
+  { linterOptions: { reportUnusedDisableDirectives: 'off' } },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -27,7 +29,7 @@ export default [
       ...react.configs.flat['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       ...prettier.rules,
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
       'react/prop-types': 'off',
     },
   },

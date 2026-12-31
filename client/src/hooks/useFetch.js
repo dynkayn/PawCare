@@ -7,7 +7,13 @@ export function useFetch(fetcher, deps = [], options = {}) {
   const [error, setError] = useState(null)
   const mounted = useRef(true)
   const fetcherRef = useRef(fetcher)
-  fetcherRef.current = fetcher
+  // Doi ngay lien tuc: ket qua cua lan goi cu den tre khong duoc de len lan moi
+  const latest = useRef(0)
+
+  // Luon giu ham fetcher moi nhat ma khong lam load() doi danh tinh
+  useEffect(() => {
+    fetcherRef.current = fetcher
+  })
 
   useEffect(() => {
     mounted.current = true
@@ -17,21 +23,25 @@ export function useFetch(fetcher, deps = [], options = {}) {
   }, [])
 
   const load = useCallback(async (...args) => {
+    const call = ++latest.current
+    const isCurrent = () => mounted.current && call === latest.current
     setLoading(true)
     setError(null)
     try {
       const result = await fetcherRef.current(...args)
-      if (mounted.current) setData(result)
+      if (isCurrent()) setData(result)
       return result
     } catch (err) {
-      if (mounted.current) setError(err.message || 'Đã có lỗi xảy ra')
+      if (isCurrent()) setError(err.message || 'Đã có lỗi xảy ra')
       return null
     } finally {
-      if (mounted.current) setLoading(false)
+      if (isCurrent()) setLoading(false)
     }
   }, [])
 
   useEffect(() => {
+    // Tai du lieu moi khi deps doi la dung muc dich cua effect (dong bo voi API ben ngoai)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (immediate) load()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)

@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react'
-import { CalendarDays, Clock, ChevronRight } from 'lucide-react'
+import { CalendarDays, Clock, ChevronLeft, ChevronRight } from 'lucide-react'
 import { dayjs } from '../../utils/format'
-import { useAvailability } from '../../hooks/useAvailability'
+import { useAvailability, useAvailabilityDays } from '../../hooks/useAvailability'
 
-function buildCalendarDays() {  const days = []
+const WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
+const DAYS_PER_PAGE = 10
+
+function buildCalendarDays() {
+  const days = []
   const today = dayjs().tz('Asia/Ho_Chi_Minh').startOf('day')
   for (let i = 0; i < 30; i += 1) {
     const date = today.add(i, 'day')
@@ -11,7 +15,7 @@ function buildCalendarDays() {  const days = []
       value: date.format('YYYY-MM-DD'),
       day: date.format('DD'),
       weekday: date.format('DD/MM'),
-      label: date.format('dddd'),
+      label: WEEKDAYS[date.day()],
       isToday: i === 0,
       isPast: false,
     })
@@ -19,9 +23,38 @@ function buildCalendarDays() {  const days = []
   return days
 }
 
-export default function StepSchedule({ date, onDateChange, time, onTimeChange, serviceId }) {
-  const [monthOffset, setMonthOffset] = useState(0)
+const DAY_STATUS = {
+  open: { label: 'Còn chỗ', className: 'text-emerald-700' },
+  few: { label: 'Sắp kín', className: 'text-amber-700' },
+  full: { label: 'Hết chỗ', className: 'text-ink-500' },
+}
+
+// `overview`: noi goi da tai tong quan cac ngay thi dua vao de khong tai lai
+export default function StepSchedule({ overview, ...props }) {
+  return overview ? <ScheduleView overview={overview} {...props} /> : <ScheduleWithOverview {...props} />
+}
+
+function ScheduleWithOverview(props) {
+  return <ScheduleView overview={useAvailabilityDays(props.serviceId)} {...props} />
+}
+
+function ScheduleView({
+  title = 'Chọn ngày và giờ',
+  intro = 'Chọn ngày bạn muốn đưa bé đến PawCare, sau đó chọn khung giờ còn trống.',
+  date,
+  onDateChange,
+  time,
+  onTimeChange,
+  serviceId,
+  overview,
+}) {
   const days = useMemo(() => buildCalendarDays(), [])
+  // Mo san trang chua ngay da chon (khi quay lai tu buoc sau)
+  const [dayPage, setDayPage] = useState(() =>
+    Math.max(0, Math.floor(days.findIndex((d) => d.value === date) / DAYS_PER_PAGE))
+  )
+  const infoOf = (value) => overview.days.find((d) => d.date === value)
+  const lastDayPage = Math.ceil(days.length / DAYS_PER_PAGE) - 1
   const { slots, loading, error, reload } = useAvailability(date, serviceId)
 
   const availableCount = slots.filter((s) => s.available).length
@@ -29,9 +62,9 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-ink-900">Chọn ngày và giờ</h2>
+      <h2 className="text-lg font-bold text-ink-900">{title}</h2>
       <p className="mt-1 text-sm text-ink-600">
-        Chọn ngày bạn muốn đưa bé đến PawCare, sau đó chọn khung giờ còn trống.
+        {intro}
       </p>
 
       <div className="mt-6">
@@ -43,9 +76,18 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
           <div className="flex gap-1">
             <button
               type="button"
-              onClick={() => setMonthOffset((v) => v + 1)}
-              disabled={monthOffset >= 2}
-              aria-label="Tuần sau"
+              onClick={() => setDayPage((v) => v - 1)}
+              disabled={dayPage === 0}
+              aria-label="Các ngày trước"
+              className="rounded-lg p-1.5 text-ink-500 transition hover:bg-ink-100 disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setDayPage((v) => v + 1)}
+              disabled={dayPage >= lastDayPage}
+              aria-label="Các ngày sau"
               className="rounded-lg p-1.5 text-ink-500 transition hover:bg-ink-100 disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -53,23 +95,38 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-7 lg:grid-cols-10">
-          {days.slice(monthOffset * 7, monthOffset * 7 + 30).map((day) => {
+        <div className="mt-3 grid grid-cols-5 gap-2 lg:grid-cols-10">
+          {days.slice(dayPage * DAYS_PER_PAGE, (dayPage + 1) * DAYS_PER_PAGE).map((day) => {
             const isSelected = date === day.value
+            const status = infoOf(day.value)?.status
+            const statusId = `trang-thai-${day.value}`
             return (
               <button
                 key={day.value}
                 type="button"
                 onClick={() => onDateChange(day.value)}
                 aria-label={`Ngày ${day.weekday}`}
+                aria-describedby={status ? statusId : undefined}
+                aria-pressed={isSelected}
                 className={`rounded-xl border px-1 py-2.5 text-center transition ${
                   isSelected
                     ? 'border-brand-500 bg-brand-500 text-white'
-                    : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
+                    : status === 'full'
+                      ? 'border-ink-100 bg-ink-100 text-ink-500 hover:border-ink-300'
+                      : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
                 }`}
               >
-                <span className="block text-[11px] uppercase opacity-70">{day.label.slice(0, 3)}</span>
-                <span className="block text-sm font-bold">{day.day}</span>
+                <span className="block text-[11px] uppercase opacity-70">{day.label}</span>
+                <span className="block text-sm font-bold">{day.weekday}</span>
+                {/* Giu cho san de luoi ngay khong nhay khi tai xong */}
+                <span
+                  id={statusId}
+                  className={`mt-0.5 block min-h-4 text-[11px] font-semibold ${
+                    isSelected ? 'text-white' : DAY_STATUS[status]?.className || ''
+                  }`}
+                >
+                  {DAY_STATUS[status]?.label}
+                </span>
               </button>
             )
           })}
@@ -82,7 +139,8 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
           Chọn khung giờ
           {date && (
             <span className="font-normal text-ink-500">
-              ({new Date(`${date}T00:00:00`).toLocaleDateString('vi-VN')})
+              ({new Date(`${date}T00:00:00`).toLocaleDateString('vi-VN')}
+              {!loading && !error && availableCount > 0 ? `, còn ${availableCount} giờ trống` : ''})
             </span>
           )}
         </h3>
@@ -125,7 +183,7 @@ export default function StepSchedule({ date, onDateChange, time, onTimeChange, s
                       ? 'border-brand-500 bg-brand-500 text-white'
                       : slot.available
                         ? 'border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-brand-600'
-                        : 'cursor-not-allowed border-ink-100 bg-ink-100 text-ink-400 line-through'
+                        : 'cursor-not-allowed border-ink-100 bg-ink-100 text-ink-500 line-through'
                   }`}
                 >
                   {slot.time}

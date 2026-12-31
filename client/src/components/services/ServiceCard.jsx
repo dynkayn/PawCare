@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Clock } from 'lucide-react'
+import { Check, Clock } from 'lucide-react'
 import { formatPrice, formatDuration } from '../../utils/format'
 import { SERVICE_TYPE_LABELS } from '../../utils/constants'
 
@@ -12,7 +12,7 @@ export default function ServiceCard({ service, linked = true }) {
 
   const body = (
     <>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-sand-100">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sand-100">
         <img
           src={service.image}
           alt={service.name}
@@ -29,6 +29,16 @@ export default function ServiceCard({ service, linked = true }) {
           {service.name}
         </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-600">{service.description}</p>
+        {service.includes?.length > 0 && (
+          <ul className="mx-auto mt-3 space-y-1 text-left text-xs text-ink-700">
+            {service.includes.slice(0, 3).map((item) => (
+              <li key={item} className="flex items-start gap-1.5">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-700" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-auto flex items-center justify-center gap-3 pt-3 text-sm">
           <span className="font-display font-extrabold text-forest-700">
             Từ {formatPrice(minPrice)}

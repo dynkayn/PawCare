@@ -1,28 +1,26 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import toast from 'react-hot-toast'
-import { PawPrint, ShoppingCart } from 'lucide-react'
+import { ShoppingCart } from 'lucide-react'
 import { PawHeading, PawButton } from './PawHeading'
 import Reveal from '../ui/Reveal'
 import Skeleton from '../ui/Skeleton'
 import { useFetch } from '../../hooks/useFetch'
 import { getProducts } from '../../api/products.api'
-import { useCart } from '../../context/CartContext'
+import { useCartNotify } from '../../hooks/useCartNotify'
 import { useHomeContent } from '../../context/HomeContentContext'
 import { formatPrice } from '../../utils/format'
 import { ROUTES, CATEGORY_SLUGS } from '../../utils/constants'
 
 // The san pham kieu Pawie: khung be cat, anh nen trang, ten + gia can giua
 function SandProductCard({ product }) {
-  const { addItem } = useCart()
+  const { addToCart } = useCartNotify()
   const price = product.salePrice != null ? product.salePrice : product.price
   const outOfStock = product.stock <= 0
 
   function handleAdd(event) {
     event.preventDefault()
     if (outOfStock) return
-    addItem(product, 1)
-    toast.success(`Đã thêm "${product.name}" vào giỏ hàng`)
+    addToCart(product)
   }
 
   return (
@@ -50,7 +48,7 @@ function SandProductCard({ product }) {
           <button
             type="button"
             onClick={handleAdd}
-            aria-label={`Thêm ${product.name} vào giỏ hàng`}
+            aria-label={`Thêm vào giỏ: ${product.name}`}
             className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-forest-700 text-white opacity-100 shadow transition hover:bg-forest-800 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
           >
             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
@@ -85,22 +83,12 @@ export default function BestSellerProducts() {
 
   return (
     <section className="relative overflow-hidden py-16 md:py-20">
-      {/* Dau chan trang tri */}
-      <div className="pointer-events-none absolute inset-x-0 top-10 hidden justify-between px-[8%] text-sand-400 lg:flex" aria-hidden="true">
-        <div className="flex gap-6">
-          <PawPrint className="h-10 w-10 -rotate-12 fill-current" />
-          <PawPrint className="mt-10 h-7 w-7 rotate-12 fill-current" />
-          <PawPrint className="h-5 w-5 -rotate-6 fill-current" />
-        </div>
-        <div className="flex gap-6">
-          <PawPrint className="h-5 w-5 rotate-6 fill-current" />
-          <PawPrint className="mt-10 h-7 w-7 -rotate-12 fill-current" />
-          <PawPrint className="h-10 w-10 rotate-12 fill-current" />
-        </div>
-      </div>
+      {/* Hinh ve thu cung hai ben tieu de */}
+      <img src="/images/pawie/trangchu/thu-cung-1.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute left-[2%] top-6 hidden w-[clamp(300px,25vw,420px)] xl:block" />
+      <img src="/images/pawie/trangchu/thu-cung-2.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute right-[3%] top-6 hidden w-[clamp(240px,21vw,320px)] xl:block" />
 
       <div className="container-page relative">
-        <PawHeading title={content.featuredProductsTitle || 'Sản phẩm bán chạy'} className="!mb-6" />
+        <PawHeading title={content.featuredProductsTitle || 'Sản phẩm bán chạy'} subtitle={content.featuredProductsSubtitle} className="mx-auto !mb-8 xl:max-w-[560px]" />
 
         <div className="mb-10 flex justify-start gap-2 overflow-x-auto pb-1 hide-scrollbar md:justify-center">
           {[{ slug: 'all', label: 'Tất cả' }, ...CATEGORY_SLUGS].map((cat) => (

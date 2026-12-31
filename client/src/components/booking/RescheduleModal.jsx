@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import toast from 'react-hot-toast'
 import Modal from '../ui/Modal'
 import Button from '../ui/Button'
@@ -6,17 +6,25 @@ import { useAvailability } from '../../hooks/useAvailability'
 import { rescheduleAppointment } from '../../api/appointments.api'
 import { dayjs } from '../../utils/format'
 
+function dateOf(appointment) {
+  if (!appointment) return ''
+  return dayjs(appointment.startTime).tz('Asia/Ho_Chi_Minh').format('YYYY-MM-DD')
+}
+
 export default function RescheduleModal({ appointment, onClose, onDone }) {
-  const [date, setDate] = useState('')
+  const [date, setDate] = useState(() => dateOf(appointment))
   const [time, setTime] = useState('')
   const [saving, setSaving] = useState(false)
 
-  useEffect(() => {
-    if (!appointment) return
-    const start = dayjs(appointment.startTime).tz('Asia/Ho_Chi_Minh')
-    setDate(start.format('YYYY-MM-DD'))
-    setTime('')
-  }, [appointment])
+  // Mo modal cho lich khac thi dat lai ngay theo lich do
+  const [current, setCurrent] = useState(appointment)
+  if (current !== appointment) {
+    setCurrent(appointment)
+    if (appointment) {
+      setDate(dateOf(appointment))
+      setTime('')
+    }
+  }
 
   const { slots, loading } = useAvailability(date, appointment?.serviceId)
 

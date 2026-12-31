@@ -1,11 +1,15 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
 import { getMe, login, register } from '../api/auth.api'
+import { SESSION_EXPIRED_EVENT } from '../api/http'
+import toast from 'react-hot-toast'
+import { notifySessionExpired } from '../utils/notify'
 
 const AuthContext = createContext(null)
 
 const TOKEN_KEY = 'pawcare.token'
 const USER_KEY = 'pawcare.user'
 const SESSION_KEY = 'pawcare.session.v1'
+export const CHAT_KEY = 'pawcare.chat.v1'
 
 function safeParse(raw, fallback = null) {
   if (!raw) return fallback
@@ -56,6 +60,15 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let cancelled = false
+    function expireSession() {
+      // Nhieu API cung tra 401 thi chi xu ly lan dau
+      if (!window.localStorage.getItem(TOKEN_KEY)) return
+      logoutLocal()
+      dispatch({ type: 'LOGOUT' })
+      notifySessionExpired()
+    }
+    window.addEventListener(SESSION_EXPIRED_EVENT, expireSession)
+
     async function restore() {
       if (!state.token) {
         dispatch({ type: 'RESTORE', user: null, token: null })
@@ -66,15 +79,21 @@ export function AuthProvider({ children }) {
         if (cancelled) return
         window.localStorage.setItem(USER_KEY, JSON.stringify(user))
         dispatch({ type: 'RESTORE', user, token: state.token })
-      } catch {
+      } catch (error) {
         if (cancelled) return
-        logoutLocal()
-        dispatch({ type: 'LOGOUT' })
+        // Mat mang hay may chu loi thi giu dang nhap, chi dang xuat khi token khong con hop le
+        if (error.code !== 401 && state.user) {
+          dispatch({ type: 'RESTORE', user: state.user, token: state.token })
+        } else {
+          expireSession()
+          dispatch({ type: 'LOGOUT' })
+        }
       }
     }
     restore()
     return () => {
       cancelled = true
+      window.removeEventListener(SESSION_EXPIRED_EVENT, expireSession)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -83,6 +102,10 @@ export function AuthProvider({ children }) {
     window.localStorage.removeItem(TOKEN_KEY)
     window.localStorage.removeItem(USER_KEY)
     window.localStorage.removeItem(SESSION_KEY)
+    // Cuoc tro chuyen co the chua lich hen, ten be cua nguoi vua dang xuat
+    window.sessionStorage.removeItem(CHAT_KEY)
+    // Bo thong bao cu nhu "Da them ... Xem gio", chung khong con dung sau khi dang xuat
+    toast.remove()
   }
 
   async function handleLogin(credentials) {

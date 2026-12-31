@@ -16,7 +16,7 @@ export default function AdminRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to={ROUTES.login} state={{ from: location.pathname }} replace />
+    return <Navigate to={ROUTES.login} state={{ from: location.pathname + location.search }} replace />
   }
 
   if (!isAdmin) {

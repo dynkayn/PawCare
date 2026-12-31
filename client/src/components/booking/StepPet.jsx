@@ -6,7 +6,9 @@ import PetFormModal from './PetFormModal'
 import { useFetch } from '../../hooks/useFetch'
 import { getMyPets } from '../../api/pets.api'
 import { PET_TYPE_LABELS } from '../../utils/constants'
-import { calculateAge } from '../../utils/format'
+import { calculateAge, formatPrice } from '../../utils/format'
+import { calcServicePrice } from '../../utils/pricing'
+
 export default function StepPet({ selectedId, onSelect, service }) {
   const [modalOpen, setModalOpen] = useState(false)
   const { data: pets, loading, error, reload } = useFetch(() => getMyPets(), [])
@@ -65,12 +67,7 @@ export default function StepPet({ selectedId, onSelect, service }) {
                     {service && (
                       <p className="mt-1.5 text-xs text-brand-600">
                         Giá dịch vụ:{' '}
-                        {service.priceTiers?.length
-                          ? service.priceTiers.find(
-                              (t) => pet.weight >= t.minKg && pet.weight <= t.maxKg
-                            )?.price ?? service.priceTiers[0].price
-                          : 0}{' '}
-                        đ
+                        {formatPrice(calcServicePrice(service, pet))}
                       </p>
                     )}
                   </div>

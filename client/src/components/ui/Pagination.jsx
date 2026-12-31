@@ -25,7 +25,7 @@ export default function Pagination({ page = 1, totalPages = 1, onChange, classNa
         const gap = index > 0 && p - visible[index - 1] > 1
         return (
           <span key={p} className="flex items-center gap-1">
-            {gap && <span className="px-1 text-ink-400">…</span>}
+            {gap && <span className="px-1 text-ink-500">…</span>}
             <button
               type="button"
               onClick={() => onChange(p)}

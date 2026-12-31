@@ -26,6 +26,10 @@ const orderSchema = new mongoose.Schema(
     phone: { type: String, required: true },
     name: { type: String, required: true },
     note: { type: String, default: '' },
+    paymentMethod: { type: String, enum: ['cod', 'bank_transfer'], default: 'cod' },
+    // Khach bam "Toi da chuyen khoan"; tien chi tinh la da nhan khi admin xac nhan
+    transferReportedAt: { type: Date, default: null },
+    paidAt: { type: Date, default: null },
     paymentStatus: { type: String, enum: ['unpaid', 'paid'], default: 'unpaid' },
     createdAt: { type: Date, default: Date.now },
   },

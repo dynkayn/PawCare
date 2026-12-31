@@ -15,7 +15,7 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-cream-100">
       <Header onOpenCart={() => setCartOpen(true)} onOpenMenu={() => setMenuOpen(true)} />
-      <main className="flex-1 pb-16 md:pb-0">
+      <main className="min-h-screen flex-1 pb-16 md:pb-0">
         <Outlet />
       </main>
       <Footer />

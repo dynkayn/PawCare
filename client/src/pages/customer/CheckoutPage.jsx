@@ -1,27 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useNavigate, Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import toast from 'react-hot-toast'
-import { Banknote, CheckCircle2, Package } from 'lucide-react'
+import { Banknote, CheckCircle2, Package, QrCode } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import Textarea from '../../components/ui/Textarea'
 import EmptyState from '../../components/ui/EmptyState'
+import ListState from '../../components/ui/ListState'
 import { useCart } from '../../context/CartContext'
 import { useAuth } from '../../context/AuthContext'
+import { useSettings } from '../../context/SettingsContext'
+import TransferPanel from '../../components/orders/TransferPanel'
 import { createOrder } from '../../api/orders.api'
 import { checkoutSchema } from '../../utils/validators'
 import { formatPrice } from '../../utils/format'
+import { PAYMENT_METHOD, isTransfer } from '../../utils/payment'
 import { ROUTES } from '../../utils/constants'
 
+const METHODS = [
+  { value: 'cod', icon: Banknote, hint: 'Trả tiền cho nhân viên PawCare khi nhận được hàng.' },
+  { value: 'bank_transfer', icon: QrCode, hint: 'Quét mã QR sau khi đặt. PawCare giao hàng khi nhận được tiền.' },
+]
+
 export default function CheckoutPage() {
-  const { items, totalPrice, clearCart } = useCart()
+  const { settings } = useSettings()
+  const { items, totalPrice, loading, error, finishOrder, refreshCart, reloadCart } = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(null)
+
+  useEffect(refreshCart, [refreshCart])
 
   const {
     register,
@@ -34,6 +46,7 @@ export default function CheckoutPage() {
       phone: user?.phone || '',
       address: '',
       note: '',
+      paymentMethod: 'cod',
     },
   })
 
@@ -44,11 +57,15 @@ export default function CheckoutPage() {
         ...values,
         items: items.map((i) => ({ productId: i.product.id, qty: i.qty })),
       })
-      clearCart()
+      finishOrder()
       setDone(order)
+      // Nut dat hang nam cuoi trang: dua khach len dau de thay loi cam on va ma QR
+      window.scrollTo({ top: 0, behavior: 'instant' })
       toast.success('Đặt hàng thành công!')
-    } catch (error) {
-      toast.error(error.message)
+    } catch (err) {
+      toast.error(err.message)
+      // Thuong la vua het hang: lay lai ton kho moi nhat
+      refreshCart()
     } finally {
       setSubmitting(false)
     }
@@ -67,7 +84,9 @@ export default function CheckoutPage() {
               Cảm ơn bạn đã đặt hàng!
             </h1>
             <p className="mt-2 text-sm text-ink-600">
-              PawCare sẽ gọi điện xác nhận đơn hàng trong thời gian sớm nhất.
+              {isTransfer(done) && done.paymentStatus !== 'paid'
+                ? 'Đơn đã được giữ hàng. Bạn chuyển khoản theo thông tin bên dưới để PawCare giao hàng nhé.'
+                : 'PawCare sẽ gọi điện xác nhận đơn hàng trong thời gian sớm nhất.'}
             </p>
             <dl className="mt-6 space-y-2 rounded-xl bg-ink-50 p-4 text-left text-sm">
               <div className="flex justify-between">
@@ -78,11 +97,14 @@ export default function CheckoutPage() {
                 <dt className="text-ink-500">Tổng thanh toán</dt>
                 <dd className="font-semibold text-brand-600">{formatPrice(done.totalPrice)}</dd>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <dt className="text-ink-500">Thanh toán</dt>
-                <dd className="font-semibold text-ink-900">Khi nhận hàng (COD)</dd>
+                <dd className="text-right font-semibold text-ink-900">{PAYMENT_METHOD[done.paymentMethod] || PAYMENT_METHOD.cod}</dd>
               </div>
             </dl>
+            <div className="mt-4 empty:hidden">
+              <TransferPanel order={done} onChange={setDone} />
+            </div>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link to={ROUTES.orders}>
                 <Button>Xem đơn hàng của tôi</Button>
@@ -97,19 +119,22 @@ export default function CheckoutPage() {
     )
   }
 
-  if (items.length === 0) {
+  if (loading || error || items.length === 0) {
     return (
       <>
         <Helmet>
           <title>Thanh toán - PawCare</title>
         </Helmet>
-        <div className="container-page py-12">
-          <EmptyState
-            icon={Package}
-            title="Giỏ hàng đang trống"
-            description="Bạn cần có sản phẩm trong giỏ trước khi thanh toán."
-            action={{ label: 'Mua sắm ngay', onClick: () => navigate(ROUTES.products) }}
-          />
+        <div className="container-page py-8 md:py-12">
+          <h1 className="mb-6 text-2xl font-extrabold text-ink-900 md:text-3xl">Thanh toán</h1>
+          <ListState loading={loading} error={error} onRetry={reloadCart}>
+            <EmptyState
+              icon={Package}
+              title="Giỏ hàng đang trống"
+              description="Bạn cần có sản phẩm trong giỏ trước khi thanh toán."
+              action={{ label: 'Mua sắm ngay', onClick: () => navigate(ROUTES.products) }}
+            />
+          </ListState>
         </div>
       </>
     )
@@ -124,10 +149,10 @@ export default function CheckoutPage() {
       <div className="container-page py-8 md:py-12">
         <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Thanh toán</h1>
         <p className="mt-1.5 text-sm text-ink-600">
-          PawCare chỉ áp dụng phương thức thanh toán khi nhận hàng (COD).
+          Kiểm tra thông tin nhận hàng và chọn cách thanh toán.
         </p>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
           <form onSubmit={handleSubmit(onSubmit)} className="card p-5 md:p-6" noValidate>
             <h2 className="text-base font-bold text-ink-900">Thông tin nhận hàng</h2>
             <div className="mt-5 space-y-4">
@@ -157,15 +182,26 @@ export default function CheckoutPage() {
               />
             </div>
 
-            <div className="mt-6 rounded-lg border border-mint-200 bg-mint-50 p-4">
-              <p className="flex items-center gap-2 text-sm font-semibold text-mint-800">
-                <Banknote className="h-4 w-4" aria-hidden="true" />
-                Thanh toán khi nhận hàng (COD)
-              </p>
-              <p className="mt-1 text-xs text-mint-700">
-                Bạn sẽ thanh toán trực tiếp cho nhân viên PawCare khi nhận được hàng.
-              </p>
-            </div>
+            <fieldset className="mt-6">
+              <legend className="text-base font-bold text-ink-900">Cách thanh toán</legend>
+              <div className="mt-3 space-y-3">
+                {METHODS.filter((m) => m.value === 'cod' || settings.bankAccount).map(({ value, icon: Icon, hint }) => (
+                  <label
+                    key={value}
+                    className="flex cursor-pointer items-start gap-3 rounded-lg border border-ink-200 p-4 transition hover:border-brand-300 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50"
+                  >
+                    <input type="radio" value={value} className="mt-0.5 h-4 w-4 accent-brand-600" {...register('paymentMethod')} />
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-2 text-sm font-semibold text-ink-900">
+                        <Icon className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                        {PAYMENT_METHOD[value]}
+                      </span>
+                      <span className="mt-1 block text-xs text-ink-600">{hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
             <Button type="submit" loading={submitting} size="lg" className="mt-6 w-full">
               Xác nhận đặt hàng

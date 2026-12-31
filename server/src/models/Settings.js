@@ -14,6 +14,9 @@ const settingsSchema = new mongoose.Schema(
     openTime: { type: String, default: '08:00' },
     closeTime: { type: String, default: '20:00' },
     capacity: { type: Number, default: 3, min: [1, 'Số chỗ làm việc tối thiểu là 1'] },
+    bankBin: { type: String },
+    bankAccount: { type: String },
+    bankHolder: { type: String },
     slotStep: { type: Number, default: 30, min: [15, 'Độ dài khung giờ tối thiểu 15 phút'] },
   },
   schemaOptions

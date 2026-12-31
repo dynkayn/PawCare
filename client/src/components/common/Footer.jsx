@@ -185,7 +185,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         {/* pr-24: chua cho nut chat noi o goc phai duoi */}
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/50 sm:flex-row md:pr-24">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/75 sm:flex-row md:pr-24">
           <p>
             © {new Date().getFullYear()} {storeName}. Bảo lưu mọi quyền.
           </p>

@@ -13,6 +13,9 @@ function sessionUserId() {
 export async function mockCreateOrder(payload) {
   await delay()
   const db = getDb()
+  if (payload.paymentMethod === 'bank_transfer' && !db.settings.bankAccount) {
+    fail('Cửa hàng chưa nhận chuyển khoản, vui lòng chọn thanh toán khi nhận hàng', 400)
+  }
   const items = (payload.items || []).map((item) => {
     const product = db.products.find((p) => p.id === item.productId)
     if (!product) fail('Sản phẩm không tồn tại', 404)
@@ -42,10 +45,17 @@ export async function mockCreateOrder(payload) {
     phone: payload.phone,
     name: payload.name,
     note: payload.note || '',
+    paymentMethod: payload.paymentMethod || 'cod',
+    transferReportedAt: null,
+    paidAt: null,
     paymentStatus: 'unpaid',
     createdAt: new Date().toISOString(),
   }
   db.orders.push(order)
+  const cart = db.carts?.[order.userId]
+  if (cart) {
+    db.carts[order.userId] = cart.filter((i) => !items.some((o) => o.productId === i.productId))
+  }
   saveDb()
   return order
 }
@@ -78,6 +88,9 @@ export async function mockCancelOrder(id) {
   const order = db.orders.find((o) => o.id === id)
   if (!order) fail('Không tìm thấy đơn hàng', 404)
   if (order.status !== 'pending') fail('Chỉ hủy được đơn hàng đang chờ xử lý', 400)
+  if (order.paymentMethod === 'bank_transfer' && (order.paymentStatus === 'paid' || order.transferReportedAt)) {
+    fail('Đơn đã chuyển khoản, vui lòng gọi cửa hàng để được hủy và hoàn tiền', 400)
+  }
   order.status = 'cancelled'
   order.items.forEach((item) => {
     const product = db.products.find((p) => p.id === item.productId)
@@ -85,6 +98,30 @@ export async function mockCancelOrder(id) {
   })
   saveDb()
   return order
+}
+
+export async function mockReportTransfer(id) {
+  await delay()
+  const order = getDb().orders.find((o) => o.id === id && o.userId === sessionUserId())
+  if (!order) fail('Không tìm thấy đơn hàng', 404)
+  if (order.paymentMethod !== 'bank_transfer') fail('Đơn hàng này thanh toán khi nhận hàng', 400)
+  if (order.status === 'cancelled') fail('Đơn hàng đã bị hủy', 400)
+  order.transferReportedAt = order.transferReportedAt || new Date().toISOString()
+  saveDb()
+  return { ...order }
+}
+
+export async function mockConfirmPayment(id) {
+  await delay()
+  const order = getDb().orders.find((o) => o.id === id)
+  if (!order) fail('Không tìm thấy đơn hàng', 404)
+  if (order.paymentMethod !== 'bank_transfer') fail('Đơn hàng này thanh toán khi nhận hàng', 400)
+  if (order.status === 'cancelled') fail('Đơn hàng đã bị hủy', 400)
+  if (order.paymentStatus === 'paid') fail('Đơn hàng đã được xác nhận thanh toán', 400)
+  order.paymentStatus = 'paid'
+  order.paidAt = new Date().toISOString()
+  saveDb()
+  return { ...order }
 }
 
 export async function mockGetOrders(params = {}) {
@@ -96,10 +133,12 @@ export async function mockGetOrders(params = {}) {
   }
   if (params.search) {
     const q = params.search.toLowerCase()
+    const code = q.replace(/pawcare/g, '').replace(/[^a-z0-9]/g, '')
     items = items.filter((o) => {
       const user = db.users.find((u) => u.id === o.userId)
       return (
-        o.id.toLowerCase().includes(q) || (user && user.name.toLowerCase().includes(q))
+        o.id.toLowerCase().includes(q) ||
+        (code.length >= 4 && o.id.toLowerCase().replace(/[^a-z0-9]/g, '').includes(code)) || (user && user.name.toLowerCase().includes(q))
       )
     })
   }
@@ -121,6 +160,9 @@ export async function mockUpdateOrderStatus(id, payload) {
   const next = payload.status
   if (!flow[order.status].includes(next)) {
     fail(`Không thể chuyển trạng thái từ "${order.status}" sang "${next}"`, 400)
+  }
+  if (next === 'shipping' && order.paymentMethod === 'bank_transfer' && order.paymentStatus !== 'paid') {
+    fail('Đơn chuyển khoản chưa nhận được tiền, hãy bấm "Đã nhận tiền" trước khi giao', 400)
   }
   order.status = next
   if (next === 'completed') order.paymentStatus = 'paid'

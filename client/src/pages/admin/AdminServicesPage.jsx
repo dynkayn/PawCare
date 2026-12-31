@@ -19,6 +19,11 @@ import { formatPrice, formatDuration } from '../../utils/format'
 import { tierLabel } from '../../utils/pricing'
 
 const EMPTY_TIER = { minKg: 0, maxKg: 5, price: 0 }
+const GALLERY_MAX = 4
+
+// Form nhap moi dong mot y <-> du lieu luu dang mang
+const toLines = (list) => (list || []).join('\n')
+const fromLines = (text) => String(text || '').split('\n').map((l) => l.trim()).filter(Boolean)
 
 export default function AdminServicesPage() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -26,6 +31,7 @@ export default function AdminServicesPage() {
   const [saving, setSaving] = useState(false)
   const [togglingId, setTogglingId] = useState(null)
   const [image, setImage] = useState('')
+  const [gallery, setGallery] = useState([])
 
   const { data, loading, error, reload } = useFetch(
     () => getServices({ includeHidden: true, pageSize: 50 }),
@@ -44,6 +50,10 @@ export default function AdminServicesPage() {
       name: '',
       type: 'grooming',
       description: '',
+      suitableFor: '',
+      includes: '',
+      steps: '',
+      notes: '',
       duration: 60,
       image: '',
       priceTiers: [EMPTY_TIER],
@@ -57,11 +67,16 @@ export default function AdminServicesPage() {
       name: '',
       type: 'grooming',
       description: '',
+      suitableFor: '',
+      includes: '',
+      steps: '',
+      notes: '',
       duration: 60,
       image: '',
       priceTiers: [EMPTY_TIER],
     })
     setImage('')
+    setGallery([])
     setEditing(null)
     setModalOpen(true)
   }
@@ -73,9 +88,14 @@ export default function AdminServicesPage() {
       description: service.description,
       duration: service.duration,
       image: service.image,
+      suitableFor: service.suitableFor || '',
+      includes: toLines(service.includes),
+      steps: toLines(service.steps),
+      notes: toLines(service.notes),
       priceTiers: service.priceTiers.map((t) => ({ ...t })),
     })
     setImage(service.image || '')
+    setGallery((service.gallery || []).map((url) => ({ url, name: 'Ảnh phụ' })))
     setEditing(service)
     setModalOpen(true)
   }
@@ -90,13 +110,21 @@ export default function AdminServicesPage() {
       }))
       const sorted = [...tiers].sort((a, b) => a.minKg - b.minKg)
       for (let i = 1; i < sorted.length; i += 1) {
-        if (sorted[i].minKg <= sorted[i - 1].maxKg) {
+        if (sorted[i].minKg < sorted[i - 1].maxKg) {
           toast.error('Các khoảng cân nặng không được chồng lấn nhau')
           setSaving(false)
           return
         }
       }
-      const payload = { ...values, image: image || values.image, priceTiers: tiers }
+      const payload = {
+        ...values,
+        image: image || values.image,
+        gallery: gallery.map((g) => g.url),
+        includes: fromLines(values.includes),
+        steps: fromLines(values.steps),
+        notes: fromLines(values.notes),
+        priceTiers: tiers,
+      }
       if (editing) {
         await updateService(editing.id, payload)
         toast.success('Cập nhật dịch vụ thành công')
@@ -242,6 +270,14 @@ export default function AdminServicesPage() {
             {...register('description')}
           />
           <Input
+            label="Phù hợp với"
+            error={errors.suitableFor?.message}
+            {...register('suitableFor')}
+          />
+          <Textarea label="Dịch vụ bao gồm" hint="Mỗi dòng một ý" rows={4} {...register('includes')} />
+          <Textarea label="Quy trình thực hiện" hint="Mỗi dòng một bước" rows={5} {...register('steps')} />
+          <Textarea label="Lưu ý cho khách" hint="Mỗi dòng một ý" rows={3} {...register('notes')} />
+          <Input
             label="Thời lượng (phút)"
             type="number"
             error={errors.duration?.message}
@@ -255,6 +291,16 @@ export default function AdminServicesPage() {
               onChange={(list) => setImage(list[0]?.url || '')}
               max={1}
               urlLabel="Hoặc dán đường dẫn ảnh dịch vụ"
+            />
+          </div>
+
+          <div>
+            <p className="label-base">Ảnh phụ ở trang chi tiết (tối đa {GALLERY_MAX})</p>
+            <ImageUploader
+              value={gallery}
+              onChange={setGallery}
+              max={GALLERY_MAX}
+              urlLabel="Hoặc dán đường dẫn ảnh phụ"
             />
           </div>
 

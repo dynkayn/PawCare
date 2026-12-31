@@ -1,10 +1,11 @@
-import { getDb, saveDb } from './db'
+import { getDb, saveDb, isAdminSession } from './db'
 import { delay, fail, paginate, uid } from './helpers'
 
 export async function mockGetServices(params = {}) {
   await delay()
   const db = getDb()
-  let items = db.services.filter((s) => params.includeHidden || s.isActive)
+  const showHidden = params.includeHidden && isAdminSession()
+  let items = db.services.filter((s) => showHidden || s.isActive)
   if (params.type && params.type !== 'all') {
     items = items.filter((s) => s.type === params.type)
   }
@@ -19,7 +20,7 @@ export async function mockGetService(id) {
   await delay()
   const db = getDb()
   const service = db.services.find((s) => s.id === id)
-  if (!service) fail('Không tìm thấy dịch vụ', 404)
+  if (!service || (!service.isActive && !isAdminSession())) fail('Không tìm thấy dịch vụ', 404)
   return service
 }
 

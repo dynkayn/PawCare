@@ -5,6 +5,8 @@ import {
   mockGetMyOrders,
   mockGetOrderById,
   mockCancelOrder,
+  mockReportTransfer,
+  mockConfirmPayment,
   mockGetOrders,
   mockUpdateOrderStatus,
 } from '../mocks/orders.mock'
@@ -27,6 +29,16 @@ export function getOrder(id) {
 export function cancelOrder(id) {
   if (USE_MOCK) return mockCancelOrder(id)
   return http.put(`/orders/${id}/cancel`).then((r) => r.data)
+}
+
+export function reportTransfer(id) {
+  if (USE_MOCK) return mockReportTransfer(id)
+  return http.put(`/orders/${id}/report-transfer`).then((r) => r.data)
+}
+
+export function confirmPayment(id) {
+  if (USE_MOCK) return mockConfirmPayment(id)
+  return http.put(`/orders/${id}/confirm-payment`).then((r) => r.data)
 }
 
 export function getOrders(params = {}) {

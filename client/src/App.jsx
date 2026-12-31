@@ -5,6 +5,7 @@ import AdminLayout from './layouts/AdminLayout'
 import AuthLayout from './layouts/AuthLayout'
 import PrivateRoute from './routes/PrivateRoute'
 import AdminRoute from './routes/AdminRoute'
+import ScrollToTop from './components/common/ScrollToTop'
 import Spinner from './components/ui/Spinner'
 import { lazyWithRetry } from './utils/lazyWithRetry'
 
@@ -15,6 +16,7 @@ const ProductsPage = lazyWithRetry(() => import('./pages/public/ProductsPage'))
 const ProductDetailPage = lazyWithRetry(() => import('./pages/public/ProductDetailPage'))
 const CartPage = lazyWithRetry(() => import('./pages/public/CartPage'))
 const NewsPage = lazyWithRetry(() => import('./pages/public/NewsPage'))
+const NewsDetailPage = lazyWithRetry(() => import('./pages/public/NewsDetailPage'))
 const ContactPage = lazyWithRetry(() => import('./pages/public/ContactPage'))
 const LoginPage = lazyWithRetry(() => import('./pages/public/LoginPage'))
 const RegisterPage = lazyWithRetry(() => import('./pages/public/RegisterPage'))
@@ -51,104 +53,108 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <Suspense fallback={<PageFallback />}>
-      <Routes>
-        <Route element={<PublicLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="dich-vu" element={<ServicesPage />} />
-          <Route path="dich-vu/:id" element={<ServiceDetailPage />} />
-          <Route path="san-pham" element={<ProductsPage />} />
-          <Route path="san-pham/:slug" element={<ProductDetailPage />} />
-          <Route path="gio-hang" element={<CartPage />} />
-          <Route path="tin-tuc" element={<NewsPage />} />
-          <Route path="lien-he" element={<ContactPage />} />
-          <Route path="khong-co-quyen" element={<ForbiddenPage />} />
-          <Route
-            path="dat-lich"
-            element={
-              <PrivateRoute>
-                <BookingPage />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="thanh-toan"
-            element={
-              <PrivateRoute>
-                <CheckoutPage />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="tai-khoan"
-            element={
-              <PrivateRoute>
-                <ProfilePage />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="tai-khoan/thu-cung"
-            element={
-              <PrivateRoute>
-                <MyPetsPage />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="tai-khoan/lich-hen"
-            element={
-              <PrivateRoute>
-                <MyAppointmentsPage />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="tai-khoan/don-hang"
-            element={
-              <PrivateRoute>
-                <MyOrdersPage />
-              </PrivateRoute>
-            }
-          />
-          <Route
-            path="tai-khoan/don-hang/:id"
-            element={
-              <PrivateRoute>
-                <OrderDetailPage />
-              </PrivateRoute>
-            }
-          />
-        </Route>
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route element={<PublicLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="dich-vu" element={<ServicesPage />} />
+            <Route path="dich-vu/:id" element={<ServiceDetailPage />} />
+            <Route path="san-pham" element={<ProductsPage />} />
+            <Route path="san-pham/:slug" element={<ProductDetailPage />} />
+            <Route path="gio-hang" element={<CartPage />} />
+            <Route path="tin-tuc" element={<NewsPage />} />
+            <Route path="tin-tuc/:id" element={<NewsDetailPage />} />
+            <Route path="lien-he" element={<ContactPage />} />
+            <Route path="khong-co-quyen" element={<ForbiddenPage />} />
+            <Route
+              path="dat-lich"
+              element={
+                <PrivateRoute>
+                  <BookingPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="thanh-toan"
+              element={
+                <PrivateRoute>
+                  <CheckoutPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="tai-khoan"
+              element={
+                <PrivateRoute>
+                  <ProfilePage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="tai-khoan/thu-cung"
+              element={
+                <PrivateRoute>
+                  <MyPetsPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="tai-khoan/lich-hen"
+              element={
+                <PrivateRoute>
+                  <MyAppointmentsPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="tai-khoan/don-hang"
+              element={
+                <PrivateRoute>
+                  <MyOrdersPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="tai-khoan/don-hang/:id"
+              element={
+                <PrivateRoute>
+                  <OrderDetailPage />
+                </PrivateRoute>
+              }
+            />
+          </Route>
 
-        <Route element={<AuthLayout />}>
-          <Route path="dang-nhap" element={<LoginPage />} />
-          <Route path="dang-ky" element={<RegisterPage />} />
-        </Route>
+          <Route element={<AuthLayout />}>
+            <Route path="dang-nhap" element={<LoginPage />} />
+            <Route path="dang-ky" element={<RegisterPage />} />
+          </Route>
 
-        <Route
-          path="admin"
-          element={
-            <AdminRoute>
-              <AdminLayout />
-            </AdminRoute>
-          }
-        >
-          <Route index element={<AdminDashboardPage />} />
-          <Route path="lich-hen" element={<AdminAppointmentsPage />} />
-          <Route path="dich-vu" element={<AdminServicesPage />} />
-          <Route path="san-pham" element={<AdminProductsPage />} />
-          <Route path="danh-muc" element={<AdminCategoriesPage />} />
-          <Route path="don-hang" element={<AdminOrdersPage />} />
-          <Route path="khach-hang" element={<AdminCustomersPage />} />
-          <Route path="lien-he" element={<AdminContactsPage />} />
-          <Route path="nhan-tin" element={<AdminNewsletterPage />} />
-          <Route path="cai-dat" element={<AdminSettingsPage />} />
-          <Route path="trang-chu" element={<AdminHomeContentPage />} />
-        </Route>
+          <Route
+            path="admin"
+            element={
+              <AdminRoute>
+                <AdminLayout />
+              </AdminRoute>
+            }
+          >
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="lich-hen" element={<AdminAppointmentsPage />} />
+            <Route path="dich-vu" element={<AdminServicesPage />} />
+            <Route path="san-pham" element={<AdminProductsPage />} />
+            <Route path="danh-muc" element={<AdminCategoriesPage />} />
+            <Route path="don-hang" element={<AdminOrdersPage />} />
+            <Route path="khach-hang" element={<AdminCustomersPage />} />
+            <Route path="lien-he" element={<AdminContactsPage />} />
+            <Route path="nhan-tin" element={<AdminNewsletterPage />} />
+            <Route path="cai-dat" element={<AdminSettingsPage />} />
+            <Route path="trang-chu" element={<AdminHomeContentPage />} />
+          </Route>
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Suspense>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </>
   )
 }

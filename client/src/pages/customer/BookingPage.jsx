@@ -11,8 +11,17 @@ import StepConfirm from '../../components/booking/StepConfirm'
 import Button from '../../components/ui/Button'
 import { getServices } from '../../api/services.api'
 import { createAppointment } from '../../api/appointments.api'
+import { dayjs } from '../../utils/format'
 import { calcServicePrice } from '../../utils/pricing'
 import { ROUTES } from '../../utils/constants'
+
+// Ngay gio chon san tu trang dich vu hoac chatbot
+function slotFromUrl(params) {
+  const date = params.get('date') || ''
+  const time = params.get('time') || ''
+  const ok = /^\d{4}-\d{2}-\d{2}$/.test(date) && dayjs(date).isValid() && /^([01]\d|2[0-3]):[0-5]\d$/.test(time)
+  return ok ? { date, time } : { date: '', time: '' }
+}
 
 const STEP_KEYS = ['service', 'pet', 'schedule', 'confirm']
 
@@ -22,8 +31,9 @@ export default function BookingPage() {
   const [step, setStep] = useState(0)
   const [service, setService] = useState(null)
   const [pet, setPet] = useState(null)
-  const [date, setDate] = useState('')
-  const [time, setTime] = useState('')
+  const [preset] = useState(() => slotFromUrl(params))
+  const [date, setDate] = useState(preset.date)
+  const [time, setTime] = useState(preset.time)
   const [note, setNote] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
@@ -34,10 +44,12 @@ export default function BookingPage() {
     getServices({ pageSize: 50 })
       .then((data) => {
         const found = data.items?.find((s) => s.id === serviceIdFromUrl)
-        if (found) setService(found)
+        if (!found) return
+        setService(found)
+        if (preset.time) setStep((s) => Math.max(s, 1))
       })
       .catch(() => {})
-  }, [serviceIdFromUrl])
+  }, [serviceIdFromUrl, preset])
 
   const price = useMemo(() => calcServicePrice(service, pet), [service, pet])
 
@@ -73,6 +85,11 @@ export default function BookingPage() {
       navigate(ROUTES.appointments)
     } catch (error) {
       toast.error(error.message)
+      // Gio vua bi dat mat hoac khong con hop le: ve buoc chon gio, tai lai gio trong
+      if (error.code === 409 || error.code === 400) {
+        setTime('')
+        setStep(2)
+      }
     } finally {
       setSubmitting(false)
     }
@@ -96,11 +113,19 @@ export default function BookingPage() {
         <div className="card mt-6 p-4 md:p-6">
           <BookingSteps current={STEP_KEYS[step]} />
 
+          {step < 2 && date && time && (
+            <p className="mt-5 rounded-lg bg-brand-50 px-4 py-2.5 text-sm text-ink-800">
+              Giờ đã chọn: <strong>{time} ngày {dayjs(date).format('DD/MM/YYYY')}</strong>. Bạn có thể đổi ở bước 3.
+            </p>
+          )}
+
           <div className="mt-7">
             {step === 0 && (
               <StepService
                 selectedId={service?.id}
                 onSelect={(s) => {
+                  // Dich vu khac co thoi luong khac nen gio da chon co the khong con hop le
+                  if (s.id !== (service?.id || serviceIdFromUrl)) setTime('')
                   setService(s)
                   setStep(1)
                 }}
@@ -111,7 +136,8 @@ export default function BookingPage() {
                 selectedId={pet?.id}
                 onSelect={(p) => {
                   setPet(p)
-                  setStep(2)
+                  // Da chon san gio thi sang thang buoc xac nhan
+                  setStep(date && time ? 3 : 2)
                 }}
                 service={service}
               />

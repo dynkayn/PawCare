@@ -19,6 +19,11 @@ export async function mockUpdateSettings(payload) {
   if (payload.closeTime) next.closeTime = payload.closeTime
   if (payload.capacity) next.capacity = Number(payload.capacity)
   if (payload.slotStep) next.slotStep = Number(payload.slotStep)
+  // Cho phep xoa trong so tai khoan de tat chuyen khoan
+  for (const key of ['bankBin', 'bankAccount', 'bankHolder']) {
+    if (payload[key] !== undefined) next[key] = payload[key]
+  }
+  if (next.bankAccount && !next.bankHolder) fail('Vui lòng nhập tên chủ tài khoản', 400)
   if (next.openTime >= next.closeTime) fail('Giờ mở cửa phải trước giờ đóng cửa', 400)
   db.settings = next
   saveDb()

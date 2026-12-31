@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import toast from 'react-hot-toast'
 import { Plus, Pencil, Trash2, Star, Eye, EyeOff } from 'lucide-react'
@@ -75,11 +75,6 @@ export default function AdminProductsPage() {
     },
   })
 
-  useEffect(() => {
-    if (!modalOpen) return
-    setImages(editing?.images || [])
-  }, [modalOpen, editing])
-
   function openCreate() {
     reset({
       name: '',
@@ -94,6 +89,7 @@ export default function AdminProductsPage() {
       isFeatured: false,
     })
     setEditing(null)
+    setImages([])
     setModalOpen(true)
   }
 
@@ -111,6 +107,7 @@ export default function AdminProductsPage() {
       isFeatured: product.isFeatured,
     })
     setEditing(product)
+    setImages(product.images || [])
     setModalOpen(true)
   }
 
@@ -157,6 +154,11 @@ export default function AdminProductsPage() {
   async function handleToggle(product, patch) {
     try {
       await toggleProduct(product.id, patch)
+      if (patch.isFeatured !== undefined) {
+        toast.success(patch.isFeatured ? 'Đã đánh dấu sản phẩm nổi bật' : 'Đã bỏ đánh dấu nổi bật')
+      } else {
+        toast.success(patch.isActive ? 'Sản phẩm đã hiển thị trở lại' : 'Đã ẩn sản phẩm')
+      }
       reload()
     } catch (err) {
       toast.error(err.message)
@@ -199,7 +201,7 @@ export default function AdminProductsPage() {
             {formatPrice(r.salePrice ?? r.price)}
           </p>
           {r.salePrice != null && (
-            <p className="text-xs text-ink-400 line-through">{formatPrice(r.price)}</p>
+            <p className="text-xs text-ink-500 line-through">{formatPrice(r.price)}</p>
           )}
         </div>
       ),

@@ -38,7 +38,7 @@ export default function CategoryMenu({ open, onClose }) {
                 >
                   {cat.label}
                   {info && (
-                    <span className="text-xs text-ink-400">{info.productCount} sản phẩm</span>
+                    <span className="text-xs text-ink-500">{info.productCount} sản phẩm</span>
                   )}
                 </Link>
               </li>

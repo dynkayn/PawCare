@@ -4,6 +4,7 @@ import { Phone, MapPin, Clock, ChevronDown } from 'lucide-react'
 import Drawer from '../ui/Drawer'
 import Logo from './Logo'
 import { useAuth } from '../../context/AuthContext'
+import { useLogout } from '../../context/LogoutContext'
 import { useSettings } from '../../context/SettingsContext'
 import { ROUTES, CATEGORY_SLUGS, SERVICE_TYPES } from '../../utils/constants'
 
@@ -31,7 +32,8 @@ const linkClass = ({ isActive }) =>
   }`
 
 export default function MobileMenu({ open, onClose }) {
-  const { isAuthenticated, isAdmin, user, logout } = useAuth()
+  const { isAuthenticated, isAdmin, user } = useAuth()
+  const requestLogout = useLogout()
   const { settings } = useSettings()
   const [expanded, setExpanded] = useState(null)
 
@@ -112,8 +114,8 @@ export default function MobileMenu({ open, onClose }) {
               <button
                 type="button"
                 onClick={() => {
-                  logout()
                   onClose()
+                  requestLogout()
                 }}
                 className="mt-2 w-full rounded-full border border-red-200 py-2 text-sm font-semibold text-red-600"
               >

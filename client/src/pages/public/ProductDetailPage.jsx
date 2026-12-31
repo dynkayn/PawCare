@@ -1,7 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import toast from 'react-hot-toast'
 import { ShoppingCart, Check, PackageX } from 'lucide-react'
 import ListState from '../../components/ui/ListState'
 import Button from '../../components/ui/Button'
@@ -10,6 +9,7 @@ import QuantityInput from '../../components/ui/QuantityInput'
 import ProductCard from '../../components/products/ProductCard'
 import { useFetch } from '../../hooks/useFetch'
 import { useCart } from '../../context/CartContext'
+import { useCartNotify } from '../../hooks/useCartNotify'
 import { getProduct, getProducts } from '../../api/products.api'
 import { formatPrice } from '../../utils/format'
 import { ROUTES } from '../../utils/constants'
@@ -18,6 +18,7 @@ export default function ProductDetailPage() {
   const { slug } = useParams()
   const navigate = useNavigate()
   const { addItem } = useCart()
+  const { addToCart } = useCartNotify()
   const [qty, setQty] = useState(1)
   const [activeImage, setActiveImage] = useState(0)
 
@@ -29,14 +30,12 @@ export default function ProductDetailPage() {
 
   function handleAdd() {
     if (!product) return
-    addItem(product, qty)
-    toast.success(`Đã thêm ${qty} "${product.name}" vào giỏ hàng`)
+    addToCart(product, qty)
   }
 
-  function handleBuyNow() {
+  async function handleBuyNow() {
     if (!product) return
-    addItem(product, qty)
-    navigate(ROUTES.checkout)
+    if (await addItem(product, qty)) navigate(ROUTES.checkout)
   }
 
   const outOfStock = !product || product.stock <= 0
@@ -68,11 +67,11 @@ export default function ProductDetailPage() {
         >
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
-              <div className="overflow-hidden rounded-2xl bg-ink-100">
+              <div className="overflow-hidden rounded-2xl border border-ink-100 bg-white">
                 <img
                   src={product?.images?.[activeImage]?.url}
                   alt={product?.name || ''}
-                  className="aspect-square w-full object-cover"
+                  className="aspect-square w-full object-contain p-4"
                 />
               </div>
               {product?.images?.length > 1 && (
@@ -89,7 +88,7 @@ export default function ProductDetailPage() {
                           : 'border-transparent hover:border-ink-300'
                       }`}
                     >
-                      <img src={img.url} alt="" className="h-full w-full object-cover" />
+                      <img src={img.url} alt="" className="h-full w-full bg-white object-contain" />
                     </button>
                   ))}
                 </div>
@@ -97,7 +96,7 @@ export default function ProductDetailPage() {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-ink-400">{product?.brand}</p>
+              <p className="text-xs uppercase tracking-wide text-ink-500">{product?.brand}</p>
               <h1 className="mt-1.5 text-2xl font-extrabold text-ink-900 md:text-3xl">
                 {product?.name}
               </h1>
@@ -107,7 +106,7 @@ export default function ProductDetailPage() {
                   {formatPrice(price)}
                 </span>
                 {product?.salePrice != null && (
-                  <span className="text-base text-ink-400 line-through">
+                  <span className="text-base text-ink-500 line-through">
                     {formatPrice(product.price)}
                   </span>
                 )}
@@ -154,7 +153,7 @@ export default function ProductDetailPage() {
 
               <div className="mt-7 border-t border-ink-200 pt-6">
                 <h2 className="text-base font-bold text-ink-900">Mô tả sản phẩm</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-700">
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-700">
                   {product?.description}
                 </p>
               </div>

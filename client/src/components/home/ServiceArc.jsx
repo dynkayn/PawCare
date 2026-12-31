@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Home, Scissors, ShoppingBag, Stethoscope, Syringe, PawPrint } from 'lucide-react'
+import { ArrowRight, Home, Scissors, ShoppingBag, Stethoscope, Syringe } from 'lucide-react'
 import { PawHeading, PawButton } from './PawHeading'
+import Reveal from '../ui/Reveal'
+import { useHomeContent } from '../../context/HomeContentContext'
 import { useSettings } from '../../context/SettingsContext'
 import { ROUTES } from '../../utils/constants'
 
@@ -13,7 +15,15 @@ const SERVICES = [
   { icon: ShoppingBag, label: 'Cửa hàng PawCare', sub: 'Thức ăn, phụ kiện chính hãng', to: ROUTES.products, angle: 15 },
 ]
 
-const R = 300 // ban kinh vong cung (px)
+// The anh dan toi tung nhom dich vu
+const PHOTO_CARDS = [
+  { image: '/images/pawie/dichvu/cat-tia.webp', title: 'Spa & Grooming', desc: 'Tắm sấy, vệ sinh, cắt tỉa tạo kiểu', to: `${ROUTES.services}?type=grooming` },
+  { image: '/images/pawie/dichvu/khach-san-4.webp', title: 'Khách sạn thú cưng', desc: 'Phòng riêng, camera 24/7', to: `${ROUTES.services}?type=boarding` },
+  { image: '/images/pawie/dichvu/kham-tong-quat.webp', title: 'Khám sức khỏe', desc: 'Khám tổng quát, da lông, ký sinh trùng', to: `${ROUTES.services}?type=checkup` },
+  { image: '/images/pawie/dichvu/tiem-dai.webp', title: 'Tiêm phòng', desc: 'Phòng dại và vaccine tổng hợp', to: `${ROUTES.services}?type=vaccine` },
+]
+
+const R = 350 // ban kinh vong cung (px)
 
 function IconBlob({ icon: Icon }) {
   return (
@@ -25,24 +35,26 @@ function IconBlob({ icon: Icon }) {
 
 export default function ServiceArc() {
   const { settings } = useSettings()
+  const { content } = useHomeContent()
 
   return (
     <section className="py-16 md:py-20">
       <div className="container-page">
-        <PawHeading title="Dịch vụ nổi bật" subtitle="Các gói dịch vụ tại spa" />
+        <PawHeading title={content.featuredServicesTitle || 'Dịch vụ nổi bật'} subtitle={content.featuredServicesSubtitle} />
 
         {/* May tinh: vong cung nua hinh tron */}
-        <div className="relative mx-auto mt-28 hidden h-[340px] max-w-[1100px] lg:block">
+        <div className="relative mx-auto mt-32 hidden h-[390px] max-w-[1180px] lg:block">
           <div
             className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-end justify-center rounded-t-full bg-[#9FBFC0] pb-10 shadow-[0_0_0_3px_#38A3B5,0_0_24px_rgba(56,163,181,0.45)]"
             style={{ width: R * 2, height: R }}
           >
             <div className="text-center text-white">
-              <PawPrint className="mx-auto h-16 w-16 fill-white/90" aria-hidden="true" />
-              <p className="mt-2 font-script text-6xl font-bold drop-shadow">
-                {settings.storeName || 'PawCare'}
-              </p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.3em]">Pet house &amp; Spa</p>
+              <img
+                src="/images/pawie/trangchu/logo.webp"
+                alt={settings.storeName || 'PawCare'}
+                className="mx-auto w-72 drop-shadow-lg"
+              />
+              <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-forest-900">Pet house &amp; Spa</p>
             </div>
           </div>
 
@@ -60,7 +72,7 @@ export default function ServiceArc() {
               >
                 <IconBlob icon={s.icon} />
                 <span
-                  className={`absolute w-56 text-sm font-bold uppercase leading-snug text-ink-800 transition group-hover:text-forest-700 ${
+                  className={`absolute w-48 text-sm font-bold uppercase leading-snug text-ink-800 transition group-hover:text-forest-700 ${
                     side === 'left'
                       ? 'right-full top-1/2 mr-4 -translate-y-1/2 text-right'
                       : side === 'right'
@@ -76,14 +88,26 @@ export default function ServiceArc() {
           })}
         </div>
 
-        {/* Dien thoai / may tinh bang: luoi */}
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:hidden">
-          {SERVICES.map((s) => (
-            <Link key={s.label} to={s.to} className="group flex flex-col items-center rounded-3xl bg-white p-5 text-center shadow-sm">
-              <IconBlob icon={s.icon} />
-              <span className="mt-3 text-sm font-bold uppercase text-ink-800">{s.label}</span>
-              <span className="mt-1 text-xs text-ink-500">{s.sub}</span>
-            </Link>
+        {/* The anh tung nhom dich vu (moi kich thuoc man hinh) */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:mt-16 lg:grid-cols-4">
+          {PHOTO_CARDS.map((card, i) => (
+            <Reveal key={card.title} delay={i * 70}>
+              <Link
+                to={card.to}
+                className="group flex h-full flex-col rounded-3xl bg-sand-300 p-1.5 transition hover:-translate-y-1 hover:shadow-lift"
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-white">
+                  <img src={card.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                </div>
+                <div className="flex flex-1 flex-col items-center px-2 pb-4 pt-3 text-center">
+                  <h3 className="font-bold leading-snug text-forest-800">{card.title}</h3>
+                  <p className="mt-1 text-xs text-ink-700 sm:text-sm">{card.desc}</p>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-bold text-forest-700" aria-hidden="true">
+                    Xem chi tiết <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
           ))}
         </div>
 

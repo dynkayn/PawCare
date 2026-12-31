@@ -3,6 +3,8 @@ import timezone from 'dayjs/plugin/timezone'
 import utc from 'dayjs/plugin/utc'
 import { getDb, saveDb } from './db'
 import { delay, fail, paginate, uid } from './helpers'
+import { computeAvailability, computeAvailabilityDays, isSlotFull } from './availability'
+import { CANCEL_WINDOW_HOURS } from '../utils/constants'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
@@ -18,29 +20,28 @@ function sessionUserId() {
   }
 }
 
-// Khung gio trong: lay openTime -> closeTime theo slotStep, dem lich trung gio chua huy
-export async function mockGetAvailability(date, _serviceId) {
+// Khung gio trong: xem computeAvailability trong ./availability.js
+export async function mockGetAvailability(date, serviceId) {
   await delay()
   const db = getDb()
-  const settings = db.settings
-  const step = Number(settings.slotStep) || 30
-  const capacity = Number(settings.capacity) || 1
-  const start = dayjs.tz(`${date} ${settings.openTime}`, TZ)
-  const end = dayjs.tz(`${date} ${settings.closeTime}`, TZ)
-  const slots = []
-  let cursor = start
-  while (cursor.isBefore(end) || cursor.isSame(end, 'minute')) {
-    const time = cursor.format('HH:mm')
-    const count = db.appointments.filter((a) => {
-      if (a.status === 'cancelled') return false
-      if (a.startTime.slice(0, 10) !== date) return false
-      return dayjs(a.startTime).tz(TZ).format('HH:mm') === time
-    }).length
-    const inPast = cursor.isBefore(dayjs().tz(TZ))
-    slots.push({ time, available: !inPast && count < capacity })
-    cursor = cursor.add(step, 'minute')
-  }
-  return slots
+  return computeAvailability({
+    date,
+    serviceId,
+    settings: db.settings,
+    appointments: db.appointments,
+    services: db.services,
+  })
+}
+
+export async function mockGetAvailabilityDays(serviceId) {
+  await delay()
+  const db = getDb()
+  return computeAvailabilityDays({
+    serviceId,
+    settings: db.settings,
+    appointments: db.appointments,
+    services: db.services,
+  })
 }
 
 export async function mockCreateAppointment(payload) {
@@ -51,13 +52,14 @@ export async function mockCreateAppointment(payload) {
   const pet = db.pets.find((p) => p.id === payload.petId)
   if (!pet) fail('Không tìm thấy thú cưng', 404)
   const start = dayjs(payload.startTime).tz(TZ)
-  const settings = db.settings
-  const occupied = db.appointments.filter((a) => {
-    if (a.status === 'cancelled') return false
-    if (a.startTime.slice(0, 10) !== start.format('YYYY-MM-DD')) return false
-    return dayjs(a.startTime).tz(TZ).format('HH:mm') === start.format('HH:mm')
-  }).length
-  if (occupied >= (Number(settings.capacity) || 1)) {
+  const full = isSlotFull({
+    startIso: start.toISOString(),
+    service,
+    settings: db.settings,
+    appointments: db.appointments,
+    services: db.services,
+  })
+  if (full) {
     fail('Khung giờ này đã kín, vui lòng chọn giờ khác', 409)
   }
   const tier = service.priceTiers.find(
@@ -99,8 +101,8 @@ export async function mockCancelAppointment(id) {
   const appointment = db.appointments.find((a) => a.id === id)
   if (!appointment) fail('Không tìm thấy lịch hẹn', 404)
   if (appointment.status === 'cancelled') fail('Lịch hẹn đã bị hủy', 400)
-  const hoursLeft = dayjs().tz(TZ).diff(dayjs(appointment.startTime).tz(TZ), 'hour', true)
-  if (hoursLeft < 2) fail('Chỉ hủy được khi còn trên 2 giờ trước giờ hẹn', 400)
+  const hoursLeft = dayjs(appointment.startTime).diff(dayjs(), 'hour', true)
+  if (hoursLeft < CANCEL_WINDOW_HOURS) fail('Chỉ hủy được khi còn trên 2 giờ trước giờ hẹn', 400)
   appointment.status = 'cancelled'
   saveDb()
   return appointment

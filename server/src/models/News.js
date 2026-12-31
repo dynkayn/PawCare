@@ -7,6 +7,8 @@ const newsSchema = new mongoose.Schema(
     title: { type: String, required: true },
     excerpt: { type: String, default: '' },
     image: { type: String, default: '' },
+    // Noi dung bai viet, moi dong la mot khoi (## tieu de, - gach dau dong, !/anh, |bang|)
+    content: { type: String, default: '' },
     type: {
       type: String,
       enum: ['promotion', 'tip', 'service', 'company'],

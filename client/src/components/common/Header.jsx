@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import Logo from './Logo'
 import { useAuth } from '../../context/AuthContext'
+import { useLogout } from '../../context/LogoutContext'
 import { useCart } from '../../context/CartContext'
 import { useSettings } from '../../context/SettingsContext'
 import { ROUTES, SERVICE_TYPES, CATEGORY_SLUGS } from '../../utils/constants'
@@ -68,7 +69,7 @@ function AccountMenu({ user, isAdmin, onLogout }) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Tài khoản của tôi"
-        className="flex h-10 items-center gap-1.5 rounded-full px-2.5 text-ink-700 transition hover:bg-cream-100 hover:text-forest-700"
+        className="flex h-10 items-center gap-1.5 rounded-full px-1 text-ink-700 sm:px-2.5 transition hover:bg-cream-100 hover:text-forest-700"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-forest-50 text-xs font-bold text-forest-700">
           {(user?.name || 'U').trim().charAt(0).toUpperCase()}
@@ -118,7 +119,8 @@ function AccountMenu({ user, isAdmin, onLogout }) {
 }
 
 export default function Header({ onOpenCart, onOpenMenu }) {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth()
+  const { user, isAuthenticated, isAdmin } = useAuth()
+  const requestLogout = useLogout()
   const { totalQuantity } = useCart()
   const { settings } = useSettings()
   const navigate = useNavigate()
@@ -139,10 +141,12 @@ export default function Header({ onOpenCart, onOpenMenu }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Doi trang thi dong o tim kiem
-  useEffect(() => {
+  // Doi trang thi dong o tim kiem (cap nhat ngay khi render thay vi qua effect)
+  const [lastPath, setLastPath] = useState(location.pathname)
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname)
     setSearchOpen(false)
-  }, [location.pathname])
+  }
 
   useEffect(() => {
     if (searchOpen) searchInputRef.current?.focus()
@@ -153,11 +157,6 @@ export default function Header({ onOpenCart, onOpenMenu }) {
     const query = search.trim()
     navigate(query ? `${ROUTES.products}?search=${encodeURIComponent(query)}` : ROUTES.products)
     setSearchOpen(false)
-  }
-
-  function handleLogout() {
-    logout()
-    navigate(ROUTES.home)
   }
 
   return (
@@ -304,7 +303,7 @@ export default function Header({ onOpenCart, onOpenMenu }) {
             </button>
 
             {isAuthenticated ? (
-              <AccountMenu user={user} isAdmin={isAdmin} onLogout={handleLogout} />
+              <AccountMenu user={user} isAdmin={isAdmin} onLogout={requestLogout} />
             ) : (
               <Link
                 to={ROUTES.login}
@@ -335,7 +334,7 @@ export default function Header({ onOpenCart, onOpenMenu }) {
               </label>
               <div className="relative flex-1">
                 <Search
-                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500"
                   aria-hidden="true"
                 />
                 <input

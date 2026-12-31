@@ -2,6 +2,7 @@
 import dayjs from 'dayjs'
 import timezone from 'dayjs/plugin/timezone'
 import utc from 'dayjs/plugin/utc'
+import { PRODUCT_CATALOG } from './catalog'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
@@ -10,8 +11,6 @@ const TZ = 'Asia/Ho_Chi_Minh'
 
 const USERS = ['usr-cus-1', 'usr-cus-2', 'usr-cus-3']
 const STATUSES = ['pending', 'shipping', 'completed', 'cancelled']
-const NAMES = ['Thức ăn hạt cho chó', 'Cát vệ sinh hạt mịn', 'Pate gà cho mèo']
-const PRICES = [180000, 95000, 75000]
 
 export function buildOrders() {
   const now = dayjs().tz(TZ)
@@ -20,7 +19,7 @@ export function buildOrders() {
     const created = now.subtract(Math.floor((i * 90) / 40), 'day')
     const qty = 1 + (i % 3)
     const itemsInOrder = [
-      { productId: `prd-${(i % 30) + 1}`, name: NAMES[i % 3], price: PRICES[i % 3], qty },
+      { productId: `prd-${(i % 30) + 1}`, name: PRODUCT_CATALOG[i % 30].name, price: PRODUCT_CATALOG[i % 30].price, qty },
     ]
     const total = itemsInOrder.reduce((sum, item) => sum + item.price * item.qty, 0)
     const status = STATUSES[i % STATUSES.length]

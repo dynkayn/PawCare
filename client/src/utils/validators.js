@@ -67,6 +67,7 @@ export const checkoutSchema = z.object({
   phone: phoneSchema,
   address: z.string().min(5, 'Vui lòng nhập địa chỉ nhận hàng'),
   note: z.string().optional(),
+  paymentMethod: z.enum(['cod', 'bank_transfer']).default('cod'),
 })
 
 export const serviceSchema = z.object({
@@ -77,6 +78,11 @@ export const serviceSchema = z.object({
   description: z.string().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
   duration: z.coerce.number({ message: 'Thời lượng không hợp lệ' }).positive('Thời lượng phải lớn hơn 0'),
   image: z.string().optional().or(z.literal('')),
+  // Form nhap moi dong mot y, trang quan tri doi thanh mang truoc khi luu
+  suitableFor: z.string().max(300, 'Tối đa 300 ký tự').optional(),
+  includes: z.string().optional(),
+  steps: z.string().optional(),
+  notes: z.string().optional(),
   priceTiers: z
     .array(
       z.object({
@@ -125,4 +131,27 @@ export const settingsSchema = z.object({
   closeTime: z.string().min(4, 'Vui lòng nhập giờ đóng cửa'),
   capacity: z.coerce.number().int().min(1, 'Số chỗ làm việc tối thiểu là 1'),
   slotStep: z.coerce.number().int().min(15, 'Độ dài khung giờ tối thiểu 15 phút'),
+  email: z.string().trim().email('Email không hợp lệ').optional(),
+  bankBin: z.string().optional(),
+  bankAccount: z
+    .string()
+    .transform((v) => v.replace(/\s/g, ''))
+    .pipe(z.string().regex(/^(\d{6,19})?$/, 'Số tài khoản gồm 6 đến 19 chữ số'))
+    .optional(),
+  bankHolder: z.string().trim().max(60, 'Tên chủ tài khoản tối đa 60 ký tự').optional(),
+}).refine((s) => !s.bankAccount || s.bankHolder, {
+  path: ['bankHolder'],
+  message: 'Vui lòng nhập tên chủ tài khoản',
 })
+
+// Form lien he / dang ky dich vu: tra ve { error } hoac { data } da chuan hoa de gui API
+export function parseContactForm(form) {
+  const name = form.name.trim()
+  const phone = form.phone.replace(/[\s.-]/g, '')
+  const message = form.message.trim()
+  if (!name || !phone || message.length < 5) {
+    return { error: 'Vui lòng nhập họ tên, số điện thoại và nội dung (ít nhất 5 ký tự)' }
+  }
+  if (!phoneSchema.safeParse(phone).success) return { error: 'Số điện thoại không hợp lệ' }
+  return { data: { name, phone, email: '', message } }
+}

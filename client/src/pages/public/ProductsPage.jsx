@@ -16,9 +16,18 @@ import { SORT_OPTIONS, PET_TYPES, PRODUCT_PAGE_SIZE, CATEGORY_SLUGS } from '../.
 
 export default function ProductsPage() {
   const [params, setParams] = useSearchParams()
-  const [search, setSearch] = useState(params.get('search') || '')
+  // Tu khoa dang ap dung nam tren URL; o nhap chi giu chu dang go, cho 300ms roi moi ghi len URL
+  const search = params.get('search') || ''
+  const [searchInput, setSearchInput] = useState(search)
   const [filterOpen, setFilterOpen] = useState(false)
-  const debouncedSearch = useDebounce(search, 300)
+  const debouncedSearch = useDebounce(searchInput, 300)
+
+  // URL doi tu noi khac (o tim tren menu, link danh muc, xoa bo loc) thi o nhap doi theo
+  const [prevSearch, setPrevSearch] = useState(search)
+  if (search !== prevSearch) {
+    setPrevSearch(search)
+    if (search !== debouncedSearch) setSearchInput(search)
+  }
 
   const category = params.get('category') || 'all'
   const petType = params.get('petType') || 'all'
@@ -34,11 +43,11 @@ export default function ProductsPage() {
       sort,
       page,
       pageSize: PRODUCT_PAGE_SIZE,
-      search: debouncedSearch,
+      search,
       minPrice: minPrice || undefined,
       maxPrice: maxPrice || undefined,
     }),
-    [category, petType, sort, page, debouncedSearch, minPrice, maxPrice]
+    [category, petType, sort, page, search, minPrice, maxPrice]
   )
 
   const { data, loading, error, reload } = useFetch(() => getProducts(query), [
@@ -52,24 +61,18 @@ export default function ProductsPage() {
   ])
 
   useEffect(() => {
-    const next = {}
-    if (category !== 'all') next.category = category
-    if (petType !== 'all') next.petType = petType
-    if (sort !== 'newest') next.sort = sort
-    if (page > 1) next.page = String(page)
-    if (minPrice) next.minPrice = minPrice
-    if (maxPrice) next.maxPrice = maxPrice
-    if (debouncedSearch) next.search = debouncedSearch
-    setParams(next, { replace: true })
+    if (debouncedSearch !== search) update('search', debouncedSearch)
+    // Chi chay khi nguoi dung go xong, khong chay khi URL doi
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, petType, sort, page, minPrice, maxPrice, debouncedSearch])
+  }, [debouncedSearch])
 
   function update(key, value) {
     const next = new URLSearchParams(params)
     if (value && value !== 'all') next.set(key, value)
     else next.delete(key)
     if (key !== 'page') next.delete('page')
-    setParams(next, { replace: true })
+    // Doi so trang thi len dau danh sach, doi bo loc thi giu nguyen vi tri
+    setParams(next, { replace: true, state: { keepScroll: key !== 'page' } })
   }
 
   const totalPages = data ? Math.ceil(data.total / data.pageSize) : 0
@@ -80,7 +83,7 @@ export default function ProductsPage() {
   const filterPanel = (
     <div className="space-y-5">
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-ink-800">Danh mục</h3>
+        <h2 className="mb-2 text-sm font-semibold text-ink-800">Danh mục</h2>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -111,7 +114,7 @@ export default function ProductsPage() {
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-ink-800">Loài thú cưng</h3>
+        <h2 className="mb-2 text-sm font-semibold text-ink-800">Loài thú cưng</h2>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -142,7 +145,7 @@ export default function ProductsPage() {
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-ink-800">Khoảng giá</h3>
+        <h2 className="mb-2 text-sm font-semibold text-ink-800">Khoảng giá</h2>
         <div className="grid grid-cols-2 gap-3">
           <Input
             type="number"
@@ -165,8 +168,7 @@ export default function ProductsPage() {
         variant="outline"
         className="w-full"
         onClick={() => {
-          setParams({}, { replace: true })
-          setSearch('')
+          setParams({}, { replace: true, state: { keepScroll: true } })
           setFilterOpen(false)
         }}
       >
@@ -181,7 +183,7 @@ export default function ProductsPage() {
         <title>Sản phẩm cho thú cưng - PawCare</title>
         <meta
           name="description"
-          content="Cửa hàng thức ăn, cát vệ sinh, pate, đồ chơi và phụ kiện cho chó mèo tại PawCare."
+          content="Cửa hàng thức ăn hạt, pate, cát vệ sinh và thuốc thú y cho chó mèo tại PawCare."
         />
       </Helmet>
 
@@ -196,8 +198,7 @@ export default function ProductsPage() {
             Sản phẩm
           </h1>
           <p className="mt-1.5 text-sm text-ink-600">
-            {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn, đồ chơi và phụ kiện cho bé
-            cưng
+            {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn hạt, pate, cát vệ sinh và thuốc thú y
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -205,8 +206,8 @@ export default function ProductsPage() {
               type="search"
               placeholder="Tìm theo tên sản phẩm..."
               aria-label="Tìm kiếm sản phẩm"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               containerClassName="min-w-0 flex-1 sm:max-w-xs"
             />
             <Select
@@ -244,7 +245,7 @@ export default function ProductsPage() {
               onRetry={reload}
               title="Không tìm thấy sản phẩm"
               description="Thử xóa bớt bộ lọc hoặc tìm kiếm với từ khóa khác."
-              action={{ label: 'Xóa bộ lọc', onClick: () => setParams({}, { replace: true }) }}
+              action={{ label: 'Xóa bộ lọc', onClick: () => setParams({}, { replace: true, state: { keepScroll: true } }) }}
             >
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
                 {data?.items?.map((product) => (

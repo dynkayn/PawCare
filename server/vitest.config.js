@@ -5,6 +5,9 @@ export default defineConfig({
     include: ['tests/**/*.test.js'],
     // Dung CSDL rieng de test khong dung vao du lieu dev (pawcare)
     env: {
+      BANK_BIN: '970407',
+      BANK_ACCOUNT: '0123456789',
+      BANK_HOLDER: 'NGUYEN VAN A',
       NODE_ENV: 'test',
       MONGODB_URI: 'mongodb://127.0.0.1:27017/pawcare_test',
       MAIL_DRIVER: 'log',

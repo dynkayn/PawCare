@@ -207,6 +207,7 @@ Khách đăng nhập nhưng gọi endpoint admin → **403**.
 | Method | Đường dẫn | Query / Body | Response |
 | --- | --- | --- | --- |
 | GET | `/appointments/availability` | `date`, `serviceId` | `[{ time, available }]` |
+| GET | `/appointments/availability/days` | `serviceId` | 30 ngày tới: `[{ date, open, total, status }]`, `status` là `open` / `few` (còn từ 1/4 số khung trở xuống) / `full`. Không cần đăng nhập |
 | POST | `/appointments` | `{ serviceId, petId, startTime, note }` | `201` → `appointment` |
 | GET | `/appointments/me` | `status`, `page`, `pageSize` | `{ items, total, page, pageSize }` |
 | PUT | `/appointments/:id/cancel` | - | `appointment` |
@@ -263,9 +264,11 @@ Khách đăng nhập nhưng gọi endpoint admin → **403**.
 
 | Method | Đường dẫn | Query / Body | Response |
 | --- | --- | --- | --- |
-| POST | `/orders` | `{ name, phone, address, note, items: [{ productId, qty }] }` | `201` → `order` |
+| POST | `/orders` | `{ name, phone, address, note, paymentMethod: 'cod' \| 'bank_transfer', items: [{ productId, qty }] }` | `201` → `order` |
 | GET | `/orders/me` | `status`, `page`, `pageSize` | `{ items, total, page, pageSize }` |
 | PUT | `/orders/:id/cancel` | - | `order` |
+| PUT | `/orders/:id/report-transfer` | - | `order` (khách báo đã chuyển khoản, chưa tính là đã trả) |
+| PUT | `/orders/:id/confirm-payment` | - | `order` (Admin xác nhận đã nhận tiền) |
 | GET | `/orders` | `status`, `search`, `page`, `pageSize` | `{ items, total, page, pageSize }` |
 | PUT | `/orders/:id/status` | `{ status }` | `order` |
 
@@ -279,7 +282,24 @@ Khách đăng nhập nhưng gọi endpoint admin → **403**.
 - Tạo với `status: 'pending'`, `paymentStatus: 'unpaid'`.
 - `PUT /orders/:id/cancel` chỉ khi `status === 'pending'`, nếu không → **400** "Chỉ hủy được đơn hàng đang chờ xử lý". **Phải cộng lại kho.**
 - `PUT /orders/:id/status` theo luồng ở mục 7.3; khi chuyển sang `cancelled` **phải hoàn kho**.
+- **Chuyển khoản:** đơn `bank_transfer` chưa `paid` thì không chuyển sang `shipping` được (**400**). Khách không tự hủy được đơn đã báo chuyển hoặc đã trả tiền. `settings.bankAccount` trống thì không nhận `bank_transfer`.
 - `GET /orders` (admin): lọc `status`, `search` (mã đơn hoặc tên khách), sắp xếp `createdAt` giảm dần.
+
+### 5.6b. Giỏ hàng — `routes/cart.routes.js` (yêu cầu đăng nhập)
+
+| Method | Đường dẫn | Body | Trả về |
+| --- | --- | --- | --- |
+| GET | `/cart` | - | `{ items: [{ product, qty }], notices: [string] }` |
+| POST | `/cart/items` | `{ productId, qty }` | giỏ mới nhất (cộng dồn) |
+| PUT | `/cart/items/:productId` | `{ qty, index? }` | giỏ mới nhất (đặt số lượng) |
+| DELETE | `/cart/items/:productId` | - | giỏ mới nhất |
+| DELETE | `/cart` | - | giỏ trống |
+| POST | `/cart/merge` | `{ items: [{ productId, qty }], mergeId? }` | giỏ sau khi gộp (cùng `mergeId` chỉ gộp một lần) |
+
+**Quy tắc:**
+- Collection `carts`: `_id` là id người dùng, `items: [{ productId, qty }]`. Không lưu tên và giá, luôn lấy mới từ sản phẩm.
+- Mỗi lần đọc giỏ: bỏ sản phẩm đã ẩn hoặc hết hàng, giảm số lượng vượt tồn kho, ghi lý do vào `notices`.
+- Đặt hàng thành công thì bỏ các sản phẩm vừa đặt khỏi giỏ.
 
 ### 5.7. Báo cáo — `routes/report.routes.js` (đều yêu cầu admin)
 
@@ -325,7 +345,7 @@ Khách đăng nhập nhưng gọi endpoint admin → **403**.
 | Method | Đường dẫn | Body / Query | Response |
 | --- | --- | --- | --- |
 | GET | `/settings` | - | `settings` |
-| PUT | `/settings` | `{ storeName, address, phone, email, openTime, closeTime, capacity, slotStep }` | `settings` (Admin) |
+| PUT | `/settings` | `{ storeName, address, phone, email, openTime, closeTime, capacity, slotStep, bankBin, bankAccount, bankHolder }` | `settings` (Admin) |
 | GET | `/admin/users` | `search`, `page`, `pageSize` | `{ items, total, page, pageSize }` (Admin) |
 | GET | `/admin/users/:id` | - | `{ id, name, email, phone, createdAt, pets, appointments, orders }` (Admin) |
 | GET | `/home-content` | - | `homeContent` |
@@ -356,7 +376,7 @@ Khách đăng nhập nhưng gọi endpoint admin → **403**.
 
 | Method | Đường dẫn | Body | Response |
 | --- | --- | --- | --- |
-| POST | `/chat` | `{ message, sessionId, action? }` | `{ sessionId, blocks: [...] }` |
+| POST | `/chat` | `{ message, sessionId, action?, context? }` | `{ sessionId, blocks: [...], context }` |
 
 **Cấu trúc `blocks`** — mỗi phần tử có `type`:
 
@@ -368,18 +388,29 @@ Khách đăng nhập nhưng gọi endpoint admin → **403**.
 | `service` | `id`, `name`, `duration`, `description`, `image`, `priceTiers: [{ minKg, maxKg, price, label }]`, `action` | Thẻ dịch vụ kèm bảng giá |
 | `confirm` | `title`, `summary: { date, time }`, `actions: [{ name, label }]` | Tóm tắt lịch hẹn + 2 nút |
 | `appointment` | `title`, `details: { date, time }` | Thẻ đặt lịch thành công |
+| `guide` | `title`, `tone`, `sections: [{ title, tone, items }]`, `note` | Thẻ hướng dẫn chăm sóc; `tone` là `info` / `success` / `warning` / `danger` |
+| `articles` | `items: [{ id, title, image }]` | Bài viết liên quan, mở `/tin-tuc/:id` |
+| `call` | `label`, `phone` | Nút gọi cửa hàng |
+| `quick` | `items: [string]` | Nút gợi ý, bấm thì gửi đúng câu đó |
+| `link` | `label`, `to` | Nút mở một trang |
+
+**`context`** `{ kind, topic, species }`: chủ đề của câu trả lời vừa rồi. Câu hỏi về lịch trống có thêm `date`. Client gửi lại nguyên vẹn ở tin sau để bot hiểu câu nối tiếp như "còn mèo thì sao?".
 
 **`action` mà client gửi lên:** `{ name: 'select_slot' | 'confirm_appointment' | 'cancel_appointment', payload: {...} }`.
 
-**Gợi ý hành vi chatbot (khớp với bot giả ở frontend):**
-- Câu về **bệnh** (`bệnh`, `ốm`, `sốt`, `tiêu chảy`, `không ăn`, `thú y`, `bác sĩ`) → khuyên đưa thú cưng đến bác sĩ thú y, không thay thế chẩn đoán y tế.
-- Câu về **giờ mở cửa** → trả `openTime`, `closeTime`, `address` từ settings.
-- Câu về **đặt lịch** → trả thẻ `service` + thẻ `slots` của ngày mai.
-- Câu về **sản phẩm** → trả tối đa 3 thẻ sản phẩm còn hàng.
-- Câu về **giá** → trả thẻ `service` kèm bảng giá theo cân nặng.
-- Ngoài chủ đề → từ chối lịch sự và gợi ý chủ đề hỗ trợ.
+**Cách chatbot trả lời** (theo luật và từ khóa, không gọi dịch vụ AI bên ngoài). Mã nằm ở `server/src/chat/`:
 
-> Hiện tại frontend dùng **bot giả** trong `client/src/mocks/chatbot.mock.js`. Khi backend có chatbot thật, chỉ cần đặt `VITE_USE_MOCK=false` là `POST /chat` được dùng thay thế — không sửa gì ở `ChatWidget`.
+| File | Vai trò |
+| --- | --- |
+| `careKnowledge.js` | Kiến thức: 39 chủ đề chăm sóc và triệu chứng, 12 tình huống khẩn cấp, 40 món ăn, 16 nhóm giống. Muốn thêm kiến thức thì sửa file này |
+| `careBrain.js` | Hiểu câu hỏi có dấu hoặc không dấu, chọn chủ đề, tính khẩu phần và tuổi |
+| `careReply.js` | Ghép câu trả lời với giá, sản phẩm, bài viết của cửa hàng |
+
+**Hỏi lịch trống** ("mai còn chỗ tắm không", "thứ 7 3h chiều còn lịch khám không"): đọc loại dịch vụ, ngày, buổi, giờ rồi trả khối `slots` lấy từ giờ trống thật. Action `check_date` (bấm một ngày) và `book_slot` (bấm một giờ). Khách chưa đăng nhập được dẫn sang `/dat-lich?serviceId=&date=&time=`.
+
+Thứ tự ưu tiên: khẩn cấp → việc của cửa hàng (đơn, lịch, giá, giờ mở cửa) → khẩu phần, đồ ăn → chủ đề chăm sóc → câu nối tiếp → hồ sơ thú cưng → giống. Không hiểu thì tìm bài viết gần nhất, rồi đưa nút gợi ý. Câu về sức khỏe luôn ghi rõ chỉ để tham khảo và khi nào cần gặp bác sĩ.
+
+> Bot giả ở `client/src/mocks/chatbot.mock.js` dùng bản sao của ba file trên trong `client/src/mocks/chat/`. Sửa bản server xong thì chép sang; test `ChatWidget.test.jsx` báo lỗi nếu hai bên khác nhau.
 
 ## 6. Quy tắc nghiệp vụ bắt buộc
 
@@ -962,6 +993,6 @@ Bắt đầu bằng **Giai đoạn 0**. Nếu có điểm nào chưa rõ hoặc 
 
 <div align="center">
 
-**PawCare API** · 47 endpoint · 10 collection · MERN · sẵn sàng nối với frontend đã hoàn thành
+**PawCare API** · 53 endpoint · 11 collection · MERN · sẵn sàng nối với frontend đã hoàn thành
 
 </div>

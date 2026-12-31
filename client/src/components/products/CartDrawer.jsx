@@ -2,12 +2,15 @@ import { Link } from 'react-router-dom'
 import { Trash2, Minus, Plus } from 'lucide-react'
 import Drawer from '../ui/Drawer'
 import Button from '../ui/Button'
+import ListState from '../ui/ListState'
 import { useCart } from '../../context/CartContext'
+import { useCartNotify } from '../../hooks/useCartNotify'
 import { formatPrice } from '../../utils/format'
 import { ROUTES } from '../../utils/constants'
 
 export default function CartDrawer({ open, onClose }) {
-  const { items, totalQuantity, totalPrice, setQuantity, removeItem } = useCart()
+  const { items, totalQuantity, totalPrice, loading, error, setQuantity, reloadCart } = useCart()
+  const { removeFromCart } = useCartNotify()
 
   return (
     <Drawer
@@ -15,7 +18,7 @@ export default function CartDrawer({ open, onClose }) {
       onClose={onClose}
       title={`Giỏ hàng (${totalQuantity})`}
       footer={
-        items.length > 0 && (
+        !loading && !error && items.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-ink-600">Tạm tính</span>
@@ -33,7 +36,9 @@ export default function CartDrawer({ open, onClose }) {
         )
       }
     >
-      {items.length === 0 ? (
+      {loading || error ? (
+        <ListState loading={loading} error={error} onRetry={reloadCart} />
+      ) : items.length === 0 ? (
         <p className="py-10 text-center text-sm text-ink-500">
           Giỏ hàng của bạn đang trống.
         </p>
@@ -74,7 +79,7 @@ export default function CartDrawer({ open, onClose }) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => removeItem(item.product.id)}
+                    onClick={() => removeFromCart(item)}
                     aria-label={`Xóa ${item.product.name}`}
                     className="ml-auto rounded-lg p-1.5 text-red-500 transition hover:bg-red-50"
                   >

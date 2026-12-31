@@ -21,7 +21,7 @@ export default function ServicesPage() {
   )
 
   function handleType(value) {
-    setParams(value === 'all' ? {} : { type: value })
+    setParams(value === 'all' ? {} : { type: value }, { state: { keepScroll: true } })
   }
 
   return (
@@ -62,22 +62,26 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <ListState
-          loading={loading}
-          error={error}
-          isEmpty={!loading && !error && data?.items?.length === 0}
-          onRetry={reload}
-          title="Chưa có dịch vụ nào"
-          description="Hiện chưa có dịch vụ nào thuộc loại bạn đang chọn."
-        >
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {data?.items?.map((service, i) => (
-              <Reveal key={service.id} delay={(i % 3) * 70}>
-                <ServiceCard service={service} />
-              </Reveal>
-            ))}
-          </div>
-        </ListState>
+        <h2 className="sr-only">Danh sách dịch vụ</h2>
+        {/* Giu cho khi dang tai de phan ben duoi khong bi day xuong */}
+        <div className={loading ? 'min-h-screen' : ''}>
+          <ListState
+            loading={loading}
+            error={error}
+            isEmpty={!loading && !error && data?.items?.length === 0}
+            onRetry={reload}
+            title="Chưa có dịch vụ nào"
+            description="Hiện chưa có dịch vụ nào thuộc loại bạn đang chọn."
+          >
+            <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {data?.items?.map((service, i) => (
+                <Reveal key={service.id} delay={(i % 3) * 70}>
+                  <ServiceCard service={service} />
+                </Reveal>
+              ))}
+            </div>
+          </ListState>
+        </div>
       </div>
 
       <div className="border-t border-sand-200">

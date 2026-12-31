@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import './errorMap.js'
 
 // Giong het client/src/utils/validators.js
 const nameField = (label) =>
@@ -57,6 +58,8 @@ const priceTierSchema = z.object({
   price: z.coerce.number().min(0, 'Giá không được âm'),
 })
 
+const textLines = z.array(z.string().trim().min(1)).max(30).optional()
+
 export const serviceSchema = z.object({
   name: nameField('Tên dịch vụ'),
   type: z.enum(['grooming', 'checkup', 'vaccine', 'boarding'], {
@@ -65,6 +68,11 @@ export const serviceSchema = z.object({
   description: z.string().trim().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
   duration: z.coerce.number().gt(0, 'Thời lượng phải lớn hơn 0'),
   image: z.string().optional().default(''),
+  gallery: z.array(z.string()).max(6, 'Tối đa 6 ảnh phụ').optional(),
+  suitableFor: z.string().trim().max(300).optional(),
+  includes: textLines,
+  steps: textLines,
+  notes: textLines,
   priceTiers: z.array(priceTierSchema).min(1, 'Cần ít nhất một khoảng cân nặng'),
 })
 
@@ -112,6 +120,7 @@ export const orderSchema = z.object({
   phone: z.string().trim().regex(phoneRegex, 'Số điện thoại không hợp lệ'),
   address: z.string().trim().min(5, 'Vui lòng nhập địa chỉ nhận hàng'),
   note: z.string().optional().default(''),
+  paymentMethod: z.enum(['cod', 'bank_transfer']).optional().default('cod'),
   items: z
     .array(
       z.object({
@@ -120,6 +129,27 @@ export const orderSchema = z.object({
       })
     )
     .min(1, 'Giỏ hàng đang trống'),
+})
+
+const cartQty = z.coerce
+  .number({ invalid_type_error: 'Số lượng phải là số' })
+  .int('Số lượng phải là số nguyên')
+  .min(1, 'Số lượng tối thiểu là 1')
+  .max(999, 'Số lượng tối đa là 999')
+
+export const cartItemSchema = z.object({
+  productId: z.string().min(1, 'Thiếu mã sản phẩm'),
+  qty: cartQty.default(1),
+})
+
+export const cartQtySchema = z.object({
+  qty: cartQty,
+  index: z.number().int().min(0).optional(),
+})
+
+export const cartMergeSchema = z.object({
+  items: z.array(cartItemSchema).max(100, 'Giỏ hàng chỉ chứa tối đa 100 loại sản phẩm'),
+  mergeId: z.string().max(64).optional(),
 })
 
 export const orderStatusSchema = z.object({
@@ -135,11 +165,23 @@ export const settingsSchema = z.object({
   closeTime: z.string().regex(/^\d{2}:\d{2}$/, 'Giờ đóng cửa không hợp lệ'),
   capacity: z.coerce.number().int().min(1, 'Số chỗ làm việc tối thiểu là 1'),
   slotStep: z.coerce.number().int().min(15, 'Độ dài khung giờ tối thiểu 15 phút'),
+  bankBin: z.string().regex(/^\d{6}$/, 'Vui lòng chọn ngân hàng'),
+  bankAccount: z.string().trim().regex(/^(\d{6,19})?$/, 'Số tài khoản gồm 6 đến 19 chữ số'),
+  bankHolder: z.string().trim().max(60, 'Tên chủ tài khoản tối đa 60 ký tự'),
 })
 
 export const chatSchema = z.object({
   message: z.string().max(500, 'Tin nhắn tối đa 500 ký tự').optional().default(''),
   sessionId: z.string().optional(),
+  // Chu de cua cau tra loi truoc, de hieu cau hoi noi tiep
+  context: z
+    .object({
+      kind: z.string().max(30).optional(),
+      topic: z.string().max(40).optional(),
+      species: z.string().max(10).optional(),
+      date: z.string().max(10).optional(),
+    })
+    .nullish(),
   action: z
     .object({
       name: z.string(),

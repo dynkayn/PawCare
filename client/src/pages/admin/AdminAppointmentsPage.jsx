@@ -19,6 +19,7 @@ import {
 import { getServices } from '../../api/services.api'
 import { APPOINTMENT_STATUS, ADMIN_PAGE_SIZE } from '../../utils/constants'
 import { formatDateTime, formatPrice } from '../../utils/format'
+import { fetchAllPages, downloadCsv } from '../../utils/exportCsv'
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'Tất cả trạng thái' },
@@ -37,6 +38,7 @@ export default function AdminAppointmentsPage() {
   const [detail, setDetail] = useState(null)
   const [confirmComplete, setConfirmComplete] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [exporting, setExporting] = useState(false)
   const debouncedSearch = useDebounce(search, 300)
 
   const { data: services } = useFetch(() => getServices({ pageSize: 50 }), [])
@@ -87,31 +89,38 @@ export default function AdminAppointmentsPage() {
     }
   }
 
-  function exportCsv() {
-    const header = ['Mã', 'Khách hàng', 'Thú cưng', 'Dịch vụ', 'Thời gian', 'Giá', 'Trạng thái']
-    const lines = rows.map((r) =>
-      [
-        r.id,
-        r.customerName,
-        r.petName,
-        r.serviceName,
-        formatDateTime(r.startTime),
-        r.totalPrice,
-        APPOINTMENT_STATUS[r.status]?.label || r.status,
-      ]
-        .map((v) => `"${String(v).replace(/"/g, '""')}"`)
-        .join(',')
-    )
-    const blob = new Blob([`\uFEFF${[header.join(','), ...lines].join('\n')}`], {
-      type: 'text/csv;charset=utf-8',
-    })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'pawcare-lich-hen.csv'
-    link.click()
-    URL.revokeObjectURL(url)
-    toast.success('Đã xuất file CSV')
+  // Xuat tat ca lich hen theo bo loc dang chon, khong chi trang dang xem
+  async function exportCsv() {
+    setExporting(true)
+    try {
+      const all = await fetchAllPages(getAppointments, {
+        status,
+        serviceId: serviceId === 'all' ? undefined : serviceId,
+        search: debouncedSearch,
+      })
+      if (!all.length) {
+        toast.error('Không có dữ liệu để xuất')
+        return
+      }
+      downloadCsv(
+        'pawcare-lich-hen.csv',
+        ['Mã', 'Khách hàng', 'Thú cưng', 'Dịch vụ', 'Thời gian', 'Giá', 'Trạng thái'],
+        all.map((r) => [
+          r.id,
+          r.customerName,
+          r.petName,
+          r.serviceName,
+          formatDateTime(r.startTime),
+          r.totalPrice,
+          APPOINTMENT_STATUS[r.status]?.label || r.status,
+        ])
+      )
+      toast.success(`Đã xuất ${all.length} lịch hẹn ra file CSV`)
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setExporting(false)
+    }
   }
 
   const columns = [
@@ -157,7 +166,7 @@ export default function AdminAppointmentsPage() {
             </Button>
           )}
           {(r.status === 'pending' || r.status === 'confirmed') && (
-            <Button size="sm" variant="danger" onClick={() => changeStatus(r, 'cancelled')}>
+            <Button size="sm" variant="danger" onClick={() => changeStatus(r, 'cancelled')} aria-label="Hủy lịch hẹn">
               <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           )}
@@ -197,7 +206,7 @@ export default function AdminAppointmentsPage() {
               <LayoutGrid className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <Button size="sm" variant="outline" onClick={exportCsv}>
+          <Button size="sm" variant="outline" onClick={exportCsv} loading={exporting}>
             <Download className="h-4 w-4" aria-hidden="true" />
             Xuất CSV
           </Button>

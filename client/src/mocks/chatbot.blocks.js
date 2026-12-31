@@ -3,6 +3,7 @@ import { tierLabel } from '../utils/pricing'
 export function serviceBlock(service) {
   return {
     type: 'service',
+    serviceType: service.type,
     id: service.id,
     name: service.name,
     duration: service.duration,
@@ -23,10 +24,11 @@ export function productBlock(product) {
   }
 }
 
-export function slotsBlock(slots) {
+export function slotsBlock(slots, date) {
   return {
     type: 'slots',
     label: 'Chọn khung giờ còn trống:',
+    payload: { date },
     items: slots.map((s) => ({ value: s.time, label: s.time, disabled: !s.available })),
   }
 }
