@@ -5,6 +5,7 @@ import request from 'supertest'
 import { connectDb, disconnectDb } from '../src/config/db.js'
 import { createApp } from '../src/app.js'
 import { seedAll } from '../src/seed/index.js'
+import { SEED_NEWS } from '../src/seed/data.js'
 import { Appointment } from '../src/models/Appointment.js'
 import { Product } from '../src/models/Product.js'
 import { fromLocal, toLocal } from '../src/utils/datetime.js'
@@ -366,5 +367,77 @@ describe('Loi 8 - Gioi han pageSize', () => {
   it('page am duoc dua ve 1', async () => {
     const res = await api().get('/api/products?page=-1')
     expect(res.body.page).toBe(1)
+  })
+})
+
+describe('Tin tuc', () => {
+  it('danh sach cong khai, moi nhat truoc, co phan trang', async () => {
+    const res = await api().get('/api/news')
+    expect(res.status).toBe(200)
+    expect(res.body.total).toBe(SEED_NEWS.length)
+    expect(res.body.items).toHaveLength(12)
+    // Danh sach khong kem noi dung bai viet
+    expect(res.body.items[0].content).toBeUndefined()
+    const dates = res.body.items.map((n) => new Date(n.publishedAt).getTime())
+    expect([...dates].sort((a, b) => b - a)).toEqual(dates)
+    expect(res.body.items[0]._id).toBeUndefined()
+  })
+
+  it('loc theo loai va phan trang', async () => {
+    const promo = await api().get('/api/news?type=promotion')
+    expect(promo.body.total).toBe(SEED_NEWS.filter((n) => n.type === 'promotion').length)
+    expect(promo.body.items.every((n) => n.type === 'promotion')).toBe(true)
+
+    const page2 = await api().get('/api/news?pageSize=4&page=2')
+    expect(page2.body.items).toHaveLength(4)
+    expect(page2.body.page).toBe(2)
+  })
+
+  it('loai khong hop le thi bo qua bo loc', async () => {
+    const res = await api().get('/api/news?type=abc')
+    expect(res.body.total).toBe(SEED_NEWS.length)
+  })
+
+  it('chi tiet bai viet va 404 tieng Viet', async () => {
+    const ok = await api().get('/api/news/news-2')
+    expect(ok.status).toBe(200)
+    expect(ok.body.title).toBe('Hướng dẫn tắm đúng cách cho chó con')
+    expect(ok.body.content).toContain('## Các bước tắm')
+
+    const missing = await api().get('/api/news/khong-co')
+    expect(missing.status).toBe(404)
+    expect(missing.body.message).toBe('Không tìm thấy bài viết')
+  })
+})
+
+describe('Thong tin dich vu', () => {
+  it('chi tiet co anh phu, bao gom, quy trinh, luu y', async () => {
+    const res = await api().get('/api/services/srv-2')
+    expect(res.status).toBe(200)
+    expect(res.body.steps).toHaveLength(11)
+    expect(res.body.includes.length).toBeGreaterThan(0)
+    expect(res.body.gallery.length).toBeGreaterThan(0)
+    expect(res.body.suitableFor).not.toBe('')
+  })
+
+  it('admin luu lai dich vu mau (khoang can nang cham nhau) va sua duoc thong tin', async () => {
+    const { body: service } = await api().get('/api/services/srv-6')
+    const res = await api()
+      .put('/api/services/srv-6')
+      .set(auth(adminToken))
+      .send({ ...service, includes: ['Soi da'], notes: [] })
+    expect(res.status).toBe(200)
+    expect(res.body.includes).toEqual(['Soi da'])
+    expect(res.body.notes).toEqual([])
+    expect(res.body.steps).toEqual(service.steps)
+  })
+
+  it('khoang can nang chong lan that su van bi tu choi', async () => {
+    const { body: service } = await api().get('/api/services/srv-6')
+    const res = await api()
+      .put('/api/services/srv-6')
+      .set(auth(adminToken))
+      .send({ ...service, priceTiers: [{ minKg: 0, maxKg: 10, price: 1000 }, { minKg: 5, maxKg: 20, price: 2000 }] })
+    expect(res.status).toBe(400)
   })
 })

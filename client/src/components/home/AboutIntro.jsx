@@ -12,7 +12,13 @@ const VALUES = [
   { icon: BadgePercent, title: 'Giá Hợp Lý', desc: 'Xứng đáng chi phí bỏ ra' },
 ]
 
-const BLOB = 'rounded-[58%_42%_52%_48%/48%_56%_44%_52%]'
+// Khung giot nuoc: anh cat theo mat na, vien net dut lon hon mot chut
+const MASK = {
+  maskImage: 'url(/images/pawie/trangchu/khung-mat-na.webp)',
+  WebkitMaskImage: 'url(/images/pawie/trangchu/khung-mat-na.webp)',
+  maskSize: '100% 100%',
+  WebkitMaskSize: '100% 100%',
+}
 
 export default function AboutIntro() {
   const { content } = useHomeContent()
@@ -20,20 +26,23 @@ export default function AboutIntro() {
   const name = settings.storeName || 'PawCare'
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
-        <Reveal className="relative mx-auto w-full max-w-[520px]">
-          <div className={`absolute -inset-4 border-2 border-dashed border-forest-700 ${BLOB}`} aria-hidden="true" />
+    <section className="relative overflow-hidden py-16 md:py-24">
+      <img src="/images/pawie/trangchu/dau-chan.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute right-[2%] top-[34%] hidden w-80 opacity-70 lg:block" />
+      <img src="/images/pawie/trangchu/duong-ve.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute left-[10%] top-6 hidden w-24 lg:block" />
+      <div className="container-page relative grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+        <Reveal className="relative mx-auto w-full max-w-[580px]">
+          <img src="/images/pawie/trangchu/khung-net-dut.webp" alt="" aria-hidden="true" className="absolute -inset-[3%] h-[106%] w-[106%] max-w-none" />
           <img
-            src="/images/pawie/gallery-3.png"
+            src="/images/pawie/trangchu/gioi-thieu.webp"
             alt={`Cửa hàng ${name}`}
-            className={`relative aspect-square w-full object-cover ${BLOB}`}
+            style={MASK}
+            className="relative aspect-[4/3] w-full object-cover"
           />
         </Reveal>
 
         <div>
           <p className="font-script text-4xl font-bold text-forest-700 md:text-5xl">Lời giới thiệu !</p>
-          <h2 className="mt-2 font-display text-4xl font-extrabold leading-tight text-sand-500 md:text-6xl">
+          <h2 className="mt-2 font-display text-4xl font-extrabold leading-tight text-sand-700 md:text-6xl">
             {name} Pet House
           </h2>
           <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-ink-800">
@@ -42,6 +51,10 @@ export default function AboutIntro() {
               Một trong những giá trị cốt lõi của {name} là <strong>sự minh bạch và trách nhiệm trong chăm sóc thú cưng</strong>.
               Chúng tôi ghi nhận tình trạng của bé trước khi làm dịch vụ, chụp hình trước và sau, đồng thời trao đổi kỹ với ba mẹ
               về những vấn đề phát hiện được.
+            </p>
+            <p>
+              Không chỉ là một spa hay khách sạn thú cưng, {name} hướng đến một môi trường nơi các bé được yêu thương, thấu hiểu
+              và chăm sóc như thành viên trong gia đình.
             </p>
             <p className="font-bold">
               {name} – Spa, Grooming &amp; Pet Hotel, nơi thú cưng được chăm sóc bằng tình yêu thương và sự tận tâm.

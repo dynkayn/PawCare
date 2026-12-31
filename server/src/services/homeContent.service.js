@@ -26,6 +26,7 @@ function serialize(doc) {
       buttonLink: b.buttonLink || '',
       secondaryText: b.secondaryText || '',
       secondaryLink: b.secondaryLink || '',
+      showText: b.showText === true,
       isActive: b.isActive !== false,
     })),
     galleryImages: h.galleryImages || [],
@@ -59,6 +60,7 @@ export async function updateHomeContent(payload = {}) {
       buttonLink: b.buttonLink || '',
       secondaryText: b.secondaryText || '',
       secondaryLink: b.secondaryLink || '',
+      showText: b.showText === true,
       isActive: b.isActive !== false,
     }))
   }

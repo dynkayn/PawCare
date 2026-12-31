@@ -34,7 +34,7 @@ export default function FloatingContact() {
   ]
 
   return (
-    <div className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 md:flex">
+    <aside aria-label="Liên hệ nhanh" className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 md:flex">
       {buttons.map((b) => (
         <a
           key={b.key}
@@ -54,6 +54,6 @@ export default function FloatingContact() {
           <span className="relative">{b.content}</span>
         </a>
       ))}
-    </div>
+    </aside>
   )
 }

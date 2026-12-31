@@ -96,10 +96,11 @@ export function isPast(value) {
   return d.isBefore(dayjs().tz(TZ))
 }
 
+// So gio con lai den moc `value` (am neu da qua)
 export function hoursUntil(value) {
   const d = toDate(value)
   if (!d) return 0
-  return dayjs().tz(TZ).diff(d, 'hour', true)
+  return d.diff(dayjs(), 'hour', true)
 }
 
 export { dayjs }

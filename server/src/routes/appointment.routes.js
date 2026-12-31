@@ -9,6 +9,7 @@ import {
 } from '../schemas/index.js'
 import {
   getAvailability,
+  getAvailabilityDays,
   createAppointment,
   listMyAppointments,
   cancelAppointment,
@@ -23,6 +24,14 @@ appointmentRouter.get(
   '/availability',
   asyncHandler(async (req, res) => {
     res.json(await getAvailability(req.query))
+  })
+)
+
+// Cong khai: khach chua dang nhap cung xem duoc ngay nao con cho
+appointmentRouter.get(
+  '/availability/days',
+  asyncHandler(async (req, res) => {
+    res.json(await getAvailabilityDays(req.query))
   })
 )
 

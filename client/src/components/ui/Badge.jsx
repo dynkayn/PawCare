@@ -6,7 +6,7 @@ const TONES = {
   mint: { soft: 'bg-mint-100 text-mint-700', solid: 'bg-mint-500 text-white', outline: 'border border-mint-300 text-mint-700' },
   success: { soft: 'bg-mint-100 text-mint-700', solid: 'bg-mint-600 text-white', outline: 'border border-mint-300 text-mint-700' },
   lilac: { soft: 'bg-lilac-100 text-lilac-700', solid: 'bg-lilac-500 text-white', outline: 'border border-lilac-300 text-lilac-700' },
-  coral: { soft: 'bg-coral-100 text-coral-700', solid: 'bg-coral-500 text-white', outline: 'border border-coral-300 text-coral-700' },
+  coral: { soft: 'bg-coral-100 text-coral-700', solid: 'bg-coral-600 text-white', outline: 'border border-coral-300 text-coral-700' },
   danger: { soft: 'bg-coral-100 text-coral-700', solid: 'bg-coral-600 text-white', outline: 'border border-coral-300 text-coral-700' },
   honey: { soft: 'bg-honey-100 text-honey-800', solid: 'bg-honey-500 text-ink-950', outline: 'border border-honey-300 text-honey-800' },
   warning: { soft: 'bg-honey-100 text-honey-800', solid: 'bg-honey-500 text-ink-950', outline: 'border border-honey-300 text-honey-800' },

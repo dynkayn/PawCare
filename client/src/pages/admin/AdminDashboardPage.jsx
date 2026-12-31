@@ -130,6 +130,8 @@ export default function AdminDashboardPage() {
         <title>Dashboard quản trị - PawCare</title>
       </Helmet>
 
+      <h1 className="mb-4 text-xl font-extrabold text-ink-900 md:text-2xl">Tổng quan</h1>
+
       <div className="flex flex-wrap items-center gap-2">
         {RANGES.map((item) => (
           <button
@@ -154,7 +156,7 @@ export default function AdminDashboardPage() {
               aria-label="Từ ngày"
               className="input-base w-auto"
             />
-            <span className="text-ink-400">-</span>
+            <span className="text-ink-500">-</span>
             <input
               type="date"
               value={to}
@@ -215,7 +217,7 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-4 xl:grid-cols-2">
-        <section className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
+        <section className="min-w-0 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
             <LineChart className="h-4 w-4 text-brand-600" aria-hidden="true" />
             Doanh thu theo ngày
@@ -252,7 +254,7 @@ export default function AdminDashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
+        <section className="min-w-0 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
             <PieChart className="h-4 w-4 text-mint-600" aria-hidden="true" />
             Tỷ trọng doanh thu
@@ -283,7 +285,7 @@ export default function AdminDashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
+        <section className="min-w-0 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
             <BarChart className="h-4 w-4 text-brand-600" aria-hidden="true" />
             Top dịch vụ
@@ -304,7 +306,7 @@ export default function AdminDashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
+        <section className="min-w-0 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-ink-900">
             <BarChart className="h-4 w-4 text-mint-600" aria-hidden="true" />
             Sản phẩm bán chạy
@@ -341,7 +343,7 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-4 xl:grid-cols-2">
-        <section className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
+        <section className="min-w-0 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
           <h2 className="text-base font-bold text-ink-900">Sản phẩm sắp hết hàng</h2>
           {lowStock?.length === 0 ? (
             <p className="mt-4 py-6 text-center text-sm text-ink-500">
@@ -377,7 +379,7 @@ export default function AdminDashboardPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
+        <section className="min-w-0 rounded-2xl border border-ink-100 bg-white p-4 shadow-soft md:p-5">
           <h2 className="text-base font-bold text-ink-900">Giao dịch gần đây</h2>
           {transactions?.length === 0 ? (
             <p className="mt-4 py-6 text-center text-sm text-ink-500">Chưa có giao dịch nào.</p>

@@ -38,6 +38,7 @@ export async function mockUpdateHomeContent(payload) {
       buttonLink: b.buttonLink || '/dat-lich',
       secondaryText: b.secondaryText || 'Xem sản phẩm',
       secondaryLink: b.secondaryLink || '/san-pham',
+      showText: b.showText === true,
       isActive: b.isActive !== false,
     }))
   }

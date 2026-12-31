@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { useParams, Link } from 'react-router-dom'
-import { CalendarPlus, Clock, Info, Phone, PawPrint } from 'lucide-react'
+import { useParams, useSearchParams, Link } from 'react-router-dom'
+import { CalendarPlus, CalendarSearch, Check, Clock, Info, Phone, PawPrint, Users } from 'lucide-react'
 import ListState from '../../components/ui/ListState'
 import PageHeader from '../../components/common/PageHeader'
 import ServiceCard from '../../components/services/ServiceCard'
+import ServiceAvailability from '../../components/services/ServiceAvailability'
 import { PawHeading } from '../../components/home/PawHeading'
 import { useFetch } from '../../hooks/useFetch'
 import { getService, getServices } from '../../api/services.api'
@@ -18,10 +20,14 @@ const STEPS = [
   'Chụp hình sau khi làm, trao đổi với ba mẹ khi đón bé',
 ]
 
-// Cac dich vu cung loai (tru dich vu dang xem)
+// Uu tien dich vu cung loai, thieu thi them loai khac cho du 3 the
 function RelatedServices({ service }) {
-  const { data } = useFetch(() => getServices({ type: service.type, pageSize: 4 }), [service.type])
-  const items = (data?.items || []).filter((s) => s.id !== service.id).slice(0, 3)
+  const { data } = useFetch(() => getServices({ pageSize: 50 }), [])
+  const others = (data?.items || []).filter((s) => s.id !== service.id)
+  const items = [
+    ...others.filter((s) => s.type === service.type),
+    ...others.filter((s) => s.type !== service.type),
+  ].slice(0, 3)
   if (items.length === 0) return null
 
   return (
@@ -36,10 +42,52 @@ function RelatedServices({ service }) {
   )
 }
 
+// Anh chinh + cac anh phu bam de xem
+function ServiceGallery({ service }) {
+  const images = [service.image, ...(service.gallery || [])].filter(Boolean)
+  const [active, setActive] = useState(0)
+
+  return (
+    <div>
+      <div className="overflow-hidden rounded-3xl border-4 border-sand-300 bg-sand-100">
+        <img src={images[active]} alt={service.name} className="aspect-[4/3] w-full object-cover" />
+      </div>
+      {images.length > 1 && (
+        <div className="mt-3 grid grid-cols-5 gap-2.5">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Xem ảnh ${i + 1}`}
+              aria-pressed={i === active}
+              className={`overflow-hidden rounded-xl border-2 transition ${
+                i === active ? 'border-forest-700' : 'border-sand-300 hover:border-forest-300'
+              }`}
+            >
+              <img src={src} alt="" className="aspect-[4/3] w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function showSchedule() {
+  document.getElementById('lich-trong')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 export default function ServiceDetailPage() {
   const { id } = useParams()
+  // ?lich=1 (link tu chatbot): cuon thang toi lich trong
+  const wantsSchedule = useSearchParams()[0].get('lich') === '1'
   const { settings } = useSettings()
   const { data: service, loading, error, reload } = useFetch(() => getService(id), [id])
+  const loadedId = service?.id
+  useEffect(() => {
+    if (loadedId && wantsSchedule) showSchedule()
+  }, [loadedId, wantsSchedule])
   const typeLabel = service ? SERVICE_TYPE_LABELS[service.type] : ''
 
   return (
@@ -67,14 +115,11 @@ export default function ServiceDetailPage() {
         >
           {service && (
             <>
-              <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-                <div>
-                  <div className="overflow-hidden rounded-3xl border-4 border-sand-300 bg-sand-100">
-                    <img src={service.image} alt={service.name} className="aspect-[4/3] w-full object-cover" />
-                  </div>
-                </div>
+              <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr]">
+                <ServiceGallery key={service.id} service={service} />
 
-                <div>
+                {/* Dien thoai: gia va mo ta dung truoc quy trinh */}
+                <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-forest-700 px-3 py-1 text-xs font-bold uppercase text-white">
                       {typeLabel}
@@ -85,6 +130,30 @@ export default function ServiceDetailPage() {
                     </span>
                   </div>
                   <p className="mt-5 leading-relaxed text-ink-800">{service.description}</p>
+
+                  {service.suitableFor && (
+                    <p className="mt-4 flex items-start gap-2.5 rounded-2xl bg-sand-100 p-4 text-sm text-ink-800">
+                      <Users className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" aria-hidden="true" />
+                      <span>
+                        <strong className="text-forest-800">Phù hợp với: </strong>
+                        {service.suitableFor}
+                      </span>
+                    </p>
+                  )}
+
+                  {service.includes?.length > 0 && (
+                    <section>
+                      <h2 className="mt-7 font-display text-lg font-extrabold uppercase text-forest-700">Dịch vụ bao gồm</h2>
+                      <ul className="mt-3 space-y-2 text-sm text-ink-800">
+                        {service.includes.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" aria-hidden="true" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
 
                   <h2 className="mt-8 font-display text-lg font-extrabold uppercase text-forest-700">Bảng giá theo cân nặng</h2>
                   <div className="mt-3 overflow-hidden rounded-2xl border-2 border-forest-700 bg-white">
@@ -121,6 +190,14 @@ export default function ServiceDetailPage() {
                       <CalendarPlus className="h-4 w-4" aria-hidden="true" />
                       Đặt lịch dịch vụ này
                     </Link>
+                    <button
+                      type="button"
+                      onClick={showSchedule}
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-forest-700 px-6 py-2.5 text-sm font-bold text-forest-700 transition hover:bg-forest-700 hover:text-white"
+                    >
+                      <CalendarSearch className="h-4 w-4" aria-hidden="true" />
+                      Xem lịch trống
+                    </button>
                     <a
                       href={`tel:${String(settings.phone || '').replace(/\s/g, '')}`}
                       className="inline-flex items-center gap-2 rounded-full border-2 border-forest-700 px-6 py-2.5 text-sm font-bold text-forest-700 transition hover:bg-forest-700 hover:text-white"
@@ -142,7 +219,41 @@ export default function ServiceDetailPage() {
                     </ul>
                   </div>
                 </div>
+
+                <div className="space-y-8">
+                  {service.steps?.length > 0 && (
+                    <section>
+                      <h2 className="font-display text-lg font-extrabold uppercase text-forest-700">Quy trình thực hiện</h2>
+                      <ol className="mt-4 space-y-3">
+                        {service.steps.map((step, i) => (
+                          <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-ink-800">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-700 text-xs font-bold text-white" aria-hidden="true">
+                              {i + 1}
+                            </span>
+                            <span className="pt-1">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </section>
+                  )}
+
+                  {service.notes?.length > 0 && (
+                    <section className="rounded-3xl border-2 border-dashed border-sand-500 p-6">
+                      <h2 className="font-display text-lg font-extrabold uppercase text-forest-700">Lưu ý trước khi đặt</h2>
+                      <ul className="mt-3 space-y-2 text-sm text-ink-800">
+                        {service.notes.map((note) => (
+                          <li key={note} className="flex items-start gap-2.5">
+                            <Info className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" aria-hidden="true" />
+                            {note}
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+                </div>
               </div>
+
+              <ServiceAvailability key={`lich-${service.id}`} service={service} />
 
               <RelatedServices service={service} />
             </>

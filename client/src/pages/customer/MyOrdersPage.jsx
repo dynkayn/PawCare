@@ -9,6 +9,7 @@ import ListState from '../../components/ui/ListState'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useFetch } from '../../hooks/useFetch'
 import { getMyOrders, cancelOrder } from '../../api/orders.api'
+import { PAYMENT_METHOD, awaitsTransfer, paymentInfo } from '../../utils/payment'
 import { ORDER_STATUS, ROUTES } from '../../utils/constants'
 import { formatPrice, formatDateTime } from '../../utils/format'
 
@@ -90,7 +91,7 @@ export default function MyOrdersPage() {
                                 />
                                 <span
                                   className={`mt-1.5 block truncate text-[11px] ${
-                                    reached ? 'font-medium text-mint-700' : 'text-ink-400'
+                                    reached ? 'font-medium text-mint-700' : 'text-ink-500'
                                   }`}
                                 >
                                   {info.label}
@@ -105,7 +106,7 @@ export default function MyOrdersPage() {
                     <ul className="mt-4 space-y-2 border-t border-ink-100 pt-4">
                       {order.items?.map((item, index) => (
                         <li key={`${item.productId}-${index}`} className="flex gap-3 text-sm">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-400">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-500">
                             <Package className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <div className="min-w-0 flex-1">
@@ -137,13 +138,16 @@ export default function MyOrdersPage() {
                         {formatPrice(order.totalPrice)}
                       </span>
                       <span className="text-xs text-ink-500">
-                        Thanh toán khi nhận hàng (COD)
+                        {PAYMENT_METHOD[order.paymentMethod] || PAYMENT_METHOD.cod}
                       </span>
+                      {order.paymentMethod === 'bank_transfer' && (
+                        <Badge color={paymentInfo(order).color}>{paymentInfo(order).label}</Badge>
+                      )}
                       <Link
                         to={`/tai-khoan/don-hang/${order.id}`}
                         className="ml-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-ink-300 bg-white px-3 text-sm font-medium text-ink-800 transition hover:bg-ink-50"
                       >
-                        Xem chi tiết
+                        {awaitsTransfer(order) && !order.transferReportedAt ? 'Chuyển khoản' : 'Xem chi tiết'}
                       </Link>
                       {order.status === 'pending' && (
                         <Button

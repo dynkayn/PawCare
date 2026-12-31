@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { validate } from '../middlewares/validate.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requireAdmin, optionalAuth, isAdmin } from '../middlewares/auth.js'
 import { serviceSchema, settingsSchema } from '../schemas/index.js'
 import {
   listServices,
@@ -16,15 +16,18 @@ export const serviceRouter = Router()
 
 serviceRouter.get(
   '/',
+  optionalAuth,
   asyncHandler(async (req, res) => {
-    res.json(await listServices(req.query))
+    const includeHidden = isAdmin(req) && req.query.includeHidden === 'true'
+    res.json(await listServices({ ...req.query, includeHidden }))
   })
 )
 
 serviceRouter.get(
   '/:id',
+  optionalAuth,
   asyncHandler(async (req, res) => {
-    res.json(await getService(req.params.id))
+    res.json(await getService(req.params.id, { includeHidden: isAdmin(req) }))
   })
 )
 

@@ -148,7 +148,7 @@ export default function AdminContactsPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-extrabold text-ink-900">Yêu cầu tư vấn</h2>
+          <h1 className="font-display text-lg font-extrabold text-ink-900">Yêu cầu tư vấn</h1>
           <p className="mt-0.5 text-sm text-ink-500">
             Tin nhắn khách gửi từ form liên hệ trên website
           </p>

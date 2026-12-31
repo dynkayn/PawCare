@@ -44,7 +44,10 @@ const ICONS = {
   brush: '<rect x="286" y="122" width="28" height="110" rx="12" fill="#fff" opacity=".92"/><g fill="#fff"><circle cx="292" cy="118" r="6"/><circle cx="302" cy="112" r="6"/><circle cx="310" cy="118" r="6"/></g>',
 }
 
+// node scripts/gen-product-illustrations.mjs [slug ...]  -> chi sinh cac slug duoc liet ke
+const only = process.argv.slice(2)
 for (const [slug, item] of Object.entries(ITEMS)) {
+  if (only.length && !only.includes(slug)) continue
   const icon = (ICONS[item.icon] || ICONS.ball).replaceAll('COL', item.color)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="${item.line1} ${item.line2}">
   <defs>

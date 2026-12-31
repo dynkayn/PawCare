@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { ShoppingCart, Heart } from 'lucide-react'
 import { useState } from 'react'
-import toast from 'react-hot-toast'
 import { formatPrice } from '../../utils/format'
-import { useCart } from '../../context/CartContext'
+import { useCartNotify } from '../../hooks/useCartNotify'
+import { useFavorite } from '../../hooks/useFavorite'
 
 export default function ProductCard({ product }) {
-  const { addItem } = useCart()
+  const { addToCart } = useCartNotify()
   const [adding, setAdding] = useState(false)
-  const [liked, setLiked] = useState(false)
+  const [liked, toggleFavorite] = useFavorite(product.id)
   const price = product.salePrice != null ? product.salePrice : product.price
   const outOfStock = product.stock <= 0
   const image = product.images?.[0]?.url
@@ -17,25 +17,24 @@ export default function ProductCard({ product }) {
       ? Math.round((1 - product.salePrice / product.price) * 100)
       : 0
 
-  function handleAdd(event) {
+  async function handleAdd(event) {
     event.preventDefault()
     if (outOfStock) return
     setAdding(true)
-    addItem(product, 1)
-    toast.success(`Đã thêm "${product.name}" vào giỏ hàng`)
+    await addToCart(product)
     setAdding(false)
   }
 
   function handleLike(event) {
     event.preventDefault()
-    setLiked((v) => !v)
+    toggleFavorite()
   }
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card transition-all duration-300 ease-smooth hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-lift">
       <Link
         to={`/san-pham/${product.slug}`}
-        className="relative block aspect-square overflow-hidden bg-ink-50 p-4"
+        className="relative block aspect-square overflow-hidden bg-white p-4"
       >
         <img
           src={image}
@@ -45,12 +44,12 @@ export default function ProductCard({ product }) {
         />
 
         {discount > 0 && (
-          <span className="absolute left-3 top-3 rounded-full bg-coral-500 px-2.5 py-1 text-[11px] font-bold text-white shadow-glow">
+          <span className="absolute left-3 top-3 rounded-full bg-coral-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-glow">
             -{discount}%
           </span>
         )}
 
-        {/* Nut yeu thich - chi UI */}
+        {/* Nut yeu thich */}
         <button
           type="button"
           onClick={handleLike}
@@ -78,7 +77,7 @@ export default function ProductCard({ product }) {
       </Link>
 
       <div className="flex flex-1 flex-col p-4 pt-2.5">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
           {product.brand}
         </p>
         <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-ink-800">
@@ -92,7 +91,7 @@ export default function ProductCard({ product }) {
             {formatPrice(price)}
           </span>
           {product.salePrice != null && (
-            <span className="text-xs text-ink-400 line-through">{formatPrice(product.price)}</span>
+            <span className="text-xs text-ink-500 line-through">{formatPrice(product.price)}</span>
           )}
         </div>
 
@@ -100,7 +99,7 @@ export default function ProductCard({ product }) {
           type="button"
           onClick={handleAdd}
           disabled={outOfStock || adding}
-          aria-label={`Thêm ${product.name} vào giỏ hàng`}
+          aria-label={`${outOfStock ? 'Hết hàng' : 'Thêm vào giỏ'}: ${product.name}`}
           className="mt-3.5 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-brand-50 text-sm font-bold text-brand-700 transition-all duration-300
             hover:bg-gradient-to-r hover:from-brand-500 hover:to-coral-500 hover:text-white hover:shadow-glow
             active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-ink-100 disabled:text-ink-400 disabled:hover:shadow-none"

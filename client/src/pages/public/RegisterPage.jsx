@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import toast from 'react-hot-toast'
@@ -14,6 +14,8 @@ import { ROUTES } from '../../utils/constants'
 export default function RegisterPage() {
   const { register: registerAccount } = useAuth()
   const navigate = useNavigate()
+  // Trang khach dinh vao truoc khi phai dang nhap / dang ky
+  const from = useLocation().state?.from
   const [showPassword, setShowPassword] = useState(false)
   const [formError, setFormError] = useState('')
 
@@ -42,7 +44,7 @@ export default function RegisterPage() {
         password: values.password,
       })
       toast.success(`Đăng ký thành công! Chào mừng ${user.name}.`)
-      navigate(ROUTES.home, { replace: true })
+      navigate(from || ROUTES.home, { replace: true })
     } catch (error) {
       setFormError(error.message)
       toast.error(error.message)
@@ -108,7 +110,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              className="absolute right-3 top-[34px] text-ink-400 transition hover:text-ink-600"
+              className="absolute right-3 top-[34px] text-ink-500 transition hover:text-ink-600"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +136,7 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-ink-600">
           Đã có tài khoản?{' '}
-          <Link to={ROUTES.login} className="font-semibold text-brand-600 hover:underline">
+          <Link to={ROUTES.login} state={{ from }} className="font-semibold text-brand-600 hover:underline">
             Đăng nhập ngay
           </Link>
         </p>

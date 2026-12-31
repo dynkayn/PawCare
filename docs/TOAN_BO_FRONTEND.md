@@ -82,7 +82,7 @@ PawCare/
         │   └── chatbot.mock.js  chatbot.blocks.js  chatbot.handlers.js  chatbot.helpers.js
         ├── context/                 # 4 provider
         │   ├── AuthContext.jsx      # user / token / role, persist localStorage
-        │   ├── CartContext.jsx      # giỏ hàng, persist localStorage
+        │   ├── CartContext.jsx      # giỏ hàng: đã đăng nhập lưu ở máy chủ, khách lưu localStorage
         │   ├── SettingsContext.jsx  # cài đặt cửa hàng
         │   └── HomeContentContext.jsx # nội dung giao diện trang chủ (bổ sung)
         ├── hooks/
@@ -127,7 +127,7 @@ PawCare/
 | `/lien-he` | Liên hệ | Công khai | `pages/public/ContactPage.jsx` |
 | `/khong-co-quyen` | Không có quyền truy cập | Công khai | `pages/public/ForbiddenPage.jsx` |
 | `/dat-lich` | Đặt lịch 4 bước | Đăng nhập | `pages/customer/BookingPage.jsx` |
-| `/thanh-toan` | Đặt hàng COD | Đăng nhập | `pages/customer/CheckoutPage.jsx` |
+| `/thanh-toan` | Đặt hàng (COD hoặc chuyển khoản QR) | Đăng nhập | `pages/customer/CheckoutPage.jsx` |
 | `/tai-khoan` | Hồ sơ cá nhân | Đăng nhập | `pages/customer/ProfilePage.jsx` |
 | `/tai-khoan/thu-cung` | Thú cưng của tôi | Đăng nhập | `pages/customer/MyPetsPage.jsx` |
 | `/tai-khoan/lich-hen` | Lịch hẹn của tôi | Đăng nhập | `pages/customer/MyAppointmentsPage.jsx` |
@@ -304,6 +304,7 @@ Backend **phải** cài đúng các đường dẫn dưới đây vì frontend �
 | Method | Đường dẫn | Query / Body | Trả về |
 | --- | --- | --- | --- |
 | GET | `/appointments/availability` | `date, serviceId` | `[{ time, available }]` |
+| GET | `/appointments/availability/days` | `serviceId` | `[{ date, open, total, status }]` cho 30 ngày tới |
 | POST | `/appointments` | `{ serviceId, petId, startTime, note }` | `appointment` |
 | GET | `/appointments/me` | `status, page, pageSize` | `{ items, total, page, pageSize }` |
 | PUT | `/appointments/:id/cancel` | - | `appointment` |
@@ -326,13 +327,26 @@ Backend **phải** cài đúng các đường dẫn dưới đây vì frontend �
 | PUT | `/categories/:id` | `{ name }` | `category` (Admin) |
 | DELETE | `/categories/:id` | - | `{ message }` (Admin) |
 
+#### Giỏ hàng (`api/cart.api.js`) — yêu cầu đăng nhập
+
+| Method | Đường dẫn | Body | Trả về |
+| --- | --- | --- | --- |
+| GET | `/cart` | - | `{ items: [{ product, qty }], notices: [string] }` |
+| POST | `/cart/items` | `{ productId, qty }` | giỏ mới nhất (cộng dồn) |
+| PUT | `/cart/items/:productId` | `{ qty, index? }` | giỏ mới nhất (đặt số lượng) |
+| DELETE | `/cart/items/:productId` | - | giỏ mới nhất |
+| DELETE | `/cart` | - | giỏ trống |
+| POST | `/cart/merge` | `{ items: [{ productId, qty }], mergeId? }` | giỏ sau khi gộp (cùng `mergeId` chỉ gộp một lần) |
+
 #### Đơn hàng (`api/orders.api.js`)
 
 | Method | Đường dẫn | Query / Body | Trả về |
 | --- | --- | --- | --- |
-| POST | `/orders` | `{ name, phone, address, note, items: [{ productId, qty }] }` | `order` |
+| POST | `/orders` | `{ name, phone, address, note, paymentMethod: 'cod' \| 'bank_transfer', items: [{ productId, qty }] }` | `order` |
 | GET | `/orders/me` | `status, page, pageSize` | `{ items, total, page, pageSize }` |
 | PUT | `/orders/:id/cancel` | - | `order` |
+| PUT | `/orders/:id/report-transfer` | - | `order` (khách báo đã chuyển khoản, chưa tính là đã trả) |
+| PUT | `/orders/:id/confirm-payment` | - | `order` (Admin xác nhận đã nhận tiền) |
 | GET | `/orders` | `status, search, page, pageSize` | `{ items, total, page, pageSize }` (Admin) |
 | PUT | `/orders/:id/status` | `{ status }` | `order` (Admin) |
 
@@ -355,7 +369,7 @@ Backend **phải** cài đúng các đường dẫn dưới đây vì frontend �
 | Method | Đường dẫn | Body | Trả về |
 | --- | --- | --- | --- |
 | GET | `/settings` | - | `settings` |
-| PUT | `/settings` | `{ storeName, address, phone, email, openTime, closeTime, capacity, slotStep }` | `settings` (Admin) |
+| PUT | `/settings` | `{ storeName, address, phone, email, openTime, closeTime, capacity, slotStep, bankBin, bankAccount, bankHolder }` | `settings` (Admin) |
 | GET | `/admin/users` | `search, page, pageSize` | `{ items: [{ id, name, email, phone, createdAt, petCount, appointmentCount, orderCount }], total, page, pageSize }` (Admin) |
 | GET | `/admin/users/:id` | - | `{ id, name, email, phone, createdAt, pets, appointments, orders }` (Admin) |
 
@@ -365,6 +379,13 @@ Backend **phải** cài đúng các đường dẫn dưới đây vì frontend �
 | --- | --- | --- | --- |
 | GET | `/home-content` | - | `homeContent` |
 | PUT | `/home-content` | `{ banners, galleryImages, intro, ...9 trường tiêu đề }` | `homeContent` (Admin) |
+
+#### Tin tức (`api/news.api.js`)
+
+| Method | Đường dẫn | Body | Trả về |
+| --- | --- | --- | --- |
+| GET | `/news` | query `type, page, pageSize` | `{ items, total, page, pageSize }`, mới nhất trước |
+| GET | `/news/:id` | - | `news` (404 nếu không có) |
 
 #### Chat (`api/chat.api.js`)
 
@@ -475,7 +496,7 @@ Nguồn: `client/src/mocks/seed/`.
 | `pets` | 7 | 3 cho khách 1, 2 cho khách 2, 2 cho khách 3 |
 | `appointments` | 60 | trải trong 90 ngày, đủ 4 trạng thái, có `totalPrice` sẵn |
 | `orders` | 40 | trải trong 90 ngày, đủ 4 trạng thái |
-| `news` | 1 | (frontend đang hardcode 6 bài ở `NewsPage.jsx`) |
+| `news` | 6 | giống seed của server |
 | `settings` | 1 | storeName PawCare, capacity 3, slotStep 30, 08:00-20:00 |
 | `home` | 1 | 3 banner + 6 ảnh gallery + tiêu đề các khối |
 
@@ -574,9 +595,9 @@ export function getServices(params = {}) {
 
 **Giỏ hàng `/gio-hang`** — lưu `localStorage`, đổi số lượng (giới hạn theo tồn kho), xoá, tạm tính, Drawer xem nhanh khi thêm hàng.
 
-**Đặt hàng `/thanh-toan`** — form họ tên / điện thoại / địa chỉ / ghi chú, **chỉ COD**, cột tóm tắt đơn, sau khi đặt hiện trang cảm ơn kèm mã đơn và xoá giỏ.
+**Đặt hàng `/thanh-toan`** — form họ tên / điện thoại / địa chỉ / ghi chú, **chọn COD hoặc chuyển khoản** (chuyển khoản thì trang cảm ơn và chi tiết đơn hiện mã VietQR, component `orders/TransferPanel`), cột tóm tắt đơn, sau khi đặt hiện trang cảm ơn kèm mã đơn và xoá giỏ.
 
-**Tin tức `/tin-tuc`** — 6 bài viết dạng thẻ (hiện đang hardcode trong `NewsPage.jsx`).
+**Tin tức `/tin-tuc`** — bài viết dạng thẻ lấy từ `GET /news`, lọc theo loại bằng tab (giữ trên URL `?type=`), phân trang 9 bài.
 
 **Liên hệ `/lien-he`** — thông tin cửa hàng, giờ mở cửa, bản đồ, form gửi tin nhắn.
 
@@ -590,7 +611,7 @@ export function getServices(params = {}) {
 
 1. **Chọn dịch vụ** — có thể đã chọn sẵn từ `?serviceId=` của trang chi tiết.
 2. **Chọn thú cưng** — từ hồ sơ của khách, có nút thêm nhanh thú cưng mới ngay trong bước này; **giá tính theo cân nặng** thú cưng đã chọn.
-3. **Chọn ngày và giờ** — lịch 30 ngày (không cho chọn ngày đã qua), lưới khung giờ từ `useAvailability(date, serviceId)`; khung đầy hiển thị mờ gạch ngang không bấm được; có trạng thái đang tải (skeleton) và rỗng ("Hôm nay đã hết chỗ, vui lòng chọn ngày khác").
+3. **Chọn ngày và giờ** — lịch 30 ngày (không cho chọn ngày đã qua), lưới khung giờ từ `useAvailability(date, serviceId)`; khung đầy hiển thị mờ gạch ngang không bấm được; có trạng thái đang tải (skeleton) và rỗng ("Hôm nay đã hết chỗ, vui lòng chọn ngày khác"). Mỗi ngày ghi sẵn "Còn chỗ", "Sắp kín" hoặc "Hết chỗ". Trang chi tiết dịch vụ dùng lại phần này ở khối "Lịch còn trống" (không cần đăng nhập); bấm giờ thì mở `/dat-lich?serviceId=&date=&time=` với giờ chọn sẵn.
 4. **Xác nhận** — tóm tắt dịch vụ, thú cưng, thời gian, giá + ô ghi chú; thành công chuyển sang `/tai-khoan/lich-hen` kèm toast.
 
 **Hồ sơ cá nhân `/tai-khoan`** — sửa họ tên, số điện thoại; đổi mật khẩu (yêu cầu mật khẩu hiện tại).
@@ -629,22 +650,25 @@ Nút nổi ở góc phải dưới, có mặt trên **mọi trang khách** (khô
 **Giao diện:**
 - Nút mở chat hình tròn, đặt cao hơn `ContactBar` trên mobile để không chồng lên nhau.
 - Khung chat: mobile mở toàn màn hình, desktop là cửa sổ cố định ~380 × 560px.
-- Tin nhắn: bong bóng khác màu cho khách và bot, hiển thị giờ gửi, tự cuộn xuống tin mới nhất.
-- Lời chào + 4 gợi ý nhanh (chip bấm được): "Bảng giá dịch vụ", "Giờ mở cửa", "Đặt lịch", "Gợi ý sản phẩm".
+- Tin nhắn: bong bóng khác màu cho khách và bot, hiển thị giờ gửi, tự cuộn tới đầu câu trả lời mới.
+- Lời chào + 10 gợi ý nhanh (chip bấm được): chăm sóc, dấu hiệu bệnh, khẩu phần, đồ ăn cấm, khẩn cấp, lịch trống, đặt lịch, bảng giá, giờ mở cửa, sản phẩm.
 - Trạng thái: đang gõ (3 chấm động), đang gửi, lỗi mạng ("Chatbot đang bận" + nút gửi lại + link đặt lịch), hết lượt gửi (giới hạn **12 tin/phút**).
-- Nút xoá cuộc trò chuyện, nút thu nhỏ; lịch sử lưu `sessionStorage` (key `pawcare.chat.v1`) để không mất khi chuyển trang.
+- Nút xoá cuộc trò chuyện, nút đóng (mọi kích thước màn hình); lịch sử lưu `sessionStorage` (key `pawcare.chat.v1`) để không mất khi chuyển trang.
 - Nhập: Enter gửi, Shift+Enter xuống dòng, giới hạn **500 ký tự** có bộ đếm, không gửi tin rỗng.
 
-**Bot giả** (`mocks/chatbot.mock.js`) nhận diện từ khoá tiếng Việt và trả về đúng các loại khối ở mục 7.4:
+**Bot giả** (`mocks/chatbot.mock.js`) dùng chung kiến thức và cách hiểu câu hỏi với server (bản sao ở `mocks/chat/`), chỉ khác nguồn dữ liệu là `localStorage`:
 
-| Từ khoá | Phản hồi |
-| --- | --- |
-| `bệnh`, `ốm`, `sốt`, `tiêu chảy`, `không ăn`, `thú y`, `bác sĩ` | Khuyên đưa bé đến bác sĩ thú y (không thay thế chẩn đoán) |
-| `giờ mở cửa`, `mở cửa`, `giờ làm việc`, `mấy giờ` | Giờ mở cửa + địa chỉ (đọc từ `settings`) |
-| `đặt lịch`, `dat lich`, `hẹn`, `hen` | Thẻ dịch vụ + danh sách khung giờ trống ngày mai |
-| `thức ăn`, `hạt`, `cát`, `pate`, `đồ chơi`, `phụ kiện`, `sản phẩm`, `mua` | 3 thẻ sản phẩm gợi ý |
-| `giá`, `bảng giá`, `bao nhiêu`, `chi phí`, `phí` | Thẻ dịch vụ kèm bảng giá theo cân nặng |
-| Ngoài chủ đề | Từ chối lịch sự + gợi ý chủ đề hỗ trợ |
+| Nhóm câu hỏi | Ví dụ | Phản hồi |
+| --- | --- | --- |
+| Chăm sóc, huấn luyện | "tắm cho chó con thế nào", "meo rung long" | Thẻ hướng dẫn, bài viết, sản phẩm hoặc dịch vụ liên quan |
+| Dấu hiệu bệnh | "chó bị tiêu chảy" | Cách chăm tại nhà và khi nào cần gặp bác sĩ |
+| Khẩn cấp | "chó vừa ăn sô cô la", "mèo không tiểu được" | Thẻ đỏ các bước làm ngay và nút gọi |
+| Đồ ăn | "mèo uống sữa được không" | Được, hạn chế hoặc cấm, kèm lý do |
+| Khẩu phần, tuổi | "chó 8 kg 2 tuổi ăn bao nhiêu" | Số gram và kcal mỗi ngày, tuổi người tương đương |
+| Bé của khách | "Milo ăn bao nhiêu" | Tư vấn theo hồ sơ thú cưng (cần đăng nhập) |
+| Cửa hàng | giá, giờ mở cửa, đặt lịch, đơn hàng, ưu đãi | Dữ liệu thật của cửa hàng |
+| Lịch trống | "mai 3h chiều còn chỗ khám không" | Giờ trống thật, bấm để đặt |
+| Câu nối tiếp | "còn mèo thì sao?" | Giữ chủ đề của câu trước |
 
 ---
 ## 13. Chất lượng kỹ thuật

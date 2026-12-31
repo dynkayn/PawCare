@@ -1,8 +1,48 @@
 import { Link } from 'react-router-dom'
-import { CalendarPlus, Check, Clock } from 'lucide-react'
+import { AlertTriangle, CalendarPlus, Check, Clock, Phone, Siren } from 'lucide-react'
 import Button from '../ui/Button'
 import { formatPrice, formatDuration } from '../../utils/format'
 import { ROUTES } from '../../utils/constants'
+
+const GUIDE_TONES = {
+  info: 'border-brand-100 bg-white',
+  success: 'border-emerald-200 bg-emerald-50',
+  warning: 'border-amber-200 bg-amber-50',
+  danger: 'border-red-200 bg-red-50',
+}
+
+// The huong dan: cac muc co tieu de va gach dau dong
+function GuideBlock({ block }) {
+  const danger = block.tone === 'danger'
+  return (
+    <div className={`rounded-lg border p-3 text-ink-800 ${GUIDE_TONES[block.tone] || GUIDE_TONES.info}`}>
+      <p className={`flex items-start gap-1.5 text-sm font-bold ${danger ? 'text-red-800' : 'text-ink-900'}`}>
+        {danger && <Siren className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />}
+        {block.title}
+      </p>
+      {block.sections?.map((section, i) => (
+        <div key={i} className="mt-2">
+          {section.title && (
+            <p
+              className={`flex items-center gap-1 text-xs font-bold ${
+                section.tone === 'warning' ? 'text-red-700' : 'text-brand-700'
+              }`}
+            >
+              {section.tone === 'warning' && <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />}
+              {section.title}
+            </p>
+          )}
+          <ul className="mt-1 list-disc space-y-1 pl-4 text-[13px] leading-snug">
+            {section.items.map((item, j) => (
+              <li key={j}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {block.note && <p className="mt-2.5 text-[11px] italic leading-snug text-ink-600">{block.note}</p>}
+    </div>
+  )
+}
 
 export default function ChatBlocks({ blocks = [], onAction }) {
   if (!blocks.length) return null
@@ -11,6 +51,54 @@ export default function ChatBlocks({ blocks = [], onAction }) {
     <div className="space-y-2">
       {blocks.map((block, index) => {
         switch (block.type) {
+          case 'guide':
+            return <GuideBlock key={index} block={block} />
+
+          case 'articles':
+            return (
+              <div key={index} className="space-y-1.5">
+                <p className="text-xs font-medium text-ink-600">Bài viết liên quan</p>
+                {block.items?.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`${ROUTES.news}/${item.id}`}
+                    className="flex items-center gap-2.5 rounded-lg border border-ink-100 bg-white p-2 transition hover:border-brand-300"
+                  >
+                    <img src={item.image} alt="" loading="lazy" className="h-11 w-14 shrink-0 rounded-md object-cover" />
+                    <span className="line-clamp-2 text-xs font-medium text-ink-800">{item.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )
+
+          case 'call':
+            return (
+              <a
+                key={index}
+                href={`tel:${String(block.phone).replace(/\s/g, '')}`}
+                className="flex items-center justify-center gap-1.5 rounded-lg bg-red-600 px-3 py-2 text-sm font-bold text-white transition hover:bg-red-700"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {block.label}
+              </a>
+            )
+
+          case 'quick':
+            return (
+              <div key={index} className="flex flex-wrap gap-1.5 pt-1">
+                {block.items?.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => onAction?.(undefined, item)}
+                    className="rounded-full border border-brand-300 bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 transition hover:bg-brand-100"
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            )
+
           case 'slots':
             return (
               <div key={index} className="rounded-lg bg-white p-2.5 text-ink-800 shadow-sm">
@@ -45,6 +133,7 @@ export default function ChatBlocks({ blocks = [], onAction }) {
           case 'products':
             return (
               <div key={index} className="space-y-2">
+                {block.label && <p className="text-xs font-medium text-ink-600">{block.label}</p>}
                 {block.items?.map((item) => (
                   <Link
                     key={item.id}

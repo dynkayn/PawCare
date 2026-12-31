@@ -45,6 +45,13 @@ export function formatMinutes(total) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
 }
 
+// Dung dang 'YYYY-MM-DD' va la ngay co that (30/02 thi khong)
+export function isDateKey(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return false
+  const d = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value
+}
+
 export function todayLocal() {
   return toLocal(new Date()).dateKey
 }

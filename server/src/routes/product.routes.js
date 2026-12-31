@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { validate } from '../middlewares/validate.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requireAdmin, optionalAuth, isAdmin } from '../middlewares/auth.js'
 import { productSchema, categorySchema } from '../schemas/index.js'
 import {
   listProducts,
@@ -22,15 +22,18 @@ export const productRouter = Router()
 
 productRouter.get(
   '/',
+  optionalAuth,
   asyncHandler(async (req, res) => {
-    res.json(await listProducts(req.query))
+    const includeHidden = isAdmin(req) && req.query.includeHidden === 'true'
+    res.json(await listProducts({ ...req.query, includeHidden }))
   })
 )
 
 productRouter.get(
   '/:slug',
+  optionalAuth,
   asyncHandler(async (req, res) => {
-    res.json(await getProductBySlug(req.params.slug))
+    res.json(await getProductBySlug(req.params.slug, { includeHidden: isAdmin(req) }))
   })
 )
 

@@ -1,16 +1,41 @@
+import { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import QuantityInput from '../../components/ui/QuantityInput'
 import EmptyState from '../../components/ui/EmptyState'
+import ListState from '../../components/ui/ListState'
 import Breadcrumb from '../../components/ui/Breadcrumb'
+import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useCart } from '../../context/CartContext'
+import { useCartNotify } from '../../hooks/useCartNotify'
+import { notify } from '../../utils/notify'
 import { formatPrice } from '../../utils/format'
 import { ROUTES } from '../../utils/constants'
 
 export default function CartPage() {
-  const { items, totalQuantity, totalPrice, setQuantity, removeItem, clearCart } = useCart()
+  const {
+    items,
+    totalQuantity,
+    totalPrice,
+    loading,
+    error,
+    setQuantity,
+    clearCart,
+    refreshCart,
+    reloadCart,
+  } = useCart()
+  const { removeFromCart } = useCartNotify()
+  const [confirmClear, setConfirmClear] = useState(false)
+
+  // Mo gio hang thi cap nhat gia va ton kho moi nhat
+  useEffect(refreshCart, [refreshCart])
+
+  async function handleClear() {
+    setConfirmClear(false)
+    if (await clearCart()) notify.success('Đã xóa tất cả sản phẩm trong giỏ hàng')
+  }
 
   return (
     <>
@@ -28,7 +53,11 @@ export default function CartPage() {
         />
         <h1 className="text-2xl font-extrabold text-ink-900 md:text-3xl">Giỏ hàng</h1>
 
-        {items.length === 0 ? (
+        {loading || error ? (
+          <div className="mt-8">
+            <ListState loading={loading} error={error} onRetry={reloadCart} />
+          </div>
+        ) : items.length === 0 ? (
           <div className="mt-8">
             <EmptyState
               title="Giỏ hàng đang trống"
@@ -42,7 +71,7 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="space-y-3">
               {items.map((item) => (
                 <div
@@ -74,7 +103,7 @@ export default function CartPage() {
                       />
                       <button
                         type="button"
-                        onClick={() => removeItem(item.product.id)}
+                        onClick={() => removeFromCart(item)}
                         aria-label={`Xóa ${item.product.name}`}
                         className="ml-auto rounded-lg p-2 text-red-500 transition hover:bg-red-50"
                       >
@@ -84,7 +113,7 @@ export default function CartPage() {
                   </div>
                 </div>
               ))}
-              <Button variant="ghost" size="sm" onClick={clearCart} className="text-red-600">
+              <Button variant="ghost" size="sm" onClick={() => setConfirmClear(true)} className="text-red-600">
                 Xóa tất cả sản phẩm
               </Button>
             </div>
@@ -106,7 +135,7 @@ export default function CartPage() {
                 </div>
               </dl>
               <Link to={ROUTES.checkout} className="mt-5 block">
-                <Button className="w-full">Thanh toán khi nhận hàng</Button>
+                <Button className="w-full">Tiến hành thanh toán</Button>
               </Link>
               <Link to={ROUTES.products} className="mt-2 block">
                 <Button variant="outline" className="w-full">
@@ -117,6 +146,16 @@ export default function CartPage() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmClear}
+        onClose={() => setConfirmClear(false)}
+        onConfirm={handleClear}
+        danger
+        title="Xóa tất cả sản phẩm"
+        confirmText="Xóa tất cả"
+        message={`Bạn có chắc muốn bỏ ${totalQuantity} sản phẩm khỏi giỏ hàng?`}
+      />
     </>
   )
 }

@@ -25,12 +25,10 @@ export const PET_TYPES = [
 export const PET_TYPE_LABELS = Object.fromEntries(PET_TYPES.map((item) => [item.value, item.label]))
 
 export const CATEGORY_SLUGS = [
-  { slug: 'thuc-an', label: 'Thức ăn' },
+  { slug: 'thuc-an', label: 'Thức ăn hạt' },
   { slug: 'cat-san', label: 'Cát vệ sinh' },
-  { slug: 'pate', label: 'Pate & Sữa' },
-  { slug: 'do-choi', label: 'Đồ chơi' },
-  { slug: 'phu-kien', label: 'Phụ kiện' },
-  { slug: 've-sinh', label: 'Vệ sinh' },
+  { slug: 'pate', label: 'Pate & Thức ăn ướt' },
+  { slug: 'thuoc', label: 'Thuốc & Ký sinh trùng' },
 ]
 
 export const APPOINTMENT_STATUS = {
@@ -47,17 +45,21 @@ export const ORDER_STATUS = {
   cancelled: { label: 'Đã hủy', color: 'danger' },
 }
 
-export const PAYMENT_STATUS = {
-  unpaid: { label: 'Chưa thanh toán', color: 'danger' },
-  paid: { label: 'Đã thanh toán', color: 'success' },
-}
-
 export const SORT_OPTIONS = [
   { value: 'newest', label: 'Mới nhất' },
   { value: 'price-asc', label: 'Giá: thấp đến cao' },
   { value: 'price-desc', label: 'Giá: cao đến thấp' },
   { value: 'name-asc', label: 'Tên: A đến Z' },
 ]
+
+export const NEWS_TYPES = [
+  { value: 'promotion', label: 'Khuyến mãi' },
+  { value: 'tip', label: 'Mẹo chăm sóc' },
+  { value: 'service', label: 'Dịch vụ' },
+  { value: 'company', label: 'Tin PawCare' },
+]
+
+export const NEWS_TYPE_LABELS = Object.fromEntries(NEWS_TYPES.map((item) => [item.value, item.label]))
 
 export const PRODUCT_PAGE_SIZE = 12
 

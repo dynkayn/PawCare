@@ -11,6 +11,7 @@ import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
 import { getNewsletterSubscribers, unsubscribeNewsletter } from '../../api/contact.api'
 import { formatDateTime } from '../../utils/format'
+import { fetchAllPages, downloadCsv } from '../../utils/exportCsv'
 
 const STATUS_META = {
   active: { label: 'Đang nhận tin', tone: 'mint' },
@@ -22,6 +23,7 @@ export default function AdminNewsletterPage() {
   const [status, setStatus] = useState('active')
   const [page, setPage] = useState(1)
   const [busyId, setBusyId] = useState(null)
+  const [exporting, setExporting] = useState(false)
   const debouncedSearch = useDebounce(search, 300)
 
   const { data, loading, error, reload } = useFetch(
@@ -45,26 +47,26 @@ export default function AdminNewsletterPage() {
     }
   }
 
-  // Xuat CSV de chu shop dung cho marketing
-  function exportCsv() {
-    if (!rows.length) {
-      toast.error('Không có dữ liệu để xuất')
-      return
+  // Xuat CSV de chu shop dung cho marketing (tat ca email theo bo loc, khong chi trang dang xem)
+  async function exportCsv() {
+    setExporting(true)
+    try {
+      const all = await fetchAllPages(getNewsletterSubscribers, { search: debouncedSearch, status })
+      if (!all.length) {
+        toast.error('Không có dữ liệu để xuất')
+        return
+      }
+      downloadCsv(
+        `pawcare-newsletter-${new Date().toISOString().slice(0, 10)}.csv`,
+        ['email', 'trang_thai', 'ngay_dang_ky'],
+        all.map((r) => [r.email, r.status, formatDateTime(r.createdAt)])
+      )
+      toast.success(`Đã xuất ${all.length} email ra file CSV`)
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setExporting(false)
     }
-    const header = 'email,trang_thai,ngay_dang_ky\n'
-    const body = rows
-      .map((r) => `${r.email},${r.status},${formatDateTime(r.createdAt)}`)
-      .join('\n')
-    const blob = new Blob([`\uFEFF${header}${body}`], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `pawcare-newsletter-${new Date().toISOString().slice(0, 10)}.csv`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    URL.revokeObjectURL(url)
-    toast.success('Đã xuất file CSV')
   }
 
   const columns = [
@@ -73,7 +75,7 @@ export default function AdminNewsletterPage() {
       title: 'Email',
       render: (r) => (
         <span className="inline-flex items-center gap-2 font-medium text-ink-800">
-          <Mail className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+          <Mail className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
           {r.email}
         </span>
       ),
@@ -123,7 +125,7 @@ export default function AdminNewsletterPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-lg font-extrabold text-ink-900">Đăng ký nhận tin</h2>
+          <h1 className="font-display text-lg font-extrabold text-ink-900">Đăng ký nhận tin</h1>
           <p className="mt-0.5 text-sm text-ink-500">
             Danh sách email khách đăng ký nhận khuyến mãi ở footer
           </p>
@@ -134,7 +136,7 @@ export default function AdminNewsletterPage() {
               {data.activeCount} đang nhận tin
             </Badge>
           )}
-          <Button size="sm" variant="outline" onClick={exportCsv}>
+          <Button size="sm" variant="outline" onClick={exportCsv} loading={exporting}>
             <Download className="h-4 w-4" aria-hidden="true" />
             Xuất CSV
           </Button>

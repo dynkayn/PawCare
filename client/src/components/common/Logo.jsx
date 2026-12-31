@@ -24,7 +24,7 @@ export default function Logo({ tone = 'dark', className = '' }) {
         </span>
         <span
           className={`mt-1 block text-[9px] font-semibold uppercase tracking-[0.22em] ${
-            tone === 'light' ? 'text-white/60' : 'text-ink-500'
+            tone === 'light' ? 'text-white/75' : 'text-ink-500'
           }`}
         >
           Pet house &amp; Spa

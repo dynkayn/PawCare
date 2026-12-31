@@ -7,6 +7,8 @@ import {
   createOrder,
   listMyOrders,
   cancelOrder,
+  reportTransfer,
+  confirmPayment,
   listOrders,
   updateOrderStatus,
   getOrderDetail,
@@ -36,6 +38,23 @@ orderRouter.put(
   requireAuth,
   asyncHandler(async (req, res) => {
     res.json(await cancelOrder(req.user.id, req.params.id))
+  })
+)
+
+orderRouter.put(
+  '/:id/report-transfer',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    res.json(await reportTransfer(req.user.id, req.params.id))
+  })
+)
+
+orderRouter.put(
+  '/:id/confirm-payment',
+  requireAuth,
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    res.json(await confirmPayment(req.params.id))
   })
 )
 

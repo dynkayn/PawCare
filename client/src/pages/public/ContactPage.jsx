@@ -6,6 +6,8 @@ import SectionTitle from '../../components/common/SectionTitle'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import Textarea from '../../components/ui/Textarea'
+import { createContactRequest } from '../../api/contact.api'
+import { parseContactForm } from '../../utils/validators'
 import { useSettings } from '../../context/SettingsContext'
 
 const MAP_SRC =
@@ -23,15 +25,21 @@ export default function ContactPage() {
 
   async function handleSubmit(event) {
     event.preventDefault()
-    if (!form.name || !form.phone || !form.message) {
-      toast.error('Vui lòng điền đầy đủ thông tin')
+    const { error, data } = parseContactForm(form)
+    if (error) {
+      toast.error(error)
       return
     }
     setSending(true)
-    await new Promise((resolve) => setTimeout(resolve, 600))
-    setSending(false)
-    setForm({ name: '', phone: '', message: '' })
-    toast.success('Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm nhất.')
+    try {
+      await createContactRequest(data)
+      setForm({ name: '', phone: '', message: '' })
+      toast.success('Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm nhất.')
+    } catch (err) {
+      toast.error(err.message || 'Không gửi được, vui lòng thử lại.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const info = [
@@ -54,6 +62,7 @@ export default function ContactPage() {
       <div className="border-b border-ink-200 bg-white">
         <div className="container-page py-8 md:py-12">
           <SectionTitle
+            as="h1"
             title="Liên hệ với PawCare"
             subtitle="Chúng tôi luôn sẵn sàng hỗ trợ bạn và bé cưng"
           />

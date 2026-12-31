@@ -1,4 +1,4 @@
-import { getDb, saveDb } from './db'
+import { getDb, saveDb, isAdminSession } from './db'
 import { delay, fail, paginate, uid } from './helpers'
 import { slugify } from '../utils/format'
 
@@ -9,7 +9,8 @@ function effectivePrice(product) {
 export async function mockGetProducts(params = {}) {
   await delay()
   const db = getDb()
-  let items = db.products.filter((p) => params.includeHidden || p.isActive)
+  const showHidden = params.includeHidden && isAdminSession()
+  let items = db.products.filter((p) => showHidden || p.isActive)
   if (params.category) {
     const category = db.categories.find((c) => c.slug === params.category || c.id === params.category)
     if (category) items = items.filter((p) => p.categoryId === category.id)
@@ -39,7 +40,7 @@ export async function mockGetProduct(slug) {
   await delay()
   const db = getDb()
   const product = db.products.find((p) => p.slug === slug || p.id === slug)
-  if (!product) fail('Không tìm thấy sản phẩm', 404)
+  if (!product || (!product.isActive && !isAdminSession())) fail('Không tìm thấy sản phẩm', 404)
   return product
 }
 

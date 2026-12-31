@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import toast from 'react-hot-toast'
 import { Save, Plus, Trash2, ImagePlus, Eye, EyeOff, ExternalLink } from 'lucide-react'
@@ -23,6 +23,15 @@ const TEXT_FIELDS = [
   { key: 'contactSubtitle', label: 'Mô tả khối "Liên hệ nhanh"' },
 ]
 
+function toForm(data) {
+  return {
+    intro: { ...data.intro },
+    banners: (data.banners || []).map((b) => ({ ...b })),
+    galleryImages: [...(data.galleryImages || [])],
+    ...Object.fromEntries(TEXT_FIELDS.map((f) => [f.key, data[f.key] ?? ''])),
+  }
+}
+
 export default function AdminHomeContentPage() {
   const { data, loading, error, reload } = useFetch(() => getHomeContent(), [])
   const [form, setForm] = useState(null)
@@ -30,15 +39,12 @@ export default function AdminHomeContentPage() {
   const [deletingBanner, setDeletingBanner] = useState(null)
   const [deletingImage, setDeletingImage] = useState(null)
 
-  useEffect(() => {
-    if (!data) return
-    setForm({
-      intro: { ...data.intro },
-      banners: (data.banners || []).map((b) => ({ ...b })),
-      galleryImages: [...(data.galleryImages || [])],
-      ...Object.fromEntries(TEXT_FIELDS.map((f) => [f.key, data[f.key] ?? ''])),
-    })
-  }, [data])
+  // Moi lan tai xong du lieu tu API thi nap lai vao form
+  const [loadedData, setLoadedData] = useState(null)
+  if (data && data !== loadedData) {
+    setLoadedData(data)
+    setForm(toForm(data))
+  }
 
   function updateField(key, value) {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -69,6 +75,7 @@ export default function AdminHomeContentPage() {
           buttonLink: '/dat-lich',
           secondaryText: 'Xem sản phẩm',
           secondaryLink: '/san-pham',
+          showText: true,
           isActive: true,
         },
       ],
@@ -238,8 +245,17 @@ export default function AdminHomeContentPage() {
                 onChange={(e) => updateBanner(index, { subtitle: e.target.value })}
               />
 
+              <label className="mt-4 flex items-center gap-2 text-sm text-ink-800">
+                <input
+                  type="checkbox"
+                  checked={banner.showText === true}
+                  onChange={(e) => updateBanner(index, { showText: e.target.checked })}
+                />
+                Hiện tiêu đề, mô tả và nút đè lên ảnh (bỏ chọn nếu ảnh đã có sẵn chữ)
+              </label>
+
               <div className="mt-4">
-                <p className="label-base">Ảnh banner</p>
+                <p className="label-base">Ảnh banner (nên dùng 1366 × 865)</p>
                 <ImageUploader
                   value={banner.image ? [{ url: banner.image, name: 'Ảnh banner' }] : []}
                   onChange={(list) => updateBanner(index, { image: list[0]?.url || '' })}

@@ -1,11 +1,4 @@
-// Tin tuc / khuyen mai mau
-export const SEED_NEWS = [
-  {
-    id: 'news-1',
-    title: 'Ưu đãi 20% combo Tắm & Grooming cơ bản',
-    excerpt: 'Áp dụng từ 01/12 đến 31/12 cho mọi khách hàng PawCare.',
-    image: '/images/pawie/gallery-1.png',
-    type: 'promotion',
-    publishedAt: '2024-11-25T02:00:00.000Z',
-  },
-]
+// Tin tuc mau. Noi dung day du (newsContent.js) duoc tai rieng khi mo bai viet.
+import { NEWS_ARTICLES } from './newsArticles'
+
+export const SEED_NEWS = NEWS_ARTICLES

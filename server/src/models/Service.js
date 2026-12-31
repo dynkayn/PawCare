@@ -35,6 +35,13 @@ const serviceSchema = new mongoose.Schema(
       type: String,
       default: 'https://placehold.co/600x400/orange/white?text=Dich+vu',
     },
+    // Anh phu hien o trang chi tiet
+    gallery: { type: [String], default: [] },
+    // Thong tin ro rang cho khach: phu hop voi ai, gom gi, quy trinh, luu y
+    suitableFor: { type: String, default: '' },
+    includes: { type: [String], default: [] },
+    steps: { type: [String], default: [] },
+    notes: { type: [String], default: [] },
     priceTiers: {
       type: [priceTierSchema],
       validate: {

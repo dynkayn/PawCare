@@ -19,6 +19,7 @@ export default function SectionHeading({
   align = 'left',
   tone = 'brand',
   className = '',
+  as: Heading = 'h2',
 }) {
   const isBetween = align === 'between'
 
@@ -35,9 +36,9 @@ export default function SectionHeading({
             {eyebrow}
           </p>
         )}
-        <h2 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-ink-900 md:text-3xl">
+        <Heading className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-ink-900 md:text-3xl">
           {title}
-        </h2>
+        </Heading>
         <span
           className={`mt-3 block h-1 w-14 rounded-full bg-gradient-to-r ${
             TONES[tone] || TONES.brand

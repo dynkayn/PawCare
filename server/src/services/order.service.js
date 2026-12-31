@@ -4,7 +4,9 @@ import { Product } from '../models/Product.js'
 import { User } from '../models/User.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
+import { getSettings } from './settings.service.js'
 import { vnIncludes } from '../utils/vnSearch.js'
+import { removeCartItems } from './cart.service.js'
 import {
   sendMail,
   buildOrderMail,
@@ -35,7 +37,10 @@ function serialize(order, extra = {}) {
     phone: o.phone,
     name: o.name,
     note: o.note || '',
+    paymentMethod: o.paymentMethod || 'cod',
     paymentStatus: o.paymentStatus,
+    transferReportedAt: o.transferReportedAt ? new Date(o.transferReportedAt).toISOString() : null,
+    paidAt: o.paidAt ? new Date(o.paidAt).toISOString() : null,
     createdAt: new Date(o.createdAt).toISOString(),
     ...extra,
   }
@@ -43,8 +48,11 @@ function serialize(order, extra = {}) {
 
 // Tru kho ngay khi tao don; bao loi neu vuot ton kho
 export async function createOrder(userId, payload) {
-  const { name, phone, address, note = '', items } = payload
+  const { name, phone, address, note = '', items, paymentMethod = 'cod' } = payload
   if (!items || items.length === 0) throw ApiError.badRequest('Giỏ hàng đang trống')
+  if (paymentMethod === 'bank_transfer' && !(await getSettings()).bankAccount) {
+    throw ApiError.badRequest('Cửa hàng chưa nhận chuyển khoản, vui lòng chọn thanh toán khi nhận hàng')
+  }
 
   // Gop cac dong trung san pham de khong lach duoc kiem tra ton kho
   const merged = new Map()
@@ -100,8 +108,16 @@ export async function createOrder(userId, payload) {
     phone,
     name,
     note,
+    paymentMethod,
     paymentStatus: 'unpaid',
   })
+
+  // Bo san pham vua dat khoi gio. Don da tao xong nen loi o buoc nay khong duoc lam hong don.
+  try {
+    await removeCartItems(userId, snapshot.map((i) => i.productId))
+  } catch (error) {
+    console.error('[cart] Không dọn được giỏ hàng sau khi đặt:', error.message)
+  }
 
   // Gui mail xac nhan don hang (fire-and-forget)
   void notifyOrderCreated({ userId, order: serialize(created) })
@@ -113,7 +129,7 @@ async function notifyOrderCreated({ userId, order }) {
   try {
     const user = await User.findById(userId)
     if (!user?.email) return
-    await sendMail({ to: user.email, ...buildOrderMail({ customerName: user.name, order }) })
+    await sendMail({ to: user.email, ...buildOrderMail({ customerName: user.name, order, bank: await getSettings() }) })
   } catch (error) {
     console.error('[mail] Không gửi được mail xác nhận đơn hàng:', error.message)
   }
@@ -144,6 +160,12 @@ export async function listMyOrders(userId, { status, page = 1, pageSize = 20 }) 
   return { items: items.map((o) => serialize(o)), total, page: p, pageSize: size }
 }
 
+// Admin dan noi dung chuyen khoan ("PAWCARE ORD1A2B") vao o tim kiem la ra don
+function matchesTransfer(id, search) {
+  const code = String(search).toLowerCase().replace(/pawcare/g, '').replace(/[^a-z0-9]/g, '')
+  return code.length >= 4 && id.toLowerCase().replace(/[^a-z0-9]/g, '').includes(code)
+}
+
 // Hoan kho cho cac item trong don
 async function restock(order) {
   for (const item of order.items) {
@@ -157,9 +179,18 @@ export async function cancelOrder(userId, id) {
   if (!existing || String(existing.userId) !== String(userId)) {
     throw ApiError.notFound('Không tìm thấy đơn hàng')
   }
+  // Da chuyen tien (hoac bao da chuyen) thi cua hang phai doi chieu, hoan tien roi moi huy
+  const moneySent = (o) =>
+    o.paymentMethod === 'bank_transfer' && (o.paymentStatus === 'paid' || o.transferReportedAt)
+  const contactShop = 'Đơn đã chuyển khoản, vui lòng gọi cửa hàng để được hủy và hoàn tiền'
+  if (existing.status === 'pending' && moneySent(existing)) throw ApiError.badRequest(contactShop)
   // Doi trang thai nguyen tu de bam huy 2 lan cung luc khong hoan kho 2 lan
   const order = await Order.findOneAndUpdate(
-    { _id: id, status: 'pending' },
+    {
+      _id: id,
+      status: 'pending',
+      $or: [{ paymentMethod: { $ne: 'bank_transfer' } }, { paymentStatus: 'unpaid', transferReportedAt: null }],
+    },
     { $set: { status: 'cancelled' } },
     { new: true }
   )
@@ -168,6 +199,38 @@ export async function cancelOrder(userId, id) {
   }
   await restock(order)
   return serialize(order)
+}
+
+// Khach bao da chuyen khoan. Chua tinh la da nhan tien; bam lai lan nua khong doi gi.
+export async function reportTransfer(userId, id) {
+  const order = await Order.findOne({ _id: id, userId: String(userId) })
+  if (!order) throw ApiError.notFound('Không tìm thấy đơn hàng')
+  if (order.paymentMethod !== 'bank_transfer') {
+    throw ApiError.badRequest('Đơn hàng này thanh toán khi nhận hàng')
+  }
+  if (order.status === 'cancelled') throw ApiError.badRequest('Đơn hàng đã bị hủy')
+  if (order.paymentStatus === 'paid' || order.transferReportedAt) return serialize(order)
+  const updated = await Order.findOneAndUpdate(
+    { _id: id, status: { $ne: 'cancelled' }, transferReportedAt: null },
+    { $set: { transferReportedAt: new Date() } },
+    { new: true }
+  )
+  return serialize(updated || (await Order.findById(id)))
+}
+
+// Admin da doi chieu va thay tien vao tai khoan
+export async function confirmPayment(id) {
+  const order = await Order.findOneAndUpdate(
+    { _id: id, paymentMethod: 'bank_transfer', paymentStatus: 'unpaid', status: { $ne: 'cancelled' } },
+    { $set: { paymentStatus: 'paid', paidAt: new Date() } },
+    { new: true }
+  )
+  if (order) return serialize(order)
+  const current = await Order.findById(id)
+  if (!current) throw ApiError.notFound('Không tìm thấy đơn hàng')
+  if (current.paymentMethod !== 'bank_transfer') throw ApiError.badRequest('Đơn hàng này thanh toán khi nhận hàng')
+  if (current.paymentStatus === 'paid') throw ApiError.badRequest('Đơn hàng đã được xác nhận thanh toán')
+  throw ApiError.badRequest('Đơn hàng đã bị hủy')
 }
 
 export async function listOrders({ status, search, page = 1, pageSize = 10 } = {}) {
@@ -186,7 +249,7 @@ export async function listOrders({ status, search, page = 1, pageSize = 10 } = {
 
   if (search) {
     enriched = enriched.filter(
-      (o) => vnIncludes(o.id, search) || vnIncludes(o.customerName, search)
+      (o) => vnIncludes(o.id, search) || vnIncludes(o.customerName, search) || matchesTransfer(o.id, search)
     )
   }
 
@@ -209,9 +272,15 @@ export async function updateOrderStatus(id, { status }) {
       `Không thể chuyển trạng thái từ "${current.status}" sang "${status}"`
     )
   }
+  if (status === 'shipping' && current.paymentMethod === 'bank_transfer' && current.paymentStatus !== 'paid') {
+    throw ApiError.badRequest('Đơn chuyển khoản chưa nhận được tiền, hãy bấm "Đã nhận tiền" trước khi giao')
+  }
   // Chi cap nhat neu trang thai chua bi nguoi khac doi trong luc nay
   const update = { status }
-  if (status === 'completed') update.paymentStatus = 'paid'
+  if (status === 'completed') {
+    update.paymentStatus = 'paid'
+    update.paidAt = current.paidAt || new Date()
+  }
   const order = await Order.findOneAndUpdate(
     { _id: id, status: current.status },
     { $set: update },

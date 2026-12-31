@@ -11,7 +11,7 @@ export function effectivePrice(product) {
   return product.salePrice ?? product.price
 }
 
-function serialize(product) {
+export function serializeProduct(product) {
   const p = typeof product.toObject === 'function' ? product.toObject() : product
   return {
     id: idOf(p),
@@ -46,7 +46,7 @@ export async function listProducts(query = {}) {
   } = query
 
   const match = {}
-  if (includeHidden !== 'true' && includeHidden !== true) match.isActive = true
+  if (!includeHidden) match.isActive = true
 
   if (category && category !== 'all') {
     let categoryId = category
@@ -100,7 +100,7 @@ export async function listProducts(query = {}) {
       Product.aggregate(pipeline),
       Product.countDocuments(match),
     ])
-    return { items: items.map(serialize), total, page: p, pageSize: size }
+    return { items: items.map(serializeProduct), total, page: p, pageSize: size }
   }
 
   const [items, total] = await Promise.all([
@@ -110,13 +110,13 @@ export async function listProducts(query = {}) {
       .limit(size),
     Product.countDocuments(match),
   ])
-  return { items: items.map(serialize), total, page: p, pageSize: size }
+  return { items: items.map(serializeProduct), total, page: p, pageSize: size }
 }
 
-export async function getProductBySlug(slug) {
+export async function getProductBySlug(slug, { includeHidden = false } = {}) {
   const product = await Product.findOne({ slug: String(slug).toLowerCase() })
-  if (!product) throw ApiError.notFound('Không tìm thấy sản phẩm')
-  return serialize(product)
+  if (!product || (!product.isActive && !includeHidden)) throw ApiError.notFound('Không tìm thấy sản phẩm')
+  return serializeProduct(product)
 }
 
 function validateSalePrice(price, salePrice) {
@@ -149,7 +149,7 @@ export async function createProduct(payload) {
     isActive: payload.isActive ?? true,
     isFeatured: payload.isFeatured ?? false,
   })
-  return serialize(created)
+  return serializeProduct(created)
 }
 
 export async function updateProduct(id, payload) {
@@ -185,7 +185,7 @@ export async function updateProduct(id, payload) {
     if (payload[field] !== undefined) product[field] = payload[field]
   })
   await product.save()
-  return serialize(product)
+  return serializeProduct(product)
 }
 
 export async function hideProduct(id) {
@@ -200,8 +200,9 @@ export async function toggleProduct(id, payload = {}) {
   const product = await Product.findById(id)
   if (!product) throw ApiError.notFound('Không tìm thấy sản phẩm')
   if (payload.isActive !== undefined) product.isActive = Boolean(payload.isActive)
-  else product.isActive = !product.isActive
+  // Chi dao an/hien khi khong gui truong nao; danh dau noi bat thi khong duoc dong toi an/hien
+  else if (payload.isFeatured === undefined) product.isActive = !product.isActive
   if (payload.isFeatured !== undefined) product.isFeatured = Boolean(payload.isFeatured)
   await product.save()
-  return serialize(product)
+  return serializeProduct(product)
 }

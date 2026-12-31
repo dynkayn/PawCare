@@ -3,18 +3,22 @@ import { Helmet } from 'react-helmet-async'
 import toast from 'react-hot-toast'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Save, Store, Clock, Users, RotateCcw } from 'lucide-react'
+import { Landmark, Save, Store, Clock, Users, RotateCcw } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import Textarea from '../../components/ui/Textarea'
+import Select from '../../components/ui/Select'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useFetch } from '../../hooks/useFetch'
 import { getSettings, updateSettings } from '../../api/settings.api'
 import { resetSampleData } from '../../api/auth.api'
+import { useSettings } from '../../context/SettingsContext'
+import { BANKS } from '../../utils/vietqr'
 import { settingsSchema } from '../../utils/validators'
 
 export default function AdminSettingsPage() {
   const { data, loading, error } = useFetch(() => getSettings(), [])
+  const { setSettings } = useSettings()
   const [confirmReset, setConfirmReset] = useState(false)
   const [resetting, setResetting] = useState(false)
 
@@ -34,6 +38,9 @@ export default function AdminSettingsPage() {
       closeTime: '20:00',
       capacity: 3,
       slotStep: 30,
+      bankBin: '970407',
+      bankAccount: '',
+      bankHolder: '',
     },
   })
 
@@ -43,7 +50,7 @@ export default function AdminSettingsPage() {
 
   async function onSubmit(values) {
     try {
-      await updateSettings(values)
+      setSettings(await updateSettings(values))
       toast.success('Đã lưu cài đặt cửa hàng')
     } catch (err) {
       toast.error(err.message)
@@ -148,6 +155,35 @@ export default function AdminSettingsPage() {
                 hint="Ví dụ 30 phút mỗi khung"
                 error={errors.slotStep?.message}
                 {...register('slotStep')}
+              />
+            </div>
+          </section>
+
+          <section className="card p-5">
+            <h2 className="mb-1 flex items-center gap-2 font-bold text-ink-900">
+              <Landmark className="h-5 w-5 text-brand-500" aria-hidden="true" />
+              Tài khoản nhận chuyển khoản
+            </h2>
+            <p className="mb-4 text-sm text-ink-600">
+              Dùng để tạo mã QR khi khách thanh toán. Xóa trống số tài khoản thì khách chỉ còn chọn COD.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Select
+                label="Ngân hàng"
+                options={BANKS.map((b) => ({ value: b.bin, label: b.name }))}
+                error={errors.bankBin?.message}
+                {...register('bankBin')}
+              />
+              <Input
+                label="Số tài khoản"
+                inputMode="numeric"
+                error={errors.bankAccount?.message}
+                {...register('bankAccount')}
+              />
+              <Input
+                label="Chủ tài khoản"
+                error={errors.bankHolder?.message}
+                {...register('bankHolder')}
               />
             </div>
           </section>

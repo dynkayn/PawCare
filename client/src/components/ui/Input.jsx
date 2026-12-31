@@ -1,10 +1,11 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 const Input = forwardRef(function Input(
   { label, error, hint, className = '', containerClassName = '', id, ...rest },
   ref
 ) {
-  const inputId = id || rest.name
+  const autoId = useId()
+  const inputId = id || rest.name || autoId
   return (
     <div className={containerClassName}>
       {label && (

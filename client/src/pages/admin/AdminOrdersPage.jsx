@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import toast from 'react-hot-toast'
-import { Eye, Truck, CheckCircle2, XCircle, Package } from 'lucide-react'
+import { Banknote, Eye, Truck, CheckCircle2, XCircle, Package } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import Badge from '../../components/ui/Badge'
 import Select from '../../components/ui/Select'
@@ -9,11 +9,20 @@ import Input from '../../components/ui/Input'
 import Table from '../../components/ui/Table'
 import Pagination from '../../components/ui/Pagination'
 import Drawer from '../../components/ui/Drawer'
+import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
-import { getOrders, updateOrderStatus } from '../../api/orders.api'
+import { confirmPayment, getOrders, updateOrderStatus } from '../../api/orders.api'
 import { ORDER_STATUS, ADMIN_PAGE_SIZE } from '../../utils/constants'
 import { formatPrice, formatDateTime } from '../../utils/format'
+import { PAYMENT_METHOD, awaitsTransfer, isTransfer, paymentInfo } from '../../utils/payment'
+import { transferContent } from '../../utils/vietqr'
+
+// Don COD chua thu tien chi can ghi "COD"
+function PaymentBadge({ order }) {
+  const info = isTransfer(order) || order.paymentStatus === 'paid' ? paymentInfo(order) : { label: 'COD', color: 'danger' }
+  return <Badge color={info.color}>{info.label}</Badge>
+}
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'Tất cả trạng thái' },
@@ -29,6 +38,7 @@ export default function AdminOrdersPage() {
   const [page, setPage] = useState(1)
   const [detail, setDetail] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [paying, setPaying] = useState(null)
   const debouncedSearch = useDebounce(search, 300)
 
   const { data, loading, error, reload } = useFetch(
@@ -50,6 +60,21 @@ export default function AdminOrdersPage() {
     try {
       await updateOrderStatus(order.id, { status: nextStatus })
       toast.success('Đã cập nhật trạng thái đơn hàng')
+      setDetail(null)
+      reload()
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handlePaid() {
+    setBusy(true)
+    try {
+      await confirmPayment(paying.id)
+      toast.success('Đã xác nhận nhận tiền, có thể giao hàng')
+      setPaying(null)
       setDetail(null)
       reload()
     } catch (err) {
@@ -100,9 +125,7 @@ export default function AdminOrdersPage() {
         return (
           <div className="flex flex-col gap-1">
             <Badge color={info.color}>{info.label}</Badge>
-            <Badge color={r.paymentStatus === 'paid' ? 'success' : 'danger'}>
-              {r.paymentStatus === 'paid' ? 'Đã thanh toán' : 'COD'}
-            </Badge>
+            <PaymentBadge order={r} />
           </div>
         )
       },
@@ -115,7 +138,13 @@ export default function AdminOrdersPage() {
           <Button size="sm" variant="ghost" onClick={() => setDetail(r)} aria-label="Xem chi tiết">
             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
-          {r.status === 'pending' && (
+          {awaitsTransfer(r) && (
+            <Button size="sm" variant="outline" onClick={() => setPaying(r)}>
+              <Banknote className="h-3.5 w-3.5" aria-hidden="true" />
+              Đã nhận tiền
+            </Button>
+          )}
+          {r.status === 'pending' && !awaitsTransfer(r) && (
             <Button size="sm" variant="outline" onClick={() => changeStatus(r, 'shipping')}>
               <Truck className="h-3.5 w-3.5" aria-hidden="true" />
               Giao hàng
@@ -128,7 +157,7 @@ export default function AdminOrdersPage() {
             </Button>
           )}
           {(r.status === 'pending' || r.status === 'shipping') && (
-            <Button size="sm" variant="danger" onClick={() => changeStatus(r, 'cancelled')}>
+            <Button size="sm" variant="danger" onClick={() => changeStatus(r, 'cancelled')} aria-label="Hủy đơn hàng">
               <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           )}
@@ -151,7 +180,7 @@ export default function AdminOrdersPage() {
         <div className="grid gap-3 sm:grid-cols-2">
           <Input
             type="search"
-            placeholder="Tìm mã đơn hoặc tên khách..."
+            placeholder="Tìm mã đơn, tên khách, nội dung chuyển khoản..."
             aria-label="Tìm kiếm đơn hàng"
             value={search}
             onChange={(e) => {
@@ -189,7 +218,10 @@ export default function AdminOrdersPage() {
                       <p className="text-sm font-bold text-ink-900">{r.name}</p>
                       <p className="text-xs text-ink-500">{formatDateTime(r.createdAt)}</p>
                     </div>
-                    <Badge color={info.color}>{info.label}</Badge>
+                    <div className="flex flex-col items-end gap-1">
+                      <Badge color={info.color}>{info.label}</Badge>
+                      <PaymentBadge order={r} />
+                    </div>
                   </div>
                   <p className="mt-2 text-sm font-bold text-brand-600">
                     {formatPrice(r.totalPrice)}
@@ -198,7 +230,12 @@ export default function AdminOrdersPage() {
                     <Button size="sm" variant="outline" onClick={() => setDetail(r)}>
                       Chi tiết
                     </Button>
-                    {r.status === 'pending' && (
+                    {awaitsTransfer(r) && (
+                      <Button size="sm" variant="secondary" onClick={() => setPaying(r)}>
+                        Đã nhận tiền
+                      </Button>
+                    )}
+                    {r.status === 'pending' && !awaitsTransfer(r) && (
                       <Button size="sm" variant="secondary" onClick={() => changeStatus(r, 'shipping')}>
                         Giao hàng
                       </Button>
@@ -225,7 +262,13 @@ export default function AdminOrdersPage() {
         footer={
           detail && (
             <div className="flex flex-wrap gap-2">
-              {detail.status === 'pending' && (
+              {awaitsTransfer(detail) && (
+                <Button className="flex-1" onClick={() => setPaying(detail)} disabled={busy}>
+                  <Banknote className="h-4 w-4" aria-hidden="true" />
+                  Đã nhận tiền
+                </Button>
+              )}
+              {detail.status === 'pending' && !awaitsTransfer(detail) && (
                 <Button
                   className="flex-1"
                   onClick={() => changeStatus(detail, 'shipping')}
@@ -269,6 +312,15 @@ export default function AdminOrdersPage() {
                 ['Số điện thoại', detail.phone],
                 ['Địa chỉ', detail.address],
                 ['Ngày đặt', formatDateTime(detail.createdAt)],
+                ['Thanh toán', PAYMENT_METHOD[detail.paymentMethod] || PAYMENT_METHOD.cod],
+                ...(isTransfer(detail)
+                  ? [
+                      ['Tình trạng tiền', paymentInfo(detail).label],
+                      ['Nội dung chuyển khoản', transferContent(detail.id)],
+                      ['Khách báo đã chuyển', detail.transferReportedAt ? formatDateTime(detail.transferReportedAt) : 'Chưa báo'],
+                      ...(detail.paidAt ? [['Xác nhận nhận tiền', formatDateTime(detail.paidAt)]] : []),
+                    ]
+                  : []),
                 ['Ghi chú', detail.note || 'Không có'],
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4 border-b border-ink-100 pb-2">
@@ -309,6 +361,20 @@ export default function AdminOrdersPage() {
           </div>
         )}
       </Drawer>
+
+      <ConfirmDialog
+        open={Boolean(paying)}
+        onClose={() => setPaying(null)}
+        onConfirm={handlePaid}
+        loading={busy}
+        title="Xác nhận đã nhận tiền"
+        confirmText="Đã nhận đủ tiền"
+        message={
+          paying
+            ? `Kiểm tra tài khoản ngân hàng: phải có ${formatPrice(paying.totalPrice)} với nội dung "${transferContent(paying.id)}". Xác nhận xong không hoàn tác được.`
+            : ''
+        }
+      />
     </>
   )
 }

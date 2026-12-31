@@ -84,6 +84,7 @@ liên hệ và đăng ký nhận tin. Cấu hình ở `src/middlewares/rateLimit
 | Khách hàng | `/admin/users` | chỉ admin |
 | Cài đặt | `/settings` | `capacity` + `slotStep` quyết định lưới giờ |
 | Trang chủ | `/home-content` | admin sửa, đồng bộ ngay lên `/` |
+| Tin tức | `/news` | công khai: `GET /` (lọc `type`, phân trang, mới nhất trước, không kèm `content`), `GET /:id` (kèm `content`) |
 | Chat | `/chat` | trả về `blocks` |
 | Liên hệ | `/contact-requests` | public `POST`, admin `GET/PUT/DELETE` tại `/admin/contact-requests`; gửi mail báo shop |
 | Nhận tin | `/newsletter` | public `POST`, admin `GET` và `PUT /:id/unsubscribe` tại `/admin/newsletter` |
@@ -117,6 +118,7 @@ liên hệ và đăng ký nhận tin. Cấu hình ở `src/middlewares/rateLimit
 | `npm run seed` | xoá và tạo lại dữ liệu mẫu |
 | `npm test` | chạy test tự động (vitest + supertest) |
 | `npm run test:watch` | chạy test và tự chạy lại khi sửa code |
+| `node scripts/acceptance-check.mjs` | chạy checklist nghiệm thu trên server đang chạy (xem `docs/BAO_CAO_KIEM_THU.md`) |
 
 ### Test tự động
 

@@ -218,7 +218,8 @@ export function buildAppointmentMail({ customerName, petName, serviceName, start
 // ---------------------------------------------------------------------------
 // Template: xac nhan don hang
 // ---------------------------------------------------------------------------
-export function buildOrderMail({ customerName, order }) {
+export function buildOrderMail({ customerName, order, bank = {} }) {
+  const transfer = order.paymentMethod === 'bank_transfer'
   const items = (order.items || [])
     .map(
       (item) => `
@@ -242,7 +243,15 @@ export function buildOrderMail({ customerName, order }) {
       ['Người nhận', esc(order.name)],
       ['Điện thoại', esc(order.phone)],
       ['Địa chỉ', esc(order.address)],
-      ['Trạng thái', 'Chờ xác nhận'],
+      ['Thanh toán', transfer ? 'Chuyển khoản ngân hàng' : 'Khi nhận hàng (COD)'],
+      ...(transfer
+        ? [
+            ['Số tài khoản', esc(bank.bankAccount)],
+            ['Chủ tài khoản', esc(bank.bankHolder)],
+            ['Nội dung', esc(`PAWCARE ${order.id.replace(/[^a-z0-9]/gi, '').toUpperCase()}`)],
+          ]
+        : []),
+      ['Trạng thái', transfer ? 'Chờ chuyển khoản' : 'Chờ xác nhận'],
     ])}
   `
 
@@ -252,7 +261,7 @@ export function buildOrderMail({ customerName, order }) {
       heading: 'Đơn hàng của bạn đã được ghi nhận 🛍️',
       intro: `Chào ${esc(customerName)}, cảm ơn bạn đã mua sắm tại PawCare. Chúng tôi sẽ liên hệ để xác nhận và giao hàng sớm nhất.`,
       body,
-      cta: { url: `${env.clientUrl}/tai-khoan/don-hang/${order.id}`, label: 'Theo dõi đơn hàng' },
+      cta: { url: `${env.clientUrl}/tai-khoan/don-hang/${order.id}`, label: transfer ? 'Xem mã QR chuyển khoản' : 'Theo dõi đơn hàng' },
     }),
   }
 }

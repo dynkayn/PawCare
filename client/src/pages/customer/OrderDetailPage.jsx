@@ -9,7 +9,9 @@ import ListState from '../../components/ui/ListState'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useFetch } from '../../hooks/useFetch'
 import { getOrder, cancelOrder } from '../../api/orders.api'
-import { ORDER_STATUS, PAYMENT_STATUS, ROUTES } from '../../utils/constants'
+import TransferPanel from '../../components/orders/TransferPanel'
+import { PAYMENT_METHOD, isTransfer, paymentInfo } from '../../utils/payment'
+import { ORDER_STATUS, ROUTES } from '../../utils/constants'
 import { formatPrice, formatDateTime } from '../../utils/format'
 
 const TIMELINE = ['pending', 'shipping', 'completed']
@@ -18,7 +20,7 @@ export default function OrderDetailPage() {
   const { id } = useParams()
   const [confirming, setConfirming] = useState(false)
   const [cancelLoading, setCancelLoading] = useState(false)
-  const { data: order, loading, error, reload } = useFetch(() => getOrder(id), [id])
+  const { data: order, loading, error, reload, setData } = useFetch(() => getOrder(id), [id])
 
   async function handleCancel() {
     setCancelLoading(true)
@@ -35,7 +37,9 @@ export default function OrderDetailPage() {
   }
 
   const statusInfo = ORDER_STATUS[order?.status] || ORDER_STATUS.pending
-  const paymentInfo = PAYMENT_STATUS[order?.paymentStatus] || PAYMENT_STATUS.unpaid
+  const payment = paymentInfo(order)
+  // Da chuyen tien thi khong tu huy duoc, phai goi cua hang de hoan tien
+  const moneySent = isTransfer(order) && (order.paymentStatus === 'paid' || order.transferReportedAt)
   const currentStep = TIMELINE.indexOf(order?.status)
 
   return (
@@ -61,7 +65,7 @@ export default function OrderDetailPage() {
           title="Không tìm thấy đơn hàng"
           description="Đơn hàng không tồn tại hoặc không thuộc tài khoản của bạn."
         >
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="space-y-6">
               <article className="card p-4 md:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -75,7 +79,7 @@ export default function OrderDetailPage() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Badge color={statusInfo.color}>{statusInfo.label}</Badge>
-                    <Badge color={paymentInfo.color}>{paymentInfo.label}</Badge>
+                    <Badge color={payment.color}>{payment.label}</Badge>
                   </div>
                 </div>
 
@@ -94,7 +98,7 @@ export default function OrderDetailPage() {
                             />
                             <span
                               className={`mt-1.5 block truncate text-[11px] ${
-                                reached ? 'font-medium text-mint-700' : 'text-ink-400'
+                                reached ? 'font-medium text-mint-700' : 'text-ink-500'
                               }`}
                             >
                               {info.label}
@@ -112,7 +116,7 @@ export default function OrderDetailPage() {
                 <ul className="mt-4 divide-y divide-ink-100">
                   {order?.items?.map((item, index) => (
                     <li key={`${item.productId}-${index}`} className="flex gap-3 py-3 text-sm">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-400">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-500">
                         <Package className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -159,7 +163,7 @@ export default function OrderDetailPage() {
                 <h2 className="text-base font-bold text-ink-900">Thanh toán</h2>
                 <div className="mt-3 flex items-center gap-2 text-sm text-ink-600">
                   <CreditCard className="h-4 w-4" aria-hidden="true" />
-                  Thanh toán khi nhận hàng (COD)
+                  {PAYMENT_METHOD[order?.paymentMethod] || PAYMENT_METHOD.cod}
                 </div>
                 <div className="mt-4 flex items-baseline justify-between border-t border-ink-100 pt-4">
                   <span className="text-sm text-ink-600">Tổng cộng</span>
@@ -167,7 +171,17 @@ export default function OrderDetailPage() {
                     {formatPrice(order?.totalPrice || 0)}
                   </span>
                 </div>
-                {order?.status === 'pending' && (
+                {order && (
+                  <div className="mt-4 empty:hidden">
+                    <TransferPanel order={order} onChange={setData} />
+                  </div>
+                )}
+                {order?.status === 'pending' && moneySent && (
+                  <p className="mt-4 text-xs text-ink-600">
+                    Muốn hủy đơn đã chuyển khoản, bạn gọi cửa hàng để được hoàn tiền.
+                  </p>
+                )}
+                {order?.status === 'pending' && !moneySent && (
                   <Button
                     variant="danger"
                     className="mt-4 w-full"

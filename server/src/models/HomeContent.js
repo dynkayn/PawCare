@@ -11,6 +11,8 @@ const bannerSchema = new mongoose.Schema(
     buttonLink: String,
     secondaryText: String,
     secondaryLink: String,
+    // Hien tieu de, mo ta va nut de len anh (dung cho anh chup chua co chu)
+    showText: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
   },
   { _id: false }

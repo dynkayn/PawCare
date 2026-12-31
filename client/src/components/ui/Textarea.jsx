@@ -1,10 +1,11 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 const Textarea = forwardRef(function Textarea(
   { label, error, hint, rows = 4, className = '', containerClassName = '', id, ...rest },
   ref
 ) {
-  const inputId = id || rest.name
+  const autoId = useId()
+  const inputId = id || rest.name || autoId
   return (
     <div className={containerClassName}>
       {label && (

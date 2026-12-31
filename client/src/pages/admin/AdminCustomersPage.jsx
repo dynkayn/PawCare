@@ -55,7 +55,7 @@ export default function AdminCustomersPage() {
       title: 'Thú cưng',
       render: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <PawPrint className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+          <PawPrint className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
           {r.petCount}
         </span>
       ),
@@ -65,7 +65,7 @@ export default function AdminCustomersPage() {
       title: 'Lịch hẹn',
       render: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <CalendarCheck className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+          <CalendarCheck className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
           {r.appointmentCount}
         </span>
       ),
@@ -75,7 +75,7 @@ export default function AdminCustomersPage() {
       title: 'Đơn hàng',
       render: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <ShoppingBag className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+          <ShoppingBag className="h-3.5 w-3.5 text-ink-500" aria-hidden="true" />
           {r.orderCount}
         </span>
       ),

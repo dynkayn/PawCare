@@ -20,6 +20,7 @@ export default function HomePage() {
         />
       </Helmet>
 
+      <h1 className="sr-only">PawCare - Spa, grooming, khám bệnh và cửa hàng cho thú cưng</h1>
       <HeroSlider />
       <ServiceArc />
       <SpaceGallery />

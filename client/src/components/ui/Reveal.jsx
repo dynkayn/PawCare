@@ -3,6 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 // Scroll reveal dung IntersectionObserver.
 // - unobserve sau khi reveal (neu once) de tranh leak
 // - ton trong prefers-reduced-motion
+function shouldSkipAnimation() {
+  if (typeof window === 'undefined') return true
+  if (typeof IntersectionObserver === 'undefined') return true
+  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+}
+
 export default function Reveal({
   children,
   as: Tag = 'div',
@@ -13,20 +19,13 @@ export default function Reveal({
   ...rest
 }) {
   const ref = useRef(null)
-  const [shown, setShown] = useState(false)
+  // Giam chuyen dong hoac trinh duyet khong co IntersectionObserver thi hien ngay tu dau
+  const [skipAnimation] = useState(shouldSkipAnimation)
+  const [shown, setShown] = useState(skipAnimation)
 
   useEffect(() => {
     const node = ref.current
-    if (!node) return
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setShown(true)
-      return
-    }
+    if (!node || skipAnimation) return
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -44,7 +43,7 @@ export default function Reveal({
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [once])
+  }, [once, skipAnimation])
 
   return (
     <Tag

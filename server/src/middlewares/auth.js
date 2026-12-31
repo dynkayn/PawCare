@@ -47,6 +47,9 @@ export const optionalAuth = asyncHandler(async (req, _res, next) => {
   next()
 })
 
+// Dung sau optionalAuth: chi quan tri vien duoc xem san pham / dich vu dang an
+export const isAdmin = (req) => req.user?.role === 'admin'
+
 export function requireAdmin(req, _res, next) {
   if (req.user?.role !== 'admin') {
     return next(ApiError.forbidden('Chỉ quản trị viên mới được thực hiện thao tác này'))

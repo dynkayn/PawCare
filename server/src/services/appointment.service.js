@@ -18,6 +18,7 @@ import {
   toLocal,
   startOfLocalDay,
   endOfLocalDay,
+  isDateKey,
 } from '../utils/datetime.js'
 import { vnIncludes } from '../utils/vnSearch.js'
 
@@ -162,53 +163,73 @@ async function assertBookable({ start, service, petId, excludeId }) {
   return end
 }
 
-// 6.1: thuat toan gio trong
-export async function getAvailability({ date, serviceId }) {
-  if (!date) throw ApiError.badRequest('Vui lòng chọn ngày')
+// Doc cai dat va dich vu mot lan, dung cho ca mot ngay lan nhieu ngay
+async function availabilityContext(serviceId) {
   const settings = await getSettings()
   const step = Number(settings.slotStep) || 30
-  const capacity = Number(settings.capacity) || 1
-  const startMin = minutesOf(settings.openTime)
-  const endMin = minutesOf(settings.closeTime)
-
-  let duration = step
-  let boarding = false
+  const ctx = { settings, step, capacity: Number(settings.capacity) || 1, duration: step, boarding: false }
   if (serviceId) {
     const service = await Service.findById(serviceId)
     if (!service) throw ApiError.notFound('Không tìm thấy dịch vụ')
-    duration = Number(service.duration) || step
-    boarding = isBoarding(service)
+    ctx.duration = Number(service.duration) || step
+    ctx.boarding = isBoarding(service)
   }
+  return ctx
+}
 
-  const slots = []
+// Cac khung gio cua mot ngay. `appointments` la lich (khong tinh luu tru) giao voi ngay do.
+function slotsOfDay(date, { settings, step, capacity, duration, boarding }, appointments) {
+  const openMin = minutesOf(settings.openTime)
+  const closeMin = minutesOf(settings.closeTime)
   const now = Date.now()
-
-  if (boarding) {
-    // Luu tru: moi khung trong gio mo cua deu nhan gui be (khong gioi han capacity)
-    for (let m = startMin; m < endMin; m += step) {
-      const time = formatMinutes(m)
-      slots.push({ time, available: fromLocal(date, time).getTime() > now })
-    }
-    return slots
-  }
-
-  // Lay 1 lan toan bo lich (khong tinh luu tru) trong ngay roi tinh tren bo nho
-  const dayAppointments = await findOverlapping(
-    fromLocal(date, settings.openTime),
-    fromLocal(date, settings.closeTime),
-    await sameTrackFilter(false)
-  )
-
-  // Chi hien khung ma dich vu ket thuc truoc hoac dung gio dong cua
-  for (let m = startMin; m + duration <= endMin; m += step) {
+  const slots = []
+  // Luu tru: moi khung trong gio mo cua deu nhan gui be (khong gioi han capacity).
+  // Dich vu khac: chi hien khung ma dich vu ket thuc truoc hoac dung gio dong cua.
+  const fits = (m) => (boarding ? m < closeMin : m + duration <= closeMin)
+  for (let m = openMin; fits(m); m += step) {
     const time = formatMinutes(m)
-    const slotStart = fromLocal(date, time)
-    const slotEnd = new Date(slotStart.getTime() + duration * MINUTE)
-    const inPast = slotStart.getTime() <= now
-    const full = peakConcurrency(dayAppointments, slotStart, slotEnd, step) >= capacity
-    slots.push({ time, available: !inPast && !full })
+    const start = fromLocal(date, time)
+    const end = new Date(start.getTime() + duration * MINUTE)
+    const full = !boarding && peakConcurrency(appointments, start, end, step) >= capacity
+    slots.push({ time, available: start.getTime() > now && !full })
   }
   return slots
+}
+
+// 6.1: thuat toan gio trong
+export async function getAvailability({ date, serviceId }) {
+  if (!date) throw ApiError.badRequest('Vui lòng chọn ngày')
+  if (!isDateKey(date)) throw ApiError.badRequest('Ngày không hợp lệ')
+  const ctx = await availabilityContext(serviceId)
+  const appointments = ctx.boarding
+    ? []
+    : await findOverlapping(startOfLocalDay(date), endOfLocalDay(date), await sameTrackFilter(false))
+  return slotsOfDay(date, ctx, appointments)
+}
+
+// Con it hon hoac bang 1/4 so khung thi bao "sap kin"
+function dayStatus(open, total) {
+  if (open === 0) return 'full'
+  return open <= Math.ceil(total / 4) ? 'few' : 'open'
+}
+
+// Tong quan ca 30 ngay dat duoc: moi ngay con bao nhieu khung trong (chi dem, khong lo thong tin khach)
+export async function getAvailabilityDays({ serviceId }) {
+  if (!serviceId) throw ApiError.badRequest('Vui lòng chọn dịch vụ')
+  const ctx = await availabilityContext(serviceId)
+  const first = startOfLocalDay(toLocal(new Date()).dateKey).getTime()
+  const DAY = 86400000
+  const all = ctx.boarding
+    ? []
+    : await findOverlapping(new Date(first), new Date(first + MAX_BOOKING_DAYS * DAY), await sameTrackFilter(false)).lean()
+  return Array.from({ length: MAX_BOOKING_DAYS }, (_, i) => {
+    const from = first + i * DAY
+    const date = toLocal(new Date(from)).dateKey
+    const ofDay = all.filter((a) => a.startTime.getTime() < from + DAY && a.endTime.getTime() > from)
+    const slots = slotsOfDay(date, ctx, ofDay)
+    const open = slots.filter((s) => s.available).length
+    return { date, open, total: slots.length, status: dayStatus(open, slots.length) }
+  })
 }
 
 export async function createAppointment(userId, { serviceId, petId, startTime, note }) {

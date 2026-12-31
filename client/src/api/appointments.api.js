@@ -2,6 +2,7 @@ import http from './http'
 import { USE_MOCK } from '../utils/constants'
 import {
   mockGetAvailability,
+  mockGetAvailabilityDays,
   mockCreateAppointment,
   mockGetMyAppointments,
   mockCancelAppointment,
@@ -13,6 +14,11 @@ import {
 export function getAvailability(date, serviceId) {
   if (USE_MOCK) return mockGetAvailability(date, serviceId)
   return http.get('/appointments/availability', { params: { date, serviceId } }).then((r) => r.data)
+}
+
+export function getAvailabilityDays(serviceId) {
+  if (USE_MOCK) return mockGetAvailabilityDays(serviceId)
+  return http.get('/appointments/availability/days', { params: { serviceId } }).then((r) => r.data)
 }
 
 export function createAppointment(payload) {

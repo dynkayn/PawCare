@@ -5,6 +5,7 @@ import { Appointment } from '../models/Appointment.js'
 import { Category } from '../models/Category.js'
 import { Product } from '../models/Product.js'
 import { Order } from '../models/Order.js'
+import { Cart } from '../models/Cart.js'
 import { Settings } from '../models/Settings.js'
 import { HomeContent } from '../models/HomeContent.js'
 import { News } from '../models/News.js'
@@ -29,12 +30,13 @@ const MODELS = [
   Category,
   Product,
   Order,
+  Cart,
   Settings,
   HomeContent,
   News,
 ]
 
-// Xoa sach 10 collection
+// Xoa sach 11 collection
 export async function clearAll() {
   await Promise.all(MODELS.map((model) => model.deleteMany({})))
 }

@@ -22,7 +22,7 @@ export const DEFAULT_HOME = {
   featuredServicesTitle: 'Dịch vụ nổi bật',
   featuredServicesSubtitle: 'Dịch vụ chăm sóc trọn gói cho mọi nhu cầu của bé cưng',
   featuredProductsTitle: 'Sản phẩm bán chạy',
-  featuredProductsSubtitle: 'Thức ăn, đồ chơi và phụ kiện được chọn lọc cho bé cưng',
+  featuredProductsSubtitle: 'Thức ăn hạt, pate, cát vệ sinh và thuốc thú y chính hãng',
   galleryTitle: 'Không gian cửa hàng',
   gallerySubtitle: 'Những khoảnh khắc dịu dàng cùng bé cưng tại PawCare',
   promoTitle: 'Khuyến mãi & Phản hồi',
