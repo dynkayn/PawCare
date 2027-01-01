@@ -17,10 +17,10 @@ const SERVICES = [
 
 // The anh dan toi tung nhom dich vu
 const PHOTO_CARDS = [
-  { image: '/images/pawie/dichvu/cat-tia.webp', title: 'Spa & Grooming', desc: 'Tắm sấy, vệ sinh, cắt tỉa tạo kiểu', to: `${ROUTES.services}?type=grooming` },
-  { image: '/images/pawie/dichvu/khach-san-4.webp', title: 'Khách sạn thú cưng', desc: 'Phòng riêng, camera 24/7', to: `${ROUTES.services}?type=boarding` },
-  { image: '/images/pawie/dichvu/kham-tong-quat.webp', title: 'Khám sức khỏe', desc: 'Khám tổng quát, da lông, ký sinh trùng', to: `${ROUTES.services}?type=checkup` },
-  { image: '/images/pawie/dichvu/tiem-dai.webp', title: 'Tiêm phòng', desc: 'Phòng dại và vaccine tổng hợp', to: `${ROUTES.services}?type=vaccine` },
+  { image: '/images/pawcare/dichvu/cat-tia.webp', title: 'Spa & Grooming', desc: 'Tắm sấy, vệ sinh, cắt tỉa tạo kiểu', to: `${ROUTES.services}?type=grooming` },
+  { image: '/images/pawcare/dichvu/khach-san-4.webp', title: 'Khách sạn thú cưng', desc: 'Phòng riêng, camera 24/7', to: `${ROUTES.services}?type=boarding` },
+  { image: '/images/pawcare/dichvu/kham-tong-quat.webp', title: 'Khám sức khỏe', desc: 'Khám tổng quát, da lông, ký sinh trùng', to: `${ROUTES.services}?type=checkup` },
+  { image: '/images/pawcare/dichvu/tiem-dai.webp', title: 'Tiêm phòng', desc: 'Phòng dại và vaccine tổng hợp', to: `${ROUTES.services}?type=vaccine` },
 ]
 
 const R = 350 // ban kinh vong cung (px)
@@ -50,11 +50,11 @@ export default function ServiceArc() {
           >
             <div className="text-center text-white">
               <img
-                src="/images/pawie/trangchu/logo.webp"
+                src="/images/pawcare/trangchu/logo.webp"
                 alt={settings.storeName || 'PawCare'}
                 className="mx-auto w-72 drop-shadow-lg"
               />
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-forest-900">Pet house &amp; Spa</p>
+              <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-forest-900">Chăm sóc thú cưng</p>
             </div>
           </div>
 

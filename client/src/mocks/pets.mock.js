@@ -47,6 +47,10 @@ export async function mockDeletePet(id) {
   const db = getDb()
   const index = db.pets.findIndex((p) => p.id === id)
   if (index === -1) fail('Không tìm thấy thú cưng', 404)
+  const upcoming = db.appointments.some(
+    (a) => a.petId === id && ['pending', 'confirmed'].includes(a.status) && new Date(a.endTime) > new Date()
+  )
+  if (upcoming) fail('Bé đang có lịch hẹn sắp tới, vui lòng hủy lịch trước khi xóa hồ sơ', 409)
   db.pets.splice(index, 1)
   saveDb()
   return { message: 'Đã xóa thú cưng' }

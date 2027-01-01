@@ -6,27 +6,25 @@ function fieldName(issue) {
   return issue.path.length ? `"${issue.path.join('.')}"` : 'dữ liệu'
 }
 
-export function vietnameseErrorMap(issue, ctx) {
+export function vietnameseErrorMap(issue) {
   const field = fieldName(issue)
   switch (issue.code) {
-    case z.ZodIssueCode.invalid_type:
-      if (issue.received === 'undefined' || issue.received === 'null') {
-        return { message: `Thiếu thông tin bắt buộc: ${field}` }
+    case 'invalid_type':
+      if (issue.input === undefined || issue.input === null) {
+        return `Thiếu thông tin bắt buộc: ${field}`
       }
-      return { message: `Trường ${field} sai kiểu dữ liệu` }
-    case z.ZodIssueCode.invalid_enum_value:
-      return {
-        message: `Giá trị "${issue.received}" của ${field} không hợp lệ (chỉ nhận: ${issue.options.join(', ')})`,
-      }
-    case z.ZodIssueCode.invalid_string:
-      return { message: `Trường ${field} không đúng định dạng` }
-    case z.ZodIssueCode.too_small:
-      return { message: `Trường ${field} quá ngắn hoặc quá nhỏ` }
-    case z.ZodIssueCode.too_big:
-      return { message: `Trường ${field} quá dài hoặc quá lớn` }
+      return `Trường ${field} sai kiểu dữ liệu`
+    case 'invalid_value':
+      return `Giá trị "${issue.input}" của ${field} không hợp lệ (chỉ nhận: ${issue.values.join(', ')})`
+    case 'invalid_format':
+      return `Trường ${field} không đúng định dạng`
+    case 'too_small':
+      return `Trường ${field} quá ngắn hoặc quá nhỏ`
+    case 'too_big':
+      return `Trường ${field} quá dài hoặc quá lớn`
     default:
-      return { message: ctx.defaultError && `Trường ${field} không hợp lệ` }
+      return `Trường ${field} không hợp lệ`
   }
 }
 
-z.setErrorMap(vietnameseErrorMap)
+z.config({ customError: vietnameseErrorMap })

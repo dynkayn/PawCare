@@ -1,4 +1,6 @@
 import { Pet } from '../models/Pet.js'
+import { Appointment } from '../models/Appointment.js'
+import { withBookingLock } from '../utils/bookingLock.js'
 import { ApiError } from '../utils/ApiError.js'
 import { idOf } from '../utils/ids.js'
 
@@ -37,9 +39,22 @@ export async function updatePet(ownerId, id, payload) {
   return serialize(pet)
 }
 
-export async function deletePet(ownerId, id) {
+// Dung chung khoa voi dat lich de khong xoa dung luc lich moi dang duoc luu
+export function deletePet(ownerId, id) {
+  return withBookingLock(() => removePet(ownerId, id))
+}
+
+async function removePet(ownerId, id) {
   const pet = await Pet.findOne({ _id: id, ownerId: String(ownerId) })
   if (!pet) throw ApiError.notFound('Không tìm thấy thú cưng')
+  const upcoming = await Appointment.exists({
+    petId: idOf(pet),
+    status: { $in: ['pending', 'confirmed'] },
+    endTime: { $gt: new Date() },
+  })
+  if (upcoming) {
+    throw ApiError.conflict('Bé đang có lịch hẹn sắp tới, vui lòng hủy lịch trước khi xóa hồ sơ')
+  }
   await pet.deleteOne()
   return { message: 'Đã xóa thú cưng' }
 }

@@ -9,6 +9,9 @@ import { Pet } from '../models/Pet.js'
 import { Appointment } from '../models/Appointment.js'
 import { Order } from '../models/Order.js'
 import { idOf } from '../utils/ids.js'
+import { validate } from '../middlewares/validate.js'
+import { resetPasswordSchema } from '../schemas/index.js'
+import { resetCustomerPassword } from '../services/auth.service.js'
 import { customerCounts } from '../services/user.service.js'
 import { serializePet } from '../services/pet.service.js'
 import { serializeAppointment } from '../services/appointment.service.js'
@@ -105,5 +108,16 @@ adminRouter.get(
         items: o.items,
       })),
     })
+  })
+)
+
+// Khach quen mat khau goi cho shop, admin dat mat khau moi
+adminRouter.put(
+  '/users/:id/password',
+  requireAuth,
+  requireAdmin,
+  validate(resetPasswordSchema),
+  asyncHandler(async (req, res) => {
+    res.json(await resetCustomerPassword(req.params.id, req.body))
   })
 )

@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { validate } from '../middlewares/validate.js'
+import { validate, validatePartial } from '../middlewares/validate.js'
 import { requireAuth, requireAdmin } from '../middlewares/auth.js'
 import { petSchema } from '../schemas/index.js'
 import {
@@ -32,7 +32,7 @@ petRouter.post(
 petRouter.put(
   '/:id',
   requireAuth,
-  validate(petSchema.partial()),
+  validatePartial(petSchema),
   asyncHandler(async (req, res) => {
     res.json(await updatePet(req.user.id, req.params.id, req.body))
   })

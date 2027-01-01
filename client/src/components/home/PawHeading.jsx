@@ -7,7 +7,7 @@ export function PawHeading({ title, subtitle, light = false, align = 'center', c
   return (
     <div className={`mb-10 ${center ? 'text-center' : ''} ${className}`}>
       <img
-        src="/images/pawie/trangchu/logo.webp"
+        src="/images/pawcare/trangchu/logo.webp"
         alt=""
         aria-hidden="true"
         width="480"

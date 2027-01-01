@@ -7,6 +7,7 @@ import Input from '../../components/ui/Input'
 import Table from '../../components/ui/Table'
 import Pagination from '../../components/ui/Pagination'
 import Drawer from '../../components/ui/Drawer'
+import ResetPasswordForm from '../../components/admin/ResetPasswordForm'
 import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
 import { getUsers, getUserDetail } from '../../api/settings.api'
@@ -172,6 +173,8 @@ export default function AdminCustomersPage() {
                 Đăng ký ngày {formatDate(detail.createdAt)}
               </p>
             </div>
+
+            <ResetPasswordForm key={detail.id} customer={detail} />
 
             <section>
               <h3 className="mb-2 font-semibold text-ink-900">

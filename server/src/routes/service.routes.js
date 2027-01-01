@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { validate } from '../middlewares/validate.js'
+import { validate, validatePartial } from '../middlewares/validate.js'
 import { requireAuth, requireAdmin, optionalAuth, isAdmin } from '../middlewares/auth.js'
 import { serviceSchema, settingsSchema } from '../schemas/index.js'
 import {
@@ -45,7 +45,7 @@ serviceRouter.put(
   '/:id',
   requireAuth,
   requireAdmin,
-  validate(serviceSchema.partial()),
+  validatePartial(serviceSchema),
   asyncHandler(async (req, res) => {
     res.json(await updateService(req.params.id, req.body))
   })
@@ -73,7 +73,7 @@ settingsRouter.put(
   '/',
   requireAuth,
   requireAdmin,
-  validate(settingsSchema.partial()),
+  validatePartial(settingsSchema),
   asyncHandler(async (req, res) => {
     res.json(await updateSettings(req.body))
   })

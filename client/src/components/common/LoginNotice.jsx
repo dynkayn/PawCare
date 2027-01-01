@@ -7,6 +7,7 @@ const REASONS = [
   [ROUTES.appointments, 'xem lịch hẹn'],
   [ROUTES.orders, 'xem đơn hàng'],
   [ROUTES.pets, 'xem hồ sơ thú cưng'],
+  [ROUTES.favorites, 'xem sản phẩm yêu thích'],
   [ROUTES.admin, 'vào trang quản trị'],
 ]
 

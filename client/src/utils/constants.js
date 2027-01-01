@@ -94,6 +94,7 @@ export const ROUTES = {
   pets: '/tai-khoan/thu-cung',
   appointments: '/tai-khoan/lich-hen',
   orders: '/tai-khoan/don-hang',
+  favorites: '/tai-khoan/yeu-thich',
   admin: '/admin',
 }
 

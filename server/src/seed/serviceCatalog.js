@@ -6,7 +6,7 @@ const T = (a, b, c, d) => [
   { minKg: 20, maxKg: 60, price: d },
 ]
 
-const IMG = '/images/pawie/dichvu'
+const IMG = '/images/pawcare/dichvu'
 const img = (name) => `${IMG}/${name}.webp`
 
 export const SERVICE_CATALOG = [

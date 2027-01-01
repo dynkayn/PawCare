@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const outDir = 'client/public/images/pawie/illustrations'
+const outDir = 'client/public/images/pawcare/illustrations'
 fs.mkdirSync(outDir, { recursive: true })
 
 const ITEMS = {

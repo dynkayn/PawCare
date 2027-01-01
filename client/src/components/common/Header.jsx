@@ -15,6 +15,7 @@ import {
   ShoppingBag,
   CalendarDays,
   X,
+  Heart,
 } from 'lucide-react'
 import Logo from './Logo'
 import { useAuth } from '../../context/AuthContext'
@@ -58,6 +59,7 @@ function AccountMenu({ user, isAdmin, onLogout }) {
     { to: ROUTES.pets, label: 'Thú cưng của tôi', icon: Package },
     { to: ROUTES.appointments, label: 'Lịch hẹn của tôi', icon: CalendarDays },
     { to: ROUTES.orders, label: 'Đơn hàng của tôi', icon: ShoppingBag },
+    { to: ROUTES.favorites, label: 'Sản phẩm yêu thích', icon: Heart },
     ...(isAdmin ? [{ to: ROUTES.admin, label: 'Trang quản trị', icon: LayoutDashboard }] : []),
   ]
 

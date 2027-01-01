@@ -17,14 +17,17 @@ export async function register({ name, email, phone, password }) {
   return { token: signToken(user), user: publicUser(user) }
 }
 
+// Dung chung mot thong bao de nguoi la khong do duoc email nao da dang ky
+const LOGIN_FAILED = 'Email hoặc mật khẩu không đúng'
+
 export async function login({ email, password }) {
   const user = await User.findOne({ email: email.toLowerCase() }).select('+password')
   if (!user) {
-    throw ApiError.unauthorized('Không tìm thấy tài khoản với email này')
+    throw ApiError.unauthorized(LOGIN_FAILED)
   }
   const ok = await user.comparePassword(password)
   if (!ok) {
-    throw ApiError.unauthorized('Mật khẩu không đúng')
+    throw ApiError.unauthorized(LOGIN_FAILED)
   }
   return { token: signToken(user), user: publicUser(user) }
 }
@@ -45,4 +48,13 @@ export async function changePassword(userId, { currentPassword, newPassword }) {
   user.password = newPassword
   await user.save()
   return { message: 'Đã đổi mật khẩu thành công' }
+}
+
+// Admin dat lai mat khau cho khach quen mat khau. Khong ap dung cho tai khoan quan tri.
+export async function resetCustomerPassword(userId, { newPassword }) {
+  const user = await User.findOne({ _id: userId, role: 'customer' })
+  if (!user) throw ApiError.notFound('Không tìm thấy khách hàng')
+  user.password = newPassword
+  await user.save()
+  return { message: 'Đã đặt mật khẩu mới cho khách' }
 }

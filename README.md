@@ -399,7 +399,6 @@ làm alias để không phá vỡ code cũ.
 
 ### Việc còn lại (chưa triển khai)
 
-- Nút **yêu thích** trên thẻ sản phẩm chỉ đổi màu cục bộ, chưa lưu vào DB.
 - Tin tức đã đọc qua API (`GET /news`), nhưng **chưa có trang quản trị** để thêm/sửa bài viết.
 - Chưa có **quên mật khẩu** qua email.
 - Chưa có **mã giảm giá** (coupon) dù trang chủ có quảng cáo khuyến mãi.

@@ -31,8 +31,7 @@ export async function mockLogin(payload) {
   await delay()
   const db = getDb()
   const user = db.users.find((u) => u.email.toLowerCase() === payload.email.toLowerCase())
-  if (!user) fail('Không tìm thấy tài khoản với email này', 401)
-  if (user.password !== payload.password) fail('Mật khẩu không đúng', 401)
+  if (!user || user.password !== payload.password) fail('Email hoặc mật khẩu không đúng', 401)
   const session = { token: `mock-token-${user.id}`, userId: user.id }
   setSession(session)
   return { token: session.token, user: stripPassword(user) }

@@ -84,8 +84,8 @@ export default function BestSellerProducts() {
   return (
     <section className="relative overflow-hidden py-16 md:py-20">
       {/* Hinh ve thu cung hai ben tieu de */}
-      <img src="/images/pawie/trangchu/thu-cung-1.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute left-[2%] top-6 hidden w-[clamp(300px,25vw,420px)] xl:block" />
-      <img src="/images/pawie/trangchu/thu-cung-2.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute right-[3%] top-6 hidden w-[clamp(240px,21vw,320px)] xl:block" />
+      <img src="/images/pawcare/trangchu/thu-cung-1.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute left-[2%] top-6 hidden w-[clamp(300px,25vw,420px)] xl:block" />
+      <img src="/images/pawcare/trangchu/thu-cung-2.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute right-[3%] top-6 hidden w-[clamp(240px,21vw,320px)] xl:block" />
 
       <div className="container-page relative">
         <PawHeading title={content.featuredProductsTitle || 'Sản phẩm bán chạy'} subtitle={content.featuredProductsSubtitle} className="mx-auto !mb-8 xl:max-w-[560px]" />

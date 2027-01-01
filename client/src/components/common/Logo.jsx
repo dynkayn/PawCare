@@ -27,7 +27,7 @@ export default function Logo({ tone = 'dark', className = '' }) {
             tone === 'light' ? 'text-white/75' : 'text-ink-500'
           }`}
         >
-          Pet house &amp; Spa
+          Chăm sóc thú cưng
         </span>
       </span>
     </Link>
