@@ -6,6 +6,7 @@ import { Category } from '../models/Category.js'
 import { Product } from '../models/Product.js'
 import { Order } from '../models/Order.js'
 import { Cart } from '../models/Cart.js'
+import { Favorite } from '../models/Favorite.js'
 import { Settings } from '../models/Settings.js'
 import { HomeContent } from '../models/HomeContent.js'
 import { News } from '../models/News.js'
@@ -31,6 +32,7 @@ const MODELS = [
   Product,
   Order,
   Cart,
+  Favorite,
   Settings,
   HomeContent,
   News,

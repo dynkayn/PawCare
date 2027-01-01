@@ -14,7 +14,7 @@ export const COMBOS = [
 export default function ComboPricing() {
   return (
     <section className="relative overflow-hidden py-16 md:py-20">
-      <img src="/images/pawie/trangchu/dau-chan-gia.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute left-[3%] top-10 hidden w-80 lg:block" />
+      <img src="/images/pawcare/trangchu/dau-chan-gia.webp" alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute left-[3%] top-10 hidden w-80 lg:block" />
 
       <div className="container-page relative grid items-center gap-10 lg:grid-cols-[260px_1fr]">
         <PawHeading title="Bảng giá" align="left" className="!mb-0 text-center lg:text-left" />

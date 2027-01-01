@@ -30,6 +30,7 @@ const MyPetsPage = lazyWithRetry(() => import('./pages/customer/MyPetsPage'))
 const MyAppointmentsPage = lazyWithRetry(() => import('./pages/customer/MyAppointmentsPage'))
 const MyOrdersPage = lazyWithRetry(() => import('./pages/customer/MyOrdersPage'))
 const OrderDetailPage = lazyWithRetry(() => import('./pages/customer/OrderDetailPage'))
+const MyFavoritesPage = lazyWithRetry(() => import('./pages/customer/MyFavoritesPage'))
 
 const AdminDashboardPage = lazyWithRetry(() => import('./pages/admin/AdminDashboardPage'))
 const AdminAppointmentsPage = lazyWithRetry(() => import('./pages/admin/AdminAppointmentsPage'))
@@ -105,6 +106,14 @@ export default function App() {
               element={
                 <PrivateRoute>
                   <MyAppointmentsPage />
+                </PrivateRoute>
+              }
+            />
+            <Route
+              path="tai-khoan/yeu-thich"
+              element={
+                <PrivateRoute>
+                  <MyFavoritesPage />
                 </PrivateRoute>
               }
             />

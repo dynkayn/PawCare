@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { ShoppingCart, Check, PackageX } from 'lucide-react'
+import { ShoppingCart, Check, PackageX, Heart } from 'lucide-react'
 import ListState from '../../components/ui/ListState'
 import Button from '../../components/ui/Button'
 import Breadcrumb from '../../components/ui/Breadcrumb'
@@ -10,6 +10,7 @@ import ProductCard from '../../components/products/ProductCard'
 import { useFetch } from '../../hooks/useFetch'
 import { useCart } from '../../context/CartContext'
 import { useCartNotify } from '../../hooks/useCartNotify'
+import { useFavorite } from '../../hooks/useFavorite'
 import { getProduct, getProducts } from '../../api/products.api'
 import { formatPrice } from '../../utils/format'
 import { ROUTES } from '../../utils/constants'
@@ -27,6 +28,8 @@ export default function ProductDetailPage() {
     () => (product ? getProducts({ category: product.categoryId, pageSize: 5 }) : Promise.resolve(null)),
     [product?.categoryId]
   )
+
+  const [liked, toggleFavorite] = useFavorite(product?.id)
 
   function handleAdd() {
     if (!product) return
@@ -150,6 +153,17 @@ export default function ProductDetailPage() {
                   Mua ngay
                 </Button>
               </div>
+
+              <button
+                type="button"
+                onClick={toggleFavorite}
+                disabled={!product}
+                aria-pressed={liked}
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg text-sm font-semibold text-ink-600 transition hover:text-coral-600"
+              >
+                <Heart className={`h-4 w-4 ${liked ? 'fill-current text-coral-500' : ''}`} aria-hidden="true" />
+                {liked ? 'Đã yêu thích' : 'Thêm vào yêu thích'}
+              </button>
 
               <div className="mt-7 border-t border-ink-200 pt-6">
                 <h2 className="text-base font-bold text-ink-900">Mô tả sản phẩm</h2>

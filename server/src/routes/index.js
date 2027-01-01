@@ -8,6 +8,7 @@ import { petRouter } from './pet.routes.js'
 import { appointmentRouter } from './appointment.routes.js'
 import { orderRouter } from './order.routes.js'
 import { cartRouter } from './cart.routes.js'
+import { favoriteRouter } from './favorite.routes.js'
 import { reportRouter } from './report.routes.js'
 import { homeContentRouter, chatRouter } from './content.routes.js'
 import { newsRouter } from './news.routes.js'
@@ -30,6 +31,7 @@ apiRouter.use('/pets', petRouter)
 apiRouter.use('/appointments', appointmentRouter)
 apiRouter.use('/orders', orderRouter)
 apiRouter.use('/cart', cartRouter)
+apiRouter.use('/favorites', favoriteRouter)
 apiRouter.use('/home-content', homeContentRouter)
 apiRouter.use('/news', newsRouter)
 apiRouter.use('/chat', chatRouter)

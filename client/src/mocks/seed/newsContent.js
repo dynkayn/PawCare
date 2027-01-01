@@ -95,7 +95,7 @@ Grooming định kỳ mang lại nhiều lợi ích:
 - Giúp thú cưng quen dần với việc được chạm, chải và vệ sinh.
 Grooming đặc biệt cần thiết với những bé có lông dài, lông hai lớp, da dầu, thường xuyên ra ngoài hoặc sống trong môi trường nóng ẩm như TP.HCM. Tuy nhiên, tần suất grooming cần được điều chỉnh theo giống, loại lông, tình trạng da và sinh hoạt của từng bé.
 ## Dịch vụ grooming tại PawCare có gì khác biệt?
-!/images/pawie/tintuc/bai-40-0.webp
+!/images/pawcare/tintuc/bai-40-0.webp
 Điều PawCare hướng đến không chỉ là một diện mạo xinh xắn sau khi làm đẹp. Mỗi buổi grooming cần mang lại cho bé trải nghiệm dễ chịu, đồng thời giúp ba mẹ hiểu rõ hơn về tình trạng lông và da của thú cưng.
 ### Kiểm tra tình trạng da, lông và tai trước khi thực hiện
 Trước khi bắt đầu, nhân viên PawCare sẽ quan sát tình trạng da, độ dày của lông, mức độ rối, bết, rụng lông và vệ sinh tai của bé. Bước kiểm tra này giúp lựa chọn quy trình và cách xử lý phù hợp hơn.
@@ -118,7 +118,7 @@ Không phải bé nào cũng quen với máy sấy, tiếng kéo hoặc việc �
 Đội ngũ PawCare ưu tiên thao tác nhẹ nhàng, quan sát phản ứng và điều chỉnh tốc độ thực hiện theo mức độ hợp tác của từng bé. Khi cần thiết, quá trình chăm sóc có thể được chia thành các bước ngắn để bé không bị quá căng thẳng.
 Mục tiêu không chỉ là hoàn thành dịch vụ trong một lần mà còn giúp bé dần hình thành cảm giác an toàn, để những lần grooming sau trở nên dễ dàng hơn.
 ## Các gói grooming chó mèo tại PawCare
-!/images/pawie/tintuc/bai-40-1.webp
+!/images/pawcare/tintuc/bai-40-1.webp
 Tùy theo nhu cầu chăm sóc, ba mẹ có thể lựa chọn một trong các gói sau.
 ## PAW BATH – Tắm sấy cơ bản
 PAW BATH phù hợp với những bé cần làm sạch cơ bản và duy trì bộ lông thường xuyên. Quy trình gồm 5 bước:
@@ -149,7 +149,7 @@ Cạo lông có thể được đề xuất khi bộ lông rối quá sát da, b
 Gói Grooming gồm quy trình vệ sinh toàn diện và bước cắt tỉa tạo kiểu. Kiểu lông sẽ được điều chỉnh dựa trên cấu trúc cơ thể, gương mặt, chất lông và mong muốn của ba mẹ.
 Trước khi làm, ba mẹ có thể gửi hình mẫu để PawCare tham khảo. Trong trường hợp chất lông hoặc độ dài hiện tại chưa phù hợp, nhân viên sẽ giải thích và đề xuất phiên bản gần nhất để bảo đảm tính thẩm mỹ cũng như sự thoải mái cho bé.
 ## Một buổi grooming tại PawCare diễn ra như thế nào?
-!/images/pawie/tintuc/bai-40-2.webp
+!/images/pawcare/tintuc/bai-40-2.webp
 Khi đến PawCare, bé sẽ được tiếp nhận thông tin về giống, cân nặng, tình trạng da – lông, tiền sử sức khỏe và những đặc điểm hành vi cần lưu ý. Ba mẹ nên chủ động chia sẻ nếu bé sợ tiếng máy sấy, không thích chạm vào chân, từng cắn khi cắt móng hoặc đang dùng thuốc.
 Sau khi kiểm tra, PawCare xác nhận gói dịch vụ và mức giá trước khi thực hiện. Giá grooming phụ thuộc vào giống, cân nặng, tình trạng lông, mức độ rối và kiểu cắt mong muốn. Ba mẹ có thể gửi ảnh toàn thân của bé để được tư vấn và báo giá ban đầu.
 Trong quá trình thực hiện, nhân viên sẽ theo dõi phản ứng của bé. Nếu phát hiện vấn đề bất thường hoặc cần thay đổi phương án xử lý, PawCare sẽ liên hệ với ba mẹ trước.
@@ -164,7 +164,7 @@ Thông thường:
 - Móng, tai và bàn chân nên được kiểm tra thường xuyên, không nhất thiết chờ đến ngày cắt tỉa.
 Tắm quá thường xuyên hoặc sử dụng sản phẩm không phù hợp có thể làm da bị khô, trong khi để quá lâu có thể khiến lông bết, có mùi và khó xử lý hơn. Ba mẹ có thể hỏi PawCare để xây dựng lịch chăm sóc phù hợp với riêng bé.
 ## Dấu hiệu cho thấy bé đã đến lúc đi grooming
-!/images/pawie/tintuc/bai-40-3.webp
+!/images/pawcare/tintuc/bai-40-3.webp
 Ba mẹ nên đặt lịch khi nhận thấy:
 - Lông bắt đầu có mùi dù chưa bẩn rõ.
 - Lông rối ở tai, nách, cổ, bụng hoặc chân.
@@ -215,7 +215,7 @@ Khi theo dõi và ghi nhận phản ứng mỗi ngày, nhân viên có thể đi
 Ba mẹ là người hiểu thói quen của thú cưng nhất. Khi nhận được cập nhật, ba mẹ có thể cung cấp thêm những thông tin hữu ích như: bé thường ăn chậm vào buổi sáng, thích được trộn pate với hạt, chỉ đi vệ sinh sau khi vận động hoặc cần một món đồ quen thuộc để dễ ngủ.
 Sự phối hợp hai chiều này giúp đội ngũ Pet Hotel chăm sóc bé gần với nếp sinh hoạt tại nhà hơn.
 ## Một bản cập nhật chất lượng nên có những thông tin gì?
-!/images/pawie/tintuc/bai-36-0.webp
+!/images/pawcare/tintuc/bai-36-0.webp
 Cập nhật thú cưng khi lưu trú không nhất thiết phải là một video dài hoặc bộ ảnh được chỉnh sửa cầu kỳ. Điều quan trọng là nội dung phản ánh đúng tình trạng của bé.
 Một bản cập nhật hữu ích nên đề cập ngắn gọn đến các yếu tố sau:
 ### Tình trạng ăn uống
@@ -233,7 +233,7 @@ Các hoạt động không nên được thực hiện chỉ để có hình ả
 Nếu phát hiện bé bỏ ăn, nôn ói, tiêu chảy, ho, ngứa nhiều, có vết trầy hoặc thay đổi hành vi rõ rệt, Pet Hotel nên chủ động liên hệ với ba mẹ thay vì chờ đến khung giờ cập nhật thông thường.
 Sự trung thực và kịp thời quan trọng hơn việc luôn cố gắng tạo cảm giác rằng mọi thứ đều hoàn hảo.
 ## Tiêu chí an toàn khi chụp ảnh và quay video thú cưng
-!/images/pawie/tintuc/bai-36-1.webp
+!/images/pawcare/tintuc/bai-36-1.webp
 Hình ảnh đáng yêu là một kỷ niệm vui, nhưng sức khỏe và cảm xúc của bé phải luôn được ưu tiên. Một quy trình cập nhật an toàn cần bảo đảm các nguyên tắc sau:
 - Không ép bé tạo dáng hoặc tương tác khi bé đang sợ hãi.
 - Không dùng đèn flash quá gần mắt.
@@ -257,7 +257,7 @@ Nếu thấy biểu cảm của bé khác thường, ba mẹ nên hỏi thêm v�
 - Nhân viên có ghi nhận biểu hiện căng thẳng kéo dài không?
 Trao đổi bình tĩnh và dựa trên nhiều dấu hiệu sẽ giúp ba mẹ đánh giá tình trạng của bé chính xác hơn.
 ## Checklist dành cho ba mẹ trước khi gửi bé tại Pet Hotel
-!/images/pawie/tintuc/bai-36-2.webp
+!/images/pawcare/tintuc/bai-36-2.webp
 Để Pet Hotel có thể chăm sóc và cập nhật bé tốt hơn, ba mẹ nên chuẩn bị đầy đủ thông tin trước ngày nhận phòng.
 ### Cung cấp hồ sơ sức khỏe
 Hãy thông báo lịch tiêm phòng, tình trạng tẩy ký sinh trùng, bệnh nền, dị ứng và thuốc đang sử dụng. Nếu bé vừa có biểu hiện bất thường, ba mẹ nên trao đổi trước để cơ sở lưu trú đánh giá khả năng tiếp nhận.
@@ -277,7 +277,7 @@ Một số thú cưng cần thời gian thích nghi nên có thể dè dặt, ă
 ### Camera riêng có thay thế được cập nhật từ nhân viên không?
 Camera giúp ba mẹ quan sát bé, nhưng góc quay không thể cho biết đầy đủ lượng thức ăn, tình trạng đi vệ sinh hoặc những thay đổi nhỏ về sức khỏe. Vì vậy, camera và cập nhật từ nhân viên nên bổ trợ cho nhau.
 ## Kết luận
-!/images/pawie/tintuc/bai-36-3.webp
+!/images/pawcare/tintuc/bai-36-3.webp
 Cập nhật ảnh và video mỗi ngày có thể giúp thú cưng lưu trú tốt hơn khi đây là một phần của quy trình quan sát và chăm sóc có trách nhiệm. Giá trị không nằm ở số lượng hình ảnh, mà ở việc Pet Hotel có hiểu tình trạng của bé, phản hồi trung thực và xử lý kịp thời khi phát hiện dấu hiệu bất thường hay không.
 Ba mẹ hãy ưu tiên cơ sở có quy trình tiếp nhận rõ ràng, không gian phù hợp, nhân viên hiểu hành vi thú cưng và phương thức cập nhật minh bạch. Nếu cần kiểm tra điều kiện lưu trú hoặc được tư vấn cách chăm sóc phù hợp với tính cách của bé, ba mẹ có thể lưu lại bài viết và liên hệ PawCare trước khi đặt lịch.`,
 
@@ -285,7 +285,7 @@ Ba mẹ hãy ưu tiên cơ sở có quy trình tiếp nhận rõ ràng, không g
 Tình trạng chó kén ăn khi đi hotel không hiếm gặp. Bé có thể ăn ít hơn, mất nhiều thời gian mới bắt đầu ăn hoặc từ chối một vài bữa đầu tiên. Nguyên nhân không nhất thiết nằm ở chất lượng thức ăn mà có thể đến từ cảm giác xa nhà, lịch sinh hoạt thay đổi và sự xuất hiện của nhiều mùi hương mới.
 Vậy ba mẹ nên chuẩn bị khẩu phần như thế nào để bé vừa ăn uống ổn định, vừa có trải nghiệm lưu trú thoải mái? Hãy cùng PawCare tìm hiểu trong bài viết dưới đây.
 ## Vì sao chó dễ kén ăn khi đi hotel?
-!/images/pawie/tintuc/bai-37-0.webp
+!/images/pawcare/tintuc/bai-37-0.webp
 Ăn uống là một trong những hành vi dễ bị ảnh hưởng khi chó thay đổi môi trường. Ngay cả một bé vốn ăn khỏe tại nhà cũng có thể ăn chậm hơn trong ngày đầu lưu trú.
 ### Bé chưa quen môi trường mới
 Chó nhận biết môi trường bằng mùi hương, âm thanh và thói quen sinh hoạt. Khi đến Pet Hotel, bé phải tiếp xúc với căn phòng mới, người chăm sóc mới và nhiều tín hiệu chưa quen thuộc.
@@ -300,7 +300,7 @@ Nếu thức ăn tại Pet Hotel có mùi vị, kết cấu hoặc nhiệt độ
 Thời điểm ăn uống của chó thường liên quan đến lịch đi dạo, vui chơi và nghỉ ngơi. Khi lịch trình thay đổi, bé có thể chưa cảm thấy đói vào đúng giờ ăn mới.
 Vì vậy, Pet Hotel cần tìm hiểu nếp sinh hoạt tại nhà và điều chỉnh lịch chăm sóc phù hợp trong phạm vi điều kiện thực tế.
 ## Nên mang thức ăn quen hay đổi sang menu của Pet Hotel?
-!/images/pawie/tintuc/bai-37-1.webp
+!/images/pawcare/tintuc/bai-37-1.webp
 Trong phần lớn trường hợp, mang theo thức ăn quen thuộc là lựa chọn an toàn hơn, đặc biệt với chó kén ăn, có hệ tiêu hóa nhạy cảm hoặc chỉ lưu trú trong thời gian ngắn.
 Mục tiêu trong kỳ lưu trú không phải là giúp bé khám phá càng nhiều món mới càng tốt. Điều quan trọng hơn là giữ cho hoạt động ăn uống, tiêu hóa và tâm lý của bé ổn định.
 ### Khi nào nên mang thức ăn quen?
@@ -366,7 +366,7 @@ PawCare cần liên hệ với ba mẹ nếu bé:
 - Có bệnh nền khiến việc bỏ ăn tiềm ẩn rủi ro.
 Tùy tình trạng, ba mẹ và Pet Hotel có thể thống nhất phương án theo dõi, đưa bé đi kiểm tra hoặc liên hệ bác sĩ thú y. Với chó con, chó lớn tuổi, chó có bệnh nền hoặc thể trạng nhỏ, việc đánh giá sớm càng quan trọng.
 ## Checklist thức ăn dành cho ba mẹ trước khi gửi bé
-!/images/pawie/tintuc/bai-37-2.webp
+!/images/pawcare/tintuc/bai-37-2.webp
 Để hạn chế tình trạng chó bỏ ăn và giúp đội ngũ chăm sóc phục vụ đúng khẩu phần, ba mẹ có thể chuẩn bị theo checklist sau.
 ### Trước ngày nhận phòng
 - Giữ khẩu phần ổn định, không đổi món đột ngột.
@@ -399,7 +399,7 @@ Việc thay đổi cần có sự đồng ý của ba mẹ và phải xem xét l
 ### Chó có cần ăn đúng giờ như ở nhà không?
 Giữ khung giờ gần với thói quen tại nhà thường giúp bé thích nghi tốt hơn. Tuy nhiên, Pet Hotel có thể cần điều chỉnh nhỏ theo lịch chăm sóc chung. Ba mẹ nên thông báo nếu bé có yêu cầu đặc biệt về giờ ăn hoặc dùng thuốc.
 ## Kết luận: Thức ăn quen vẫn là lựa chọn ưu tiên
-!/images/pawie/tintuc/bai-37-3.webp
+!/images/pawcare/tintuc/bai-37-3.webp
 Đối với chó kén ăn khi đi hotel, mang theo thức ăn quen thuộc thường là giải pháp phù hợp nhất. Cách này giúp giảm số thay đổi mà bé phải đối mặt, hạn chế nguy cơ rối loạn tiêu hóa và giúp nhân viên theo dõi lượng ăn chính xác hơn.
 Menu tại Pet Hotel vẫn có thể được sử dụng nếu thành phần phù hợp, bé đã được làm quen và ba mẹ cung cấp đầy đủ thông tin sức khỏe. Dù chọn phương án nào, thức ăn cũng cần được chuẩn bị an toàn, khẩu phần rõ ràng và không thay đổi tùy tiện.
 Ba mẹ hãy lưu lại checklist trên và liên hệ PawCare nếu cần kiểm tra điều kiện bảo quản thức ăn hoặc được tư vấn phương án chăm sóc phù hợp với tính cách của bé trước khi đặt lịch.`,
@@ -411,7 +411,7 @@ Dưới đây là checklist cần thiết để ba mẹ thú cưng chuẩn bị 
 Cuối tuần là thời điểm nhu cầu gửi chó mèo thường tăng. Nếu chờ đến sát ngày mới liên hệ, bạn có thể gặp tình trạng hết loại phòng phù hợp, khó sắp xếp thời gian nhận bé hoặc không còn đủ thời gian chuẩn bị giấy tờ và đồ dùng cần thiết.
 Đặt trước không chỉ nhằm giữ chỗ. Đây còn là khoảng thời gian để cơ sở lưu trú tìm hiểu về tính cách, thói quen ăn uống và nhu cầu chăm sóc của từng bé.
 Một số thú cưng thích nghi nhanh với môi trường mới, trong khi những bé nhạy cảm, lớn tuổi hoặc chưa từng xa chủ có thể cần được trao đổi kỹ hơn. Khi cung cấp thông tin từ sớm, bạn và đơn vị chăm sóc sẽ chủ động hơn trong việc đánh giá lựa chọn lưu trú có phù hợp hay không.
-!/images/pawie/tintuc/bai-38-0.webp
+!/images/pawcare/tintuc/bai-38-0.webp
 ## 1. Xác nhận chỗ trước khi sắp xếp chuyến đi
 Đây là bước quan trọng đầu tiên khi đặt hotel thú cưng cuối tuần. Không nên mặc định rằng cơ sở luôn còn phòng chỉ vì bạn từng sử dụng dịch vụ trước đó.
 ### Liên hệ sớm và cung cấp đủ thông tin
@@ -457,7 +457,7 @@ Không nên mặc định pet hotel có dịch vụ đưa đón hoặc miễn ph
 Nếu có khả năng bạn về trễ, hãy cung cấp trước tên và số điện thoại của người được phép đón thú cưng. Người này cũng cần biết giờ hoạt động, địa chỉ, đồ dùng phải nhận lại và khoản chi phí còn lại nếu có.
 Việc xác nhận người đón giúp hạn chế trường hợp cơ sở không thể bàn giao thú cưng vì thiếu thông tin.
 ## 3. Chuẩn bị đồ dùng trước ngày gửi
-!/images/pawie/tintuc/bai-38-1.webp
+!/images/pawcare/tintuc/bai-38-1.webp
 ## Một chiếc túi được chuẩn bị gọn gàng và có ghi chú rõ ràng sẽ giúp quá trình chăm sóc thuận tiện hơn. Tuy nhiên, trước khi mang theo, bạn nên hỏi pet hotel cho phép hoặc yêu cầu những vật dụng nào.
 ### Thức ăn quen thuộc
 Thay đổi thức ăn đột ngột kết hợp với việc chuyển sang môi trường mới có thể khiến một số bé khó thích nghi. Nếu cơ sở cho phép mang thức ăn riêng, hãy chia sẵn theo từng bữa hoặc từng ngày.
@@ -512,7 +512,7 @@ Không nên mang quá nhiều đồ nếu chưa trao đổi, bởi cơ sở cầ
 ### Có người liên hệ dự phòng
 Người liên hệ dự phòng nên biết thú cưng đang ở đâu, thời gian dự kiến đón và cách liên hệ với pet hotel. Nếu bạn mất kết nối trong lúc di chuyển, người này có thể phối hợp xác nhận gia hạn hoặc đón bé thay.
 ## 6. Những việc nên làm trong ngày bàn giao
-!/images/pawie/tintuc/bai-38-2.webp
+!/images/pawcare/tintuc/bai-38-2.webp
 ## Trước khi rời pet hotel, hãy cùng nhân viên kiểm tra lại:
 - Tình trạng bên ngoài của thú cưng;
 - Số lượng thức ăn và đồ dùng;
@@ -569,7 +569,7 @@ Lớp lông bên ngoài có thể khô trong khi vùng sát da, sau tai, nách, 
 Lông ẩm cũng dễ dính vào nhau, khiến những nút rối nhỏ trở nên chặt hơn. Với chó lông xoăn, để lông khô tự nhiên có thể làm các sợi lông co lại và tạo thành từng cụm, khiến việc chải hoặc cắt tỉa sau đó khó khăn hơn.
 Ngoài ra, chó thường có thói quen lăn trên sàn, sofa hoặc chăn đệm sau khi tắm. Khi lông còn ướt, bụi bẩn và mùi trong môi trường dễ bám lại, khiến bộ lông vừa được làm sạch nhanh chóng mất đi độ tơi và thơm tho.
 ## Lợi ích của sấy tạo kiểu đối với bộ lông
-!/images/pawie/tintuc/bai-43-0.webp
+!/images/pawcare/tintuc/bai-43-0.webp
 ### Giúp lông khô đều từ bên trong
 Lợi ích đầu tiên và quan trọng nhất của sấy tạo kiểu cho chó là làm khô cả phần chân lông thay vì chỉ làm khô bề mặt.
 Groomer thường chia bộ lông thành nhiều lớp nhỏ để luồng gió tiếp cận vùng sát da. Các khu vực dễ giữ ẩm như sau tai, dưới cổ, nách, bụng và bàn chân cần được kiểm tra kỹ trước khi kết thúc.
@@ -590,7 +590,7 @@ Với giống chó lông kép, ba mẹ không nên tự cạo sát chỉ để g
 Cắt tỉa trên bộ lông chưa khô hoặc chưa được kéo thẳng có thể tạo ra đường cắt không đều. Khi lông khô hoàn toàn, Groomer dễ quan sát chiều dài, độ dày và hướng mọc của từng vùng.
 Nhờ đó, kiểu lông sau khi hoàn thiện có thể cân đối hơn với khuôn mặt, vóc dáng và đặc điểm giống của bé. Sấy tạo kiểu vì vậy không phải bước phụ, mà là nền tảng để tạo nên một kiểu cắt đẹp.
 ## Sấy tạo kiểu có lợi gì cho làn da?
-!/images/pawie/tintuc/bai-43-1.webp
+!/images/pawcare/tintuc/bai-43-1.webp
 ### Hạn chế tình trạng giữ ẩm trên da
 Da và chân lông giữ ẩm lâu có thể tạo cảm giác bí và khiến bé liên tục gãi hoặc liếm. Làm khô kỹ giúp hạn chế độ ẩm tồn đọng, đặc biệt tại những khu vực có nhiều lông hoặc ít thông thoáng.
 Tuy vậy, sấy phải được thực hiện ở mức nhiệt phù hợp. Nhiệt quá cao có thể khiến da khô, nóng hoặc kích ứng. Groomer cần thường xuyên kiểm tra nhiệt độ bằng tay và quan sát phản ứng của bé.
@@ -614,7 +614,7 @@ Những bé từng dị ứng hoặc viêm da cần được kiểm tra trước
 Một số bé phản ứng mạnh với âm thanh và luồng gió. Dấu hiệu căng thẳng có thể gồm run, né tránh, thở nhanh, cụp tai hoặc cố rời khỏi bàn Grooming.
 Trong trường hợp này, nhân viên nên cho bé làm quen từ mức gió thấp, giữ khoảng cách phù hợp và chia quá trình thành từng khoảng ngắn. Mục tiêu là làm khô an toàn nhưng không ép bé chịu đựng quá mức.
 ## Quy trình sấy tạo kiểu cho chó tại PawCare
-!/images/pawie/tintuc/bai-43-2.webp
+!/images/pawcare/tintuc/bai-43-2.webp
 Tùy vào gói dịch vụ và tình trạng của bé, quá trình sấy tại PawCare thường được triển khai theo các bước:
 ### Bước 1: Kiểm tra da lông trước khi tắm
 Nhân viên quan sát tình trạng bết rối, vùng da nhạy cảm và phản ứng của bé khi được chạm vào. Nếu phát hiện dấu hiệu bất thường, PawCare sẽ trao đổi với ba mẹ trước.
@@ -652,7 +652,7 @@ Ba mẹ nên cân nhắc đưa bé đến spa chó mèo khi:
 - Đã lâu bé chưa được vệ sinh tai và cắt móng.
 Lịch Grooming phù hợp còn phụ thuộc vào giống, độ dài lông, mức độ vận động và cách chăm sóc tại nhà. Thay vì đợi lông rối hoặc có mùi mới đặt lịch, chăm sóc đều đặn thường giúp bé thoải mái và dễ hợp tác hơn.
 ## Sấy đúng kỹ thuật giúp bé sạch và thoải mái hơn
-!/images/pawie/tintuc/bai-43-3.webp
+!/images/pawcare/tintuc/bai-43-3.webp
 Sấy tạo kiểu cho chó không chỉ giúp bộ lông trông bồng bềnh và đẹp mắt. Khi được thực hiện đúng cách, bước này còn giúp làm khô chân lông, hạn chế bết rối, loại bỏ lông chết và tạo nền lông cân đối trước khi cắt tỉa.
 Tại PawCare, kỹ thuật sấy được điều chỉnh dựa trên cấu trúc lông, tình trạng da và tính cách của từng bé. Bé nhút nhát hoặc sợ tiếng máy sẽ được làm quen từ từ; bé có lông dày sẽ được chia lớp và kiểm tra kỹ để tránh sót vùng còn ẩm.
 PawCare không đặt mục tiêu hoàn thành thật nhanh bằng mọi giá. Một buổi Grooming tốt cần mang lại bộ lông sạch đẹp nhưng đồng thời phải tôn trọng cảm xúc và giới hạn riêng của thú cưng.
@@ -662,7 +662,7 @@ Nếu ba mẹ đang tìm dịch vụ Grooming, chưa biết kiểu lông nào ph
   'news-13': `Bộ lông xoăn bồng là nét đặc trưng của Poodle. Vì vậy, nhiều người bất ngờ khi bé vừa grooming xong rất “tơi”, nhưng vài ngày sau lông đã ép sát cơ thể hoặc trông hơi bết. Lông Poodle bị xẹp không phải lúc nào cũng là dấu hiệu bệnh lý; nhiều trường hợp chỉ liên quan độ ẩm, dầu tự nhiên, ma sát và cách chăm tại nhà.
 Tuy nhiên, nếu lông xẹp đi kèm ngứa, đỏ da, mùi lạ hoặc tổn thương ướt, bạn không nên chỉ cố chải cho phồng. Việc cần làm trước tiên là kiểm tra da và tìm đúng nguyên nhân. Dưới đây là cách phân biệt và chăm sóc an toàn cho bé.
 ## Vì sao lông Poodle bị xẹp sau vài ngày?
-!/images/pawie/tintuc/bai-44-0.webp
+!/images/pawcare/tintuc/bai-44-0.webp
 ## Độ ẩm khiến các sợi lông xoăn kết lại
 Lông Poodle dày và xoăn nên dễ giữ hơi ẩm. Sau khi đi mưa, nằm trên sàn ẩm hoặc được lau chưa khô, các sợi lông có thể tụ thành lọn và ép xuống. Vùng tai, cổ, nách, bụng và chân thường xẹp trước vì kém thoáng hoặc hay cọ xát.
 ## Dầu tự nhiên và bụi bẩn tích tụ trên lông
@@ -672,10 +672,10 @@ Dầu tự nhiên cùng bụi mịn có thể làm lông nặng và kém tơi. N
 ## Kiểu cắt và sản phẩm tạo phồng chỉ duy trì trong thời gian nhất định
 Độ bồng phụ thuộc chiều dài, mật độ lông, hướng sấy và sản phẩm tại spa. Hiệu ứng tạo phồng sẽ giảm dần khi bé sinh hoạt bình thường. Lông xẹp nhẹ nhưng da sạch, không ngứa và không mùi thường là vấn đề thẩm mỹ.
 ## Da bị kích ứng sau grooming
-!/images/pawie/tintuc/bai-44-1.webp
+!/images/pawcare/tintuc/bai-44-1.webp
 Nếu lông xẹp đi cùng đỏ da, liếm hoặc gãi liên tục, có thể da đã kích ứng do tông đơ, ma sát, nước hoa, xịt dưỡng hoặc dầu gội còn sót. Lúc này, chải hay sấy thêm có thể khiến bé khó chịu hơn.
 ## Dấu hiệu nào là bình thường, dấu hiệu nào cần chú ý?
-!/images/pawie/tintuc/bai-44-2.webp
+!/images/pawcare/tintuc/bai-44-2.webp
 Bạn có thể vạch lông và quan sát dưới ánh sáng rõ. Nếu da có màu bình thường, khô, không đóng vảy, bé vẫn ăn ngủ và vận động như thường, tình trạng xẹp lông thường có thể theo dõi tại nhà.
 Hãy tạm dừng chải mạnh và liên hệ bác sĩ thú y nếu có một trong các dấu hiệu sau:
 Bé gãi, cắn, liếm hoặc chà người liên tục; tỏ ra đau khi chạm vào.
@@ -685,7 +685,7 @@ Lông và da có mùi hôi bất thường; tai đỏ, có dịch hoặc bé l�
 Bé mệt, bỏ ăn, nôn, tiêu chảy, sưng mặt hoặc khó thở. Khó thở hay sưng mặt là tình huống cần cấp cứu ngay.
 Không tự dùng kem bôi, thuốc kháng sinh, thuốc chống nấm, tinh dầu hoặc thuốc dị ứng của người khi chưa có chỉ định. Nhiều bệnh da có biểu hiện giống nhau nhưng cần điều trị khác nhau.
 ## Cách làm lông Poodle phồng lại an toàn tại nhà
-!/images/pawie/tintuc/bai-44-3.webp
+!/images/pawcare/tintuc/bai-44-3.webp
 ## 1. Kiểm tra da trước khi chải
 Tách lông thành từng đường nhỏ, kiểm tra sau tai, cổ, nách, bẹn, bụng và kẽ chân. Nếu thấy tổn thương, hãy chụp ảnh để theo dõi và tránh tác động thêm. Chỉ tạo phồng khi da không viêm, đau hoặc rỉ dịch.
 ## 2. Chải từng lớp, không giật rối
@@ -703,7 +703,7 @@ Chải mạnh vùng da đỏ, gỡ rối bằng cách kéo giật hoặc tự c�
 Bôi dầu dừa, tinh dầu, phấn rôm, kem của người hoặc thuốc cũ còn lại từ lần điều trị trước.
 Che kín vùng da ẩm, rỉ dịch. Độ ẩm bị giữ lại có thể khiến tổn thương da nặng hơn.
 ## Khi nào nên đưa Poodle đi grooming chuyên nghiệp?
-!/images/pawie/tintuc/bai-44-4.webp
+!/images/pawcare/tintuc/bai-44-4.webp
 Nếu da bình thường nhưng lông nhanh xẹp, dễ rối hoặc khó chải sát chân lông, grooming chuyên nghiệp có thể giúp điều chỉnh kiểu cắt, kỹ thuật sấy và lịch chăm. Hãy nói rõ tiền sử da nhạy cảm và sản phẩm từng gây phản ứng. Groomer có thể phát hiện bất thường nhưng không thay thế bác sĩ thú y.
 Với bé đang đỏ da, ngứa dữ dội, có vết thương hoặc nghi nhiễm trùng, nên khám thú y trước khi đặt lịch làm đẹp. Sau khi nguyên nhân y khoa được xử lý, groomer mới có thể xây dựng quy trình nhẹ nhàng và an toàn hơn cho lần tiếp theo.
 ## Giữ lông Poodle bồng đẹp bắt đầu từ làn da khỏe
@@ -714,7 +714,7 @@ Bạn có thể lưu bài viết này để kiểm tra nhanh mỗi khi bộ lôn
 Với quy trình đầy đủ, nhân viên có thể kiểm tra tình trạng bên ngoài của bé, làm sạch da lông, chăm sóc những vùng dễ tích tụ bụi bẩn và hoàn thiện bộ lông sau khi sấy. Gói dịch vụ này phù hợp với nhu cầu vệ sinh định kỳ, nhất là khi ba mẹ không có đủ dụng cụ, không thể sấy khô lớp lông bên trong hoặc bé chưa hợp tác khi được chăm sóc tại nhà.
 Vậy tắm vệ sinh 11 bước gồm những gì và bé nhà mình có thật sự cần gói này không?
 ## Tắm vệ sinh 11 bước là gì?
-!/images/pawie/tintuc/bai-45-0.webp
+!/images/pawcare/tintuc/bai-45-0.webp
 Tắm vệ sinh 11 bước là quy trình kết hợp làm sạch da lông với những thao tác chăm sóc cơ bản như kiểm tra lông, chải sơ, vệ sinh tai, cắt móng và làm gọn một số vùng cần thiết.
 Mục tiêu của gói dịch vụ là giúp bé được chăm sóc tương đối toàn diện trong một buổi mà chưa cần tạo kiểu hoặc cắt tỉa toàn thân. So với việc chỉ tắm và sấy, quy trình nhiều bước giúp nhân viên chủ động phát hiện các vấn đề bên ngoài như:
 - Lông rối hoặc tích tụ nhiều lông chết;
@@ -726,7 +726,7 @@ Mục tiêu của gói dịch vụ là giúp bé được chăm sóc tương đ�
 - Bé đau hoặc phản ứng khi chạm vào một khu vực.
 Groomer chỉ quan sát và ghi nhận những dấu hiệu bên ngoài, không thay thế bác sĩ thú y trong việc chẩn đoán hay điều trị bệnh.
 ## Quy trình tắm vệ sinh 11 bước gồm những gì?
-!/images/pawie/tintuc/bai-45-1.webp
+!/images/pawcare/tintuc/bai-45-1.webp
 Quy trình cụ thể có thể được điều chỉnh theo giống, bộ lông, sức khỏe và tính cách của từng bé. Một buổi chăm sóc thường gồm các bước sau.
 ### Bước 1: Tiếp nhận thông tin và kiểm tra ban đầu
 Trước khi bắt đầu, nhân viên cần trao đổi với ba mẹ về độ tuổi, tình trạng sức khỏe, tiền sử da liễu, sản phẩm đang sử dụng và phản ứng của bé trong những lần grooming trước.
@@ -775,7 +775,7 @@ Tắm cơ bản thường tập trung vào ba công đoạn chính: làm sạch,
 Gói tắm vệ sinh phù hợp khi ba mẹ muốn duy trì tình trạng sạch sẽ tổng thể nhưng bé chưa cần cắt tạo kiểu toàn thân. Đây cũng có thể là lựa chọn xen kẽ giữa những lần grooming đầy đủ.
 Tuy nhiên, gói 11 bước không đồng nghĩa tất cả thao tác đều phải được thực hiện giống nhau trên mọi bé. Chẳng hạn, một chú chó lông ngắn sẽ có nhu cầu chải và sấy khác chó lông hai lớp; mèo nhạy cảm cũng cần cách tiếp cận khác chó đã quen grooming.
 ## Ai nên chọn gói tắm vệ sinh 11 bước?
-!/images/pawie/tintuc/bai-45-2.webp
+!/images/pawcare/tintuc/bai-45-2.webp
 ### Thú cưng cần vệ sinh định kỳ
 Ngay cả khi bộ lông chưa quá bẩn, móng, tai ngoài và lông bàn chân vẫn cần được kiểm tra thường xuyên. Gói 11 bước giúp ba mẹ duy trì các hạng mục này trong cùng một lịch hẹn.
 ### Chó mèo có bộ lông dài hoặc dày
@@ -840,7 +840,7 @@ Cần dựa trên tình trạng cụ thể và hướng dẫn của bác sĩ th�
 ### Có nên tắm và cắt móng khi bé đang rất sợ không?
 Không nên ép hoàn thành bằng mọi giá. Có thể chia nhỏ thao tác, cho bé thời gian làm quen hoặc ưu tiên những hạng mục thật sự cần thiết trong buổi đầu.
 ## Chọn quy trình phù hợp với từng bé
-!/images/pawie/tintuc/bai-45-3.webp
+!/images/pawcare/tintuc/bai-45-3.webp
 Gói tắm vệ sinh 11 bước phù hợp với ba mẹ muốn chăm sóc tương đối toàn diện cho thú cưng trong một buổi: từ kiểm tra ban đầu, chải lông, vệ sinh cơ bản đến tắm, sấy và hoàn thiện bộ lông.
 Giá trị của dịch vụ không chỉ nằm ở số lượng bước. Quan trọng hơn là mỗi thao tác được điều chỉnh theo sức khỏe, cấu trúc lông và tính cách của bé. Một quy trình an toàn cần tôn trọng phản ứng của thú cưng, sử dụng sản phẩm phù hợp và không cố thực hiện những hạng mục không cần thiết.
 Ba mẹ có thể đặt lịch hoặc nhắn PawCare để được tư vấn gói chăm sóc dựa trên giống, tình trạng da lông và khả năng hợp tác của bé.`,
@@ -876,7 +876,7 @@ Tắm vệ sinh thường bao gồm các bước của tắm cơ bản và bổ 
 Như vậy, tắm vệ sinh không chỉ hướng đến việc làm sạch bộ lông mà còn hỗ trợ duy trì tình trạng gọn gàng của móng, tai ngoài, bàn chân và các vùng dễ bám bẩn.
 Tuy nhiên, tên gọi và số lượng hạng mục có thể khác giữa các spa. Ba mẹ nên hỏi rõ gói dịch vụ bao gồm những gì trước khi đặt lịch.
 ## So sánh tắm cơ bản và tắm vệ sinh
-!/images/pawie/tintuc/bai-46-0.webp
+!/images/pawcare/tintuc/bai-46-0.webp
 |Tiêu chí|Tắm cơ bản|Tắm vệ sinh|
 |Mục tiêu chính|Làm sạch và sấy khô da lông|Làm sạch kết hợp chăm sóc vệ sinh định kỳ|
 |Tắm và xả|Có|Có|
@@ -916,7 +916,7 @@ Groomer không nên cạo quá sát hoặc thao tác mạnh ở vùng da mỏng 
 Lông ở bụng dưới và quanh vùng vệ sinh có thể bám nước tiểu hoặc chất bẩn, nhất là với thú cưng lông dài. Tỉa gọn hợp lý giúp ba mẹ dễ vệ sinh tại nhà hơn.
 Mức độ tỉa cần dựa trên giống, độ dài lông, tình trạng da và nhu cầu cụ thể của bé.
 ## Khi nào nên chọn tắm cơ bản?
-!/images/pawie/tintuc/bai-46-1.webp
+!/images/pawcare/tintuc/bai-46-1.webp
 Tắm cơ bản thường phù hợp khi:
 - Bé chỉ cần làm sạch da và bộ lông;
 - Móng vừa được cắt tại nhà hoặc trong lần chăm sóc gần nhất;
@@ -928,7 +928,7 @@ Tắm cơ bản thường phù hợp khi:
 - Bé mới làm quen spa và cần một quy trình ngắn hơn.
 Gói cơ bản không có nghĩa là chăm sóc sơ sài. Chất lượng vẫn phụ thuộc vào sản phẩm, kỹ thuật làm sạch, khả năng sấy khô và cách groomer tương tác với bé.
 ## Khi nào nên chọn tắm vệ sinh?
-!/images/pawie/tintuc/bai-46-2.webp
+!/images/pawcare/tintuc/bai-46-2.webp
 Tắm vệ sinh phù hợp hơn khi:
 - Móng của bé đã dài hoặc có cạnh sắc;
 - Tai ngoài có bụi bẩn cần được làm sạch;
@@ -994,7 +994,7 @@ Ba mẹ nên báo trước để groomer kiểm tra. Mảng rối nặng có th�
 ### Gói nào phù hợp với chó lông hai lớp?
 Cả hai gói đều có thể phù hợp. Điều quan trọng là bộ lông được làm ướt đúng cách, xả sạch và sấy khô đến lớp bên trong. Trong mùa thay lông, bé có thể cần thêm bước xử lý lông chết.
 ## Tắm cơ bản hay tắm vệ sinh: lựa chọn theo nhu cầu của bé
-!/images/pawie/tintuc/bai-46-3.webp
+!/images/pawcare/tintuc/bai-46-3.webp
 Khác biệt chính giữa tắm cơ bản và tắm vệ sinh nằm ở phạm vi chăm sóc. Tắm cơ bản tập trung vào làm sạch, sấy khô và hoàn thiện bộ lông. Tắm vệ sinh thường bổ sung cắt móng, vệ sinh tai ngoài cùng việc làm gọn bàn chân và vùng vệ sinh.
 Không có gói nào luôn tốt hơn gói còn lại. Lựa chọn phù hợp nhất là dịch vụ đáp ứng đúng tình trạng hiện tại của bé mà không thực hiện thừa hoặc bỏ sót hạng mục cần thiết.
 Ba mẹ có thể đặt lịch hoặc nhắn PawCare để được kiểm tra tình trạng da lông và tư vấn gói chăm sóc theo giống, kích thước cùng tính cách của bé.`,
@@ -1019,7 +1019,7 @@ Chăm sóc cá nhân hóa là phương pháp đặt đặc điểm riêng của 
 Chẳng hạn, hai bé cùng sử dụng dịch vụ tắm vệ sinh nhưng có thể cần hai cách tiếp cận khác nhau. Một bé quen tắm, hợp tác tốt có thể thoải mái với quy trình thông thường. Trong khi đó, một bé từng sợ tiếng máy sấy sẽ cần được làm quen từ từ, điều chỉnh cường độ và có thêm thời gian nghỉ giữa các bước.
 Tương tự, khi lưu trú tại khách sạn thú cưng, có bé thích vui chơi và tương tác liên tục. Có bé lại dễ căng thẳng khi gặp nhiều bạn mới, cần không gian yên tĩnh và lịch làm quen chậm hơn. Chăm sóc cá nhân hóa không có nghĩa là nuông chiều mọi hành vi của bé, mà là lựa chọn phương pháp phù hợp để bé cảm thấy an toàn, hợp tác và được chăm sóc hiệu quả.
 ## Bước đầu tiên: Lắng nghe thông tin từ Ba Mẹ
-!/images/pawie/tintuc/bai-42-0.webp
+!/images/pawcare/tintuc/bai-42-0.webp
 Ba Mẹ là người hiểu rõ thú cưng nhất. Vì thế, trước khi bắt đầu dịch vụ, PawCare luôn khuyến khích khách hàng chia sẻ đầy đủ những thông tin liên quan đến bé.
 Những thông tin quan trọng có thể bao gồm:
 - Bé có sợ người lạ, tiếng động lớn, máy sấy hoặc nước hay không.
@@ -1031,13 +1031,13 @@ Những thông tin quan trọng có thể bao gồm:
 Đôi khi, một chi tiết tưởng như rất nhỏ lại tạo ra khác biệt lớn. Ví dụ, việc biết bé không thích được bế đột ngột sẽ giúp nhân viên tiếp cận chậm hơn và tránh khiến bé giật mình. Nếu bé chỉ chịu ăn khi trộn thức ăn theo cách quen thuộc, PawCare có thể lưu ý điều này trong thời gian lưu trú.
 Càng hiểu rõ bé trước khi phục vụ, đội ngũ càng có thể hạn chế những tình huống khiến bé lo lắng.
 ## Quan sát để hiểu điều bé chưa thể “nói”
-!/images/pawie/tintuc/bai-42-1.webp
+!/images/pawcare/tintuc/bai-42-1.webp
 Thông tin từ Ba Mẹ là nền tảng, nhưng quá trình quan sát trực tiếp cũng quan trọng không kém. Thú cưng không thể diễn đạt cảm xúc bằng lời, tuy nhiên ngôn ngữ cơ thể của các bé thường thể hiện rất rõ mức độ thoải mái hoặc căng thẳng.
 Một bé liên tục né tránh, cụp tai, thu người hoặc liếm mép có thể đang lo lắng dù không sủa hay phản ứng mạnh. Ngược lại, bé chủ động đánh hơi, giữ cơ thể thả lỏng và tương tác tự nhiên thường đã bắt đầu cảm thấy an toàn.
 Trong một ca chăm sóc thú cưng cá nhân hóa, nhân viên không chỉ hoàn thành các bước kỹ thuật. Đội ngũ còn quan sát phản ứng của bé trong từng giai đoạn để biết khi nào có thể tiếp tục, khi nào nên chậm lại và khi nào cần thay đổi cách thao tác.
 Việc quan sát được duy trì xuyên suốt từ lúc bé đến PawCare cho đến khi hoàn thành dịch vụ. Điều này đặc biệt quan trọng với những bé lần đầu đi grooming, lần đầu gửi hotel hoặc từng có trải nghiệm không thoải mái ở môi trường lạ.
 ## Điều chỉnh thao tác theo tính cách và thể trạng
-!/images/pawie/tintuc/bai-42-2.webp
+!/images/pawcare/tintuc/bai-42-2.webp
 Một quy trình tiêu chuẩn giúp bảo đảm chất lượng dịch vụ, nhưng cách thực hiện cần linh hoạt theo từng bé. Tại PawCare, việc điều chỉnh có thể nằm ở tốc độ thao tác, cách giữ bé, thời gian nghỉ, mức độ tương tác hoặc thứ tự xử lý phù hợp.
 Với những bé nhút nhát, nhân viên có thể dành thêm thời gian để bé làm quen với mùi, không gian và dụng cụ trước khi bắt đầu. Các thao tác được thực hiện chậm, nhẹ và có khoảng nghỉ nếu bé thể hiện dấu hiệu căng thẳng.
 Với những bé năng động, dễ mất tập trung, quy trình có thể được chia thành các bước ngắn hơn. Nhân viên chủ động chuyển hướng sự chú ý, khen ngợi đúng lúc và tránh giữ bé trong một tư thế quá lâu.
@@ -1049,7 +1049,7 @@ Trong dịch vụ hotel, mỗi bé có thể mang theo thức ăn quen thuộc v
 Ở daycare, đội ngũ cũng không xem mọi bé đều có cùng nhu cầu vận động. Bé năng động cần hoạt động để giải phóng năng lượng, trong khi bé nhút nhát có thể cần thời gian quan sát trước khi tham gia. Việc phân bổ thời gian chơi, nghỉ và tương tác được điều chỉnh nhằm tạo nên một ngày thoải mái thay vì khiến bé bị quá tải.
 Đây là điểm khác biệt của một dịch vụ thú cưng tận tâm: sự tận tâm không chỉ nằm ở lời nói mà được thể hiện qua cách nhân viên ghi nhớ và phản hồi trước những nhu cầu riêng của mỗi bé.
 ## Ghi chú, cập nhật và duy trì sự nhất quán
-!/images/pawie/tintuc/bai-42-3.webp
+!/images/pawcare/tintuc/bai-42-3.webp
 Một trải nghiệm cá nhân hóa sẽ hiệu quả hơn khi thông tin được ghi nhận rõ ràng. Sau mỗi lần chăm sóc, những phản ứng đáng chú ý của bé có thể trở thành dữ liệu hữu ích cho các lần tiếp theo.
 Chẳng hạn, nếu bé đã dần quen với máy sấy ở mức nhẹ, lần sau nhân viên có thể tiếp tục từ ngưỡng bé cảm thấy an toàn. Nếu bé ăn tốt hơn khi được nghỉ trong không gian yên tĩnh, thông tin này sẽ giúp việc chăm sóc trong những lần lưu trú sau thuận lợi hơn.
 Trong quá trình sử dụng dịch vụ dài ngày, PawCare cập nhật tình trạng ăn uống, sinh hoạt, vui chơi và biểu hiện của bé qua hình ảnh hoặc video. Việc cập nhật không chỉ giúp Ba Mẹ bớt lo mà còn tạo cơ hội để hai bên điều chỉnh kịp thời nếu thói quen của bé thay đổi.
@@ -1071,7 +1071,7 @@ Nếu Ba Mẹ đang tìm kiếm dịch vụ thú cưng tận tâm, hãy liên h�
   'news-18': `Lần đầu gửi chó đi khách sạn, nhiều ba mẹ thấp thỏm vì không biết con có ăn đủ, ngủ ngon hay hòa nhập được không. Camera phòng pet hotel giúp bạn nhìn thấy một phần sinh hoạt của bé thay vì chỉ chờ ảnh hoặc tin nhắn.
 Tuy nhiên, camera chỉ thực sự có giá trị khi được đặt đúng vị trí, hình ảnh đủ rõ và luôn đi cùng đội ngũ chăm sóc có quy trình. Một góc quay đẹp không thể thay thế việc theo dõi hành vi, vệ sinh, dinh dưỡng hay xử lý tình huống. Vì vậy, trước khi đặt phòng, hãy hiểu camera có thể cho bạn biết gì — và điều gì cần hỏi thêm.
 ## Camera phòng pet hotel giúp quan sát những gì?
-!/images/pawie/tintuc/bai-35-0.webp
+!/images/pawcare/tintuc/bai-35-0.webp
 ## Nhịp sinh hoạt cơ bản của bé
 Qua camera, ba mẹ có thể quan sát bé đang nghỉ, đi lại, chơi hoặc tương tác với nhân viên. Hình ảnh giúp bạn biết con đã dần làm quen hay vẫn nép ở một góc. Việc bình tĩnh khám phá, nằm nghỉ và phản ứng tự nhiên với người chăm là tín hiệu đáng mừng.
 ## Mức độ thoải mái khi ở môi trường lạ
@@ -1084,7 +1084,7 @@ Hình ảnh phần nào phản ánh nền phòng có khô sạch, lối đi thô
 Camera không nhìn được mọi góc, không thay thế kiểm tra sức khỏe và có thể gián đoạn do kết nối. Hình ảnh cũng không xác nhận chính xác bé đã ăn bao nhiêu, đi vệ sinh thế nào, uống thuốc đúng giờ hay có biểu hiện nhỏ. Những dữ liệu này cần nhân viên ghi nhận.
 Vì quyền riêng tư và an toàn hệ thống, pet hotel có thể giới hạn khu vực, tài khoản hoặc khung giờ xem. Chính sách rõ về quyền truy cập, lưu hình ảnh và hỗ trợ khi mất kết nối là dấu hiệu chuyên nghiệp — camera không nhất thiết phải mở mọi lúc, ở mọi nơi.
 ## 5 tiêu chí của hệ thống camera pet hotel an toàn
-!/images/pawie/tintuc/bai-35-1.webp
+!/images/pawcare/tintuc/bai-35-1.webp
 Góc quay hữu ích: bao quát khu sinh hoạt nhưng không tạo điểm mù lớn; vị trí lắp đặt nằm ngoài tầm cắn, kéo hoặc va chạm của thú cưng.
 Hình ảnh đủ rõ: ánh sáng ổn định, có thể nhận diện bé và hoạt động đang diễn ra; chế độ ban đêm không chiếu sáng gây khó ngủ.
 Quyền truy cập riêng: mỗi khách được hướng dẫn đăng nhập phù hợp, không chia sẻ đường dẫn công khai và có hỗ trợ khi gặp lỗi.
@@ -1095,7 +1095,7 @@ Tại PawCare, camera phòng pet hotel là một phần của trải nghiệm mi
 Trong thời gian lưu trú, quy trình chăm sóc phù hợp nên bao gồm kiểm tra tình trạng chung, chuẩn bị khẩu phần theo hướng dẫn, thay nước, vệ sinh khu vực, bố trí vận động và thời gian nghỉ. Các bé cần được phân nhóm theo kích thước, mức năng lượng và hành vi; trường hợp nhạy cảm nên có phương án chăm riêng. Khi phát hiện bỏ ăn, tiêu hóa bất thường, căng thẳng kéo dài hoặc dấu hiệu sức khỏe đáng lo, nhân viên cần liên hệ ba mẹ theo thông tin đã đăng ký.
 Camera giúp ba mẹ đồng hành từ xa, còn cập nhật chủ động giải thích bối cảnh hình ảnh chưa thể hiện. Hãy hỏi PawCare về phạm vi camera, thời gian truy cập, tần suất cập nhật và cách liên hệ ca trực.
 ## Checklist trước khi gửi chó đi khách sạn
-!/images/pawie/tintuc/bai-35-2.webp
+!/images/pawcare/tintuc/bai-35-2.webp
 - Tham quan hoặc yêu cầu xem rõ khu ngủ, khu chơi, nơi chuẩn bị thức ăn và cách phân khu thú cưng.
 - Hỏi yêu cầu vaccine, phòng ký sinh trùng, hồ sơ sức khỏe và quy trình tiếp nhận bé có bệnh nền hoặc cần uống thuốc.
 - Cung cấp khẩu phần, giờ ăn, thói quen đi vệ sinh, hành vi dễ kích hoạt căng thẳng và số điện thoại liên hệ khẩn cấp.
@@ -1104,7 +1104,7 @@ Camera giúp ba mẹ đồng hành từ xa, còn cập nhật chủ động gi�
 - Cho bé làm quen bằng buổi ngắn hoặc một ngày daycare trước kỳ lưu trú dài, đặc biệt nếu con nhạy cảm khi xa nhà.
 - Thống nhất trước phương án xử lý y tế, cơ sở thú y phối hợp và người được quyền quyết định khi không liên lạc được với bạn.
 ## Chọn pet hotel bằng cả hình ảnh và quy trình
-!/images/pawie/tintuc/bai-35-3.webp
+!/images/pawcare/tintuc/bai-35-3.webp
 Camera phòng pet hotel mang lại sự an tâm vì ba mẹ có thể nhìn thấy nhịp sinh hoạt, mức độ thoải mái, hoạt động vui chơi và phần nào điều kiện khu lưu trú. Nhưng một nơi đáng tin cậy cần nhiều hơn camera: nhân sự được hướng dẫn, môi trường phù hợp, theo dõi hành vi, hồ sơ chăm sóc và quy trình khẩn cấp rõ ràng. RSPCA cũng khuyến nghị cơ sở lưu trú phải có môi trường an toàn, đủ không gian, theo dõi hành vi và lưu hồ sơ trong thời gian bé ở lại.
 Nếu bạn đang chuẩn bị gửi bé đi công tác, du lịch hoặc cần lưu trú ngắn ngày, hãy đặt lịch hoặc nhắn PawCare để được tư vấn theo tính cách và lịch sinh hoạt của con. Trao đổi càng kỹ trước khi nhận phòng, trải nghiệm của bé và sự an tâm của ba mẹ càng trọn vẹn.`,
 
@@ -1130,7 +1130,7 @@ Một phòng riêng cho mèo phù hợp nên có:
 - Camera hoặc phương án theo dõi phù hợp.
 Phòng riêng không có nghĩa bé bị nhốt một mình trong thời gian dài. Chất lượng của mô hình này phụ thuộc vào lịch chăm sóc, mức độ quan sát và cách nhân viên tương tác với từng bé.
 ## Khi nào nên ưu tiên phòng riêng?
-!/images/pawie/tintuc/bai-34-0.webp
+!/images/pawcare/tintuc/bai-34-0.webp
 Phòng riêng thường là lựa chọn phù hợp với mèo lần đầu đi hotel, mèo nhút nhát hoặc những bé cần duy trì thói quen ổn định.
 Ba Mẹ nên ưu tiên mô hình này nếu bé:
 - Dễ căng thẳng khi gặp người hoặc thú cưng lạ.
@@ -1144,7 +1144,7 @@ Ba Mẹ nên ưu tiên mô hình này nếu bé:
 - Cần theo dõi lượng ăn, nước uống và chất thải sát hơn.
 Với những trường hợp này, phòng riêng giúp nhân viên dễ nhận biết bé đã ăn bao nhiêu, có uống nước hay không và tần suất đi vệ sinh như thế nào. Những thay đổi nhỏ cũng được phát hiện sớm hơn so với khi nhiều mèo sử dụng chung một khu vực.
 ## Khi nào khu sinh hoạt chung có thể phù hợp?
-!/images/pawie/tintuc/bai-34-1.webp
+!/images/pawcare/tintuc/bai-34-1.webp
 Khu sinh hoạt chung không phải lúc nào cũng không tốt. Nếu được quản lý đúng cách, đây có thể là nơi vận động và khám phá dành cho những bé mèo tự tin.
 Mô hình này có thể phù hợp khi bé đã quen với không gian, khỏe mạnh, hòa đồng và không có phản ứng căng thẳng. Tuy nhiên, việc cho mèo vào khu chung cần có sự giám sát, giới thiệu từ từ và không ép bé tham gia.
 Một cơ sở chuyên nghiệp nên có khu vực nghỉ riêng để mèo quay về khi muốn yên tĩnh. Bé không nên bị đặt trong không gian chung liên tục chỉ vì được đánh giá là “thân thiện”.
@@ -1162,7 +1162,7 @@ Tại PawCare, mèo có không gian lưu trú riêng, đồng thời được nh
 |Phù hợp lưu trú dài ngày|Có, nếu đủ hoạt động|Tùy tính cách của bé|
 Không có một lựa chọn duy nhất phù hợp với mọi chú mèo. Tuy nhiên, với phần lớn mèo lần đầu đi hotel hoặc chưa rõ khả năng hòa đồng, phòng riêng thường là phương án thận trọng và dễ kiểm soát hơn.
 ## Những tiêu chí cần kiểm tra khi chọn khách sạn mèo
-!/images/pawie/tintuc/bai-34-2.webp
+!/images/pawcare/tintuc/bai-34-2.webp
 ### Không gian dành riêng cho mèo
 Ba Mẹ nên hỏi khu vực mèo có tách biệt với khu vực chó hay không. Tiếng sủa, mùi hương và hoạt động của chó có thể khiến một số mèo căng thẳng.
 Không gian của mèo cần yên tĩnh, thông thoáng và có nơi trú ẩn. Nếu cơ sở sử dụng phòng kính hoặc phòng có cửa trong suốt, bên trong vẫn nên có khu vực để bé tránh tầm nhìn khi muốn nghỉ.
@@ -1178,7 +1178,7 @@ Mèo có thể hoạt động nhiều hơn vào buổi tối. Vì vậy, việc 
 Một dịch vụ tốt cần ghi nhận giờ ăn, loại thức ăn, cát vệ sinh, thuốc, dị ứng và tính cách của mèo trước khi nhận phòng.
 Ba Mẹ nên được phép mang theo thức ăn, chăn, nệm hoặc đồ chơi quen thuộc nếu những vật dụng đó an toàn. Việc duy trì một phần thói quen tại nhà có thể giúp bé bớt áp lực trong môi trường mới.
 ## PawCare có gì phù hợp với mèo?
-!/images/pawie/tintuc/bai-34-3.webp
+!/images/pawcare/tintuc/bai-34-3.webp
 Tại PawCare, mèo được bố trí khu vực riêng, ấm áp và yên tĩnh. Mỗi phòng có camera để Ba Mẹ có thể theo dõi từ xa, đồng thời đội ngũ vẫn quan sát và cập nhật tình hình của bé mỗi ngày.
 Những thông tin về thức ăn, giờ ăn, cát vệ sinh, thuốc, dị ứng và thói quen đặc biệt được tiếp nhận trước kỳ lưu trú. Nếu bé cần ăn theo khẩu phần tại nhà, PawCare có thể hỗ trợ thực hiện dựa trên hướng dẫn của gia đình. Thức ăn cần giữ lạnh hoặc làm ấm cũng được hỗ trợ bảo quản phù hợp.
 Các bé được theo dõi về:
@@ -1225,7 +1225,7 @@ Khi bạn ra khỏi nhà, bé có thể nhìn theo hoặc hơi hụt hẫng tron
 Bạn có thể thực hiện một bài quan sát đơn giản tại nhà. Hãy chuẩn bị một món đồ chơi chứa thức ăn hoặc đồ gặm an toàn, sau đó di chuyển sang phòng khác trong thời gian ngắn. Nếu bé vẫn có thể tập trung vào món đồ chơi, nằm nghỉ hoặc bình tĩnh chờ đợi, khả năng cao đây chỉ là sự yêu mến và thói quen theo chủ bình thường.
 Điều quan trọng không nằm ở số lần chó đi theo bạn mà ở trạng thái cảm xúc của bé khi không thể đi theo. Một bé cún muốn ở gần bạn khác với một bé cảm thấy mình không an toàn nếu không nhìn thấy bạn.
 ## 7 dấu hiệu chó có thể đang phụ thuộc quá mức vào chủ
-!/images/pawie/tintuc/bai-27-0.webp
+!/images/pawcare/tintuc/bai-27-0.webp
 Lo âu chia cách ở chó thường không được xác định chỉ dựa trên một hành vi riêng lẻ. Bạn cần quan sát tổng thể, đặc biệt là những biểu hiện xuất hiện trước hoặc sau khi chủ rời nhà.
 ### 1. Không thể thư giãn nếu không nhìn thấy chủ
 Bé lập tức đứng dậy khi bạn di chuyển, liên tục quan sát và luôn cố giữ khoảng cách thật gần. Nếu cửa phòng đóng lại, bé có thể cào cửa, rên hoặc đi lại không ngừng.
@@ -1243,7 +1243,7 @@ Một chú chó bình tĩnh thường vẫn có thể ăn bánh thưởng hoặc
 Vui mừng khi chủ về là phản ứng tự nhiên. Tuy nhiên, nếu bé nhảy liên tục, thở gấp, rên khóc và không thể ổn định trong thời gian dài, điều này có thể đi cùng với các biểu hiện phụ thuộc khác.
 Bạn có thể đặt camera để quan sát phản ứng của bé trong 20–30 phút đầu sau khi rời nhà. Video sẽ giúp xác định thời điểm hành vi bắt đầu, kéo dài bao lâu và có dấu hiệu bất thường nào xuất hiện.
 ## Nguyên nhân khiến chó lo âu chia cách
-!/images/pawie/tintuc/bai-27-1.webp
+!/images/pawcare/tintuc/bai-27-1.webp
 Lo âu chia cách có thể xuất hiện sau một thay đổi lớn trong lịch sinh hoạt. Chẳng hạn, trước đây chủ thường xuyên ở nhà nhưng đột ngột quay lại văn phòng; gia đình chuyển nhà; một thành viên rời đi; hoặc bé vừa trải qua thời gian lưu trú, điều trị hay thay đổi người chăm sóc.
 Những chú chó từng bị bỏ rơi, đổi chủ nhiều lần hoặc thiếu trải nghiệm ở một mình khi còn nhỏ cũng có nguy cơ bất an cao hơn. Ngoài ra, việc chủ luôn phản hồi ngay lập tức mỗi khi chó đòi chú ý có thể vô tình làm bé chưa học được kỹ năng tự thư giãn.
 Trong một số trường hợp, các biểu hiện tưởng như do tâm lý lại liên quan đến đau, suy giảm nhận thức ở chó lớn tuổi, bệnh đường tiết niệu hoặc vấn đề sức khỏe khác. Vì vậy, không nên vội kết luận hay trách phạt bé khi chưa xác định nguyên nhân.
@@ -1261,9 +1261,9 @@ Với lo âu mức độ nặng, quá trình tập cần được cá nhân hóa
 Một buổi daycare phù hợp có thể tạo cơ hội để chó làm quen với môi trường mới, tương tác với nhân viên chăm sóc và học cách tận hưởng hoạt động mà không cần chủ luôn ở bên. Đây cũng là giải pháp hữu ích cho những ngày bạn bận rộn, giúp bé được vận động, giao tiếp và hạn chế buồn chán khi ở nhà một mình.
 Tuy nhiên, daycare không thay thế hoàn toàn việc tập tính độc lập tại nhà. Với chó nhút nhát hoặc chưa từng xa chủ, nên bắt đầu bằng buổi làm quen ngắn, quan sát phản ứng và tăng thời gian từ từ.
 Tại PawCare, dịch vụ daycare cho chó được triển khai trong không gian có nhân viên theo dõi, khu vực vui chơi và cập nhật hình ảnh hoặc video để ba mẹ yên tâm. Bé có thể làm quen với người chăm sóc, khám phá môi trường mới và từng bước xây dựng sự tự tin. Trước khi đăng ký, ba mẹ có thể trao đổi về tính cách, sức khỏe, thói quen và mức độ hòa đồng của bé để PawCare sắp xếp trải nghiệm phù hợp hơn.
-!/images/pawie/tintuc/bai-27-2.webp
+!/images/pawcare/tintuc/bai-27-2.webp
 ## Giúp bé yêu bạn nhưng vẫn tự tin khi ở một mình
-!/images/pawie/tintuc/bai-27-3.webp
+!/images/pawcare/tintuc/bai-27-3.webp
 Chó đi theo chủ khắp nhà không nhất thiết là dấu hiệu bất thường. Với nhiều bé, đó đơn giản là cách thể hiện sự yêu mến, tò mò và mong muốn đồng hành. Điều cần quan sát là liệu bé có thể bình tĩnh, ăn uống, vui chơi và nghỉ ngơi khi không có chủ bên cạnh hay không.
 Nếu nhận thấy dấu hiệu phụ thuộc quá mức, hãy bắt đầu từ những bài tập nhỏ, duy trì lịch sinh hoạt ổn định và tạo thêm hoạt động tích cực cho bé. Ba mẹ có thể đăng ký một buổi daycare làm quen ngắn tại PawCare, giúp bé trải nghiệm thời gian xa chủ theo hướng nhẹ nhàng và tích cực.`,
 
@@ -1272,7 +1272,7 @@ Chó và mèo không thể nói với chúng ta rằng chúng đang căng thẳn
 Theo các chuyên gia chăm sóc thú cưng, stress kéo dài có thể làm giảm sức đề kháng, gây rối loạn tiêu hóa, rụng lông nhiều hơn và thậm chí dẫn đến các bệnh về da hoặc thay đổi hành vi nghiêm trọng.
 Nếu bạn đang nuôi chó hoặc mèo, hãy dành vài phút để kiểm tra xem bé cưng có đang gặp phải những dấu hiệu dưới đây hay không.
 ## Vì sao chó mèo bị stress?
-!/images/pawie/tintuc/bai-25-1.webp
+!/images/pawcare/tintuc/bai-25-1.webp
 Khác với suy nghĩ của nhiều người, chó mèo rất nhạy cảm với môi trường xung quanh. Chỉ một thay đổi nhỏ trong cuộc sống cũng có thể khiến các bé lo lắng.
 Một số nguyên nhân phổ biến gồm:
 - Chuyển nhà hoặc thay đổi môi trường sống.
@@ -1284,17 +1284,17 @@ Một số nguyên nhân phổ biến gồm:
 - Đau hoặc mắc bệnh nhưng chưa được phát hiện.
 Hiểu được nguyên nhân sẽ giúp ba mẹ tìm ra giải pháp phù hợp thay vì chỉ xử lý phần biểu hiện.
 ## Dấu hiệu 1: Ăn ít hoặc bỏ ăn
-!/images/pawie/tintuc/bai-25-2.webp
+!/images/pawcare/tintuc/bai-25-2.webp
 Một trong những biểu hiện đầu tiên của stress là thay đổi khẩu vị.
 Nếu chú chó vốn rất háu ăn bỗng dưng ăn chậm, bỏ bữa hoặc mèo chỉ ngửi thức ăn rồi bỏ đi, rất có thể tâm lý của bé đang không ổn định.
 Tuy nhiên, bỏ ăn cũng có thể là dấu hiệu của bệnh lý. Nếu tình trạng kéo dài trên 24 giờ hoặc đi kèm nôn ói, tiêu chảy, sốt hay mệt mỏi, bạn nên đưa thú cưng đi kiểm tra càng sớm càng tốt.
 ## Dấu hiệu 2: Ngủ nhiều bất thường hoặc mất ngủ
-!/images/pawie/tintuc/bai-25-3.webp
+!/images/pawcare/tintuc/bai-25-3.webp
 Giấc ngủ phản ánh khá rõ trạng thái tinh thần của chó mèo.
 Một số bé ngủ gần như cả ngày, ít muốn chơi đùa hay tương tác. Ngược lại, có những bé liên tục đi lại, thức giấc giữa đêm hoặc không tìm được vị trí nằm yên.
 Stress kéo dài khiến cơ thể luôn trong trạng thái cảnh giác, làm chất lượng giấc ngủ giảm đáng kể.
 ## Dấu hiệu 3: Liếm chân hoặc gãi liên tục
-!/images/pawie/tintuc/bai-25-4.webp
+!/images/pawcare/tintuc/bai-25-4.webp
 Nhiều người nghĩ rằng chó mèo liếm chân nhiều là do dị ứng hoặc nấm da.
 Trên thực tế, hành vi này cũng có thể là cách các bé tự xoa dịu cảm xúc khi lo lắng.
 Nếu thú cưng thường xuyên:
@@ -1313,7 +1313,7 @@ Một bé vốn thân thiện nhưng bỗng nhiên:
 đều có thể đang cảm thấy bất an.
 Việc ép các bé ra ngoài hoặc cố gắng chơi cùng ngay lúc này đôi khi khiến tình trạng trở nên nghiêm trọng hơn.
 ## Dấu hiệu 5: Sủa nhiều, kêu nhiều hoặc phá đồ
-!/images/pawie/tintuc/bai-25-5.webp
+!/images/pawcare/tintuc/bai-25-5.webp
 Stress không phải lúc nào cũng khiến thú cưng trở nên im lặng.
 Nhiều chú chó sẽ:
 - Sủa liên tục.
@@ -1366,7 +1366,7 @@ Massage nhẹ nhàng, chải lông, làm sạch tai, cắt móng và tắm bằn
 Đối với những gia đình phải đi công tác hoặc du lịch, lựa chọn một pet hotel uy tín cũng giúp hạn chế cảm giác cô đơn ở thú cưng. Thay vì ở nhà một mình, các bé sẽ được chăm sóc, vui chơi, ăn uống đúng giờ và có người theo dõi tình trạng hằng ngày.
 Điều quan trọng là lựa chọn cơ sở có không gian sạch sẽ, nhân viên yêu động vật và quy trình chăm sóc rõ ràng để các bé nhanh chóng thích nghi.
 ## Chăm sóc thú cưng toàn diện tại PawCare
-!/images/pawie/tintuc/bai-25-6.webp
+!/images/pawcare/tintuc/bai-25-6.webp
 Nếu bạn đang tìm một địa chỉ pet shop hoặc spa chó mèo đáng tin cậy, PawCare mang đến môi trường chăm sóc thân thiện giúp các bé luôn cảm thấy an toàn.
 Các dịch vụ nổi bật tại PawCare gồm:
 - Grooming với quy trình chăm sóc nhẹ nhàng, phù hợp từng giống chó mèo.
@@ -1382,7 +1382,7 @@ Quan sát kỹ những thay đổi nhỏ trong hành vi, kết hợp chế độ
 
   'news-22': `Việc tắm cho chó mèo không phải càng thường xuyên càng tốt. Tắm quá nhiều có thể làm mất lớp dầu tự nhiên trên da, trong khi tắm quá ít lại khiến vi khuẩn, bụi bẩn tích tụ gây mùi hôi và các bệnh về da. Trong bài viết này, PawCare sẽ giúp bạn hiểu rõ bao lâu nên tắm chó mèo một lần, những dấu hiệu nhận biết khi thú cưng cần được vệ sinh và cách lựa chọn dịch vụ spa thú cưng an toàn, phù hợp.
 ## Có nên tắm chó mèo mỗi tuần? Bao lâu là hợp lý?
-!/images/pawie/tintuc/bai-24-0.webp
+!/images/pawcare/tintuc/bai-24-0.webp
 Đây là một trong những câu hỏi mà PawCare nhận được nhiều nhất từ các ba mẹ thú cưng, đặc biệt là những người mới nuôi chó hoặc mèo.
 Nhiều người nghĩ rằng tắm càng nhiều thì thú cưng càng sạch. Tuy nhiên, sự thật lại hoàn toàn ngược lại. Việc tắm chó mèo quá thường xuyên có thể gây khô da, rụng lông, ngứa, thậm chí làm tăng nguy cơ mắc các bệnh về da.
 Vậy bao lâu nên tắm chó mèo một lần mới là hợp lý? Có nên tắm mỗi tuần không? Câu trả lời sẽ phụ thuộc vào nhiều yếu tố như giống loài, môi trường sống, độ tuổi và tình trạng sức khỏe của từng bé.
@@ -1468,7 +1468,7 @@ Nếu thú cưng có:
 ## 4. Độ tuổi
 Chó mèo con hoặc thú cưng lớn tuổi thường có sức đề kháng yếu hơn nên không nên tắm quá nhiều.
 ## Dấu hiệu cho thấy thú cưng cần được tắm
-!/images/pawie/tintuc/bai-24-1.webp
+!/images/pawcare/tintuc/bai-24-1.webp
 Không nhất thiết phải đợi đúng lịch.
 Nếu xuất hiện các dấu hiệu sau thì đã đến lúc vệ sinh:
 - Có mùi hôi.
@@ -1498,7 +1498,7 @@ Nhiệt độ phù hợp khoảng 35–38°C.
 ## Tắm quá lâu
 Thời gian tắm lý tưởng khoảng 15–30 phút, bao gồm cả sấy khô.
 ## Lợi ích khi đưa thú cưng đến spa grooming chuyên nghiệp
-!/images/pawie/tintuc/bai-24-2.webp
+!/images/pawcare/tintuc/bai-24-2.webp
 Không chỉ đơn thuần là tắm, tại spa thú cưng chuyên nghiệp, các bé còn được chăm sóc toàn diện.
 Một quy trình grooming thường bao gồm:
 - Chải gỡ rối trước khi tắm.
@@ -1531,7 +1531,7 @@ Nếu bạn cần tư vấn lịch tắm phù hợp cho từng giống chó, mè
 Vậy chó mèo có cần cạo vôi răng định kỳ không? Câu trả lời là có. Cạo vôi răng không chỉ giúp hơi thở thơm mát hơn mà còn góp phần phòng ngừa nhiều bệnh lý nguy hiểm ảnh hưởng đến sức khỏe tổng thể của thú cưng.
 Nếu bạn đang có ý định đưa bé đi kiểm tra răng miệng thì đây cũng là thời điểm phù hợp. Trong tháng 7, PawCare đang triển khai chương trình tặng 100% dịch vụ cạo vôi răng cho khách hàng mới khi sử dụng bất kỳ dịch vụ Grooming hoặc Hotel, giúp ba mẹ dễ dàng chăm sóc sức khỏe răng miệng cho các bé với chi phí tiết kiệm hơn.
 ## Vôi răng ở chó mèo là gì?
-!/images/pawie/tintuc/bai-26-0.webp
+!/images/pawcare/tintuc/bai-26-0.webp
 Sau mỗi bữa ăn, thức ăn thừa kết hợp với vi khuẩn trong khoang miệng sẽ tạo thành một lớp mảng bám trên bề mặt răng. Nếu không được làm sạch thường xuyên, các khoáng chất trong nước bọt sẽ khiến lớp mảng bám này cứng lại và hình thành vôi răng.
 Ban đầu, vôi răng chỉ có màu vàng nhạt quanh chân răng. Tuy nhiên, theo thời gian, lớp vôi sẽ dày lên, chuyển sang màu nâu hoặc đen và bám rất chắc vào răng. Đây là môi trường lý tưởng để vi khuẩn sinh sôi, gây hôi miệng, viêm nướu và nhiều bệnh lý nha chu.
 Không giống như mảng bám thông thường, vôi răng đã cứng sẽ không thể loại bỏ bằng cách đánh răng hay cho thú cưng nhai đồ chơi. Lúc này, việc cạo vôi răng bằng thiết bị chuyên dụng là giải pháp hiệu quả nhất.
@@ -1567,7 +1567,7 @@ Nếu thú cưng xuất hiện một hoặc nhiều dấu hiệu dưới đây, 
 Nhiều người nghĩ rằng hôi miệng chỉ đơn giản là do thức ăn. Thực tế, đây thường là dấu hiệu đầu tiên của bệnh lý răng miệng.
 Nếu vôi răng không được loại bỏ, thú cưng có thể gặp phải:
 ### Viêm nướu
-!/images/pawie/tintuc/bai-26-1.webp
+!/images/pawcare/tintuc/bai-26-1.webp
 Vi khuẩn tích tụ lâu ngày khiến nướu sưng đỏ, đau và dễ chảy máu.
 ### Viêm nha chu
 Đây là giai đoạn nặng hơn khi vi khuẩn phá hủy mô nâng đỡ quanh chân răng, khiến răng lung lay hoặc rụng.
@@ -1606,11 +1606,11 @@ Cạo vôi răng định kỳ là một thói quen chăm sóc đơn giản nhưn
 Việc tìm hiểu những thực phẩm không nên cho chó ăn là một trong những kiến thức quan trọng giúp bạn chăm sóc thú cưng đúng cách và phòng tránh các tình huống đáng tiếc.
 Trong bài viết dưới đây, PawCare sẽ tổng hợp những loại thực phẩm tuyệt đối nên tránh, dấu hiệu ngộ độc và cách xử lý khi chó ăn nhầm.
 ## Vì sao chó không thể ăn giống con người?
-!/images/pawie/tintuc/bai-23-0.webp
+!/images/pawcare/tintuc/bai-23-0.webp
 Hệ tiêu hóa và quá trình chuyển hóa của chó khác hoàn toàn so với con người. Một số chất mà cơ thể chúng ta có thể xử lý dễ dàng lại trở thành độc tố đối với chó.
 Ngoài ra, chó thường không biết đâu là thức ăn an toàn. Nếu có cơ hội, nhiều bé sẽ ăn bất cứ thứ gì có mùi thơm hoặc được chủ đưa cho. Chính vì vậy, chủ nuôi đóng vai trò quan trọng trong việc kiểm soát chế độ dinh dưỡng hàng ngày.
 ## 1. Chocolate – Thực phẩm nguy hiểm hàng đầu với chó
-!/images/pawie/tintuc/bai-23-1.webp
+!/images/pawcare/tintuc/bai-23-1.webp
 Chocolate là một trong những thực phẩm gây ngộ độc cho chó phổ biến nhất.
 Trong chocolate có chứa Theobromine và Caffeine, hai chất mà cơ thể chó chuyển hóa rất chậm.
 ### Triệu chứng khi chó ăn chocolate
@@ -1623,7 +1623,7 @@ Trong chocolate có chứa Theobromine và Caffeine, hai chất mà cơ thể ch
 - Hôn mê
 Chocolate càng đen (dark chocolate, baking chocolate), hàm lượng theobromine càng cao và mức độ nguy hiểm càng lớn.
 ## 2. Nho và nho khô
-!/images/pawie/tintuc/bai-23-2.webp
+!/images/pawcare/tintuc/bai-23-2.webp
 Nhiều người bất ngờ khi biết rằng chỉ một lượng nhỏ nho cũng có thể gây suy thận cấp ở chó.
 Hiện nay, nguyên nhân chính xác vẫn chưa được xác định, nhưng các bác sĩ thú y đều khuyến cáo không nên cho chó ăn:
 - Nho tươi
@@ -1638,7 +1638,7 @@ Hiện nay, nguyên nhân chính xác vẫn chưa được xác định, nhưng 
 - Mất nước
 Nếu không được điều trị kịp thời, tình trạng có thể trở nên rất nghiêm trọng.
 ## 3. Hành tây, hành lá và tỏi
-!/images/pawie/tintuc/bai-23-3.webp
+!/images/pawcare/tintuc/bai-23-3.webp
 Các loại hành đều chứa hợp chất có thể phá hủy hồng cầu của chó, dẫn đến thiếu máu.
 Không chỉ hành sống mà cả:
 - Hành nấu chín
@@ -1660,7 +1660,7 @@ Xylitol là chất tạo ngọt thường có trong:
 - Kem đánh răng
 Chỉ một lượng rất nhỏ xylitol cũng có thể khiến lượng đường trong máu của chó giảm đột ngột, gây co giật hoặc suy gan cấp.
 ## 5. Rượu, bia và đồ uống có cồn
-!/images/pawie/tintuc/bai-23-4.webp
+!/images/pawcare/tintuc/bai-23-4.webp
 Ngay cả một lượng nhỏ đồ uống có cồn cũng có thể khiến chó bị:
 - Nôn
 - Khó thở
@@ -1686,7 +1686,7 @@ Nhiều người vẫn nghĩ chó nên ăn xương để bổ sung canxi, tuy nh
 - Làm tổn thương thực quản
 Nếu muốn cho chó gặm xương, nên lựa chọn các sản phẩm chuyên dụng dành riêng cho thú cưng.
 ## 8. Quả bơ
-!/images/pawie/tintuc/bai-23-5.webp
+!/images/pawcare/tintuc/bai-23-5.webp
 Bơ chứa Persin, một chất có thể gây:
 - Tiêu chảy
 - Nôn
@@ -1776,7 +1776,7 @@ Hãy luôn nhớ rằng, yêu thương thú cưng không phải là chia sẻ m�
   'news-25': `Đưa thú cưng đi Pet Hotel là lựa chọn ngày càng phổ biến khi chủ nuôi đi công tác, du lịch hoặc có công việc bận rộn. Tuy nhiên, để bé có một kỳ nghỉ vui vẻ, khỏe mạnh và nhanh chóng thích nghi với môi trường mới, việc chuẩn bị trước khi gửi là điều vô cùng quan trọng.
 Một vài bước chuẩn bị đơn giản sẽ giúp giảm đáng kể tình trạng lo lắng, bỏ ăn hay căng thẳng khi thay đổi môi trường. Dưới đây là checklist chuẩn bị trước khi gửi Hotel mà mọi ba mẹ nên tham khảo.
 ## Vì sao cần chuẩn bị trước khi gửi Pet Hotel?
-!/images/pawie/tintuc/bai-30-0.webp
+!/images/pawcare/tintuc/bai-30-0.webp
 Đối với chó mèo, việc thay đổi môi trường sống đột ngột có thể khiến các bé cảm thấy bỡ ngỡ. Nếu được chuẩn bị kỹ càng, thú cưng sẽ:
 - Thích nghi nhanh hơn với nơi ở mới.
 - Giảm căng thẳng và lo âu.
@@ -1786,7 +1786,7 @@ Một vài bước chuẩn bị đơn giản sẽ giúp giảm đáng kể tình
 Ngoài ra, việc chuẩn bị đầy đủ thông tin còn giúp Pet Hotel xử lý nhanh chóng trong những tình huống phát sinh.
 ## Checklist chuẩn bị trước khi gửi Hotel
 ## 1. Đảm bảo thú cưng có sức khỏe tốt
-!/images/pawie/tintuc/bai-30-1.webp
+!/images/pawcare/tintuc/bai-30-1.webp
 Đây là yếu tố quan trọng nhất.
 Trước khi gửi hotel, hãy chắc chắn rằng bé:
 - Không sốt.
@@ -1796,7 +1796,7 @@ Trước khi gửi hotel, hãy chắc chắn rằng bé:
 - Không có dấu hiệu ho hoặc viêm đường hô hấp.
 Nếu bé đang điều trị bệnh, hãy trao đổi trước với khách sạn thú cưng để được tư vấn xem có phù hợp lưu trú hay không.
 ## 2. Tiêm phòng đầy đủ
-!/images/pawie/tintuc/bai-30-2.webp
+!/images/pawcare/tintuc/bai-30-2.webp
 Hầu hết các Pet Hotel uy tín đều yêu cầu thú cưng đã được tiêm phòng đầy đủ.
 Đối với chó:
 - Vaccine 5 bệnh hoặc 7 bệnh.
@@ -1806,13 +1806,13 @@ Hầu hết các Pet Hotel uy tín đều yêu cầu thú cưng đã được ti
 - Vaccine dại (nếu cần).
 Điều này giúp bảo vệ không chỉ thú cưng của bạn mà còn cả những bé khác đang lưu trú.
 ## 3. Tẩy giun và phòng ve rận
-!/images/pawie/tintuc/bai-30-3.webp
+!/images/pawcare/tintuc/bai-30-3.webp
 Một trong những điều nhiều chủ nuôi thường bỏ quên là:
 - Tẩy giun định kỳ.
 - Nhỏ gáy hoặc uống thuốc phòng ve rận.
 Việc này giúp hạn chế ký sinh trùng lây lan trong môi trường lưu trú chung và giữ cho bé luôn khỏe mạnh.
 ## 4. Chuẩn bị đầy đủ thức ăn quen thuộc
-!/images/pawie/tintuc/bai-30-4.webp
+!/images/pawcare/tintuc/bai-30-4.webp
 Không nên đổi thức ăn ngay trước hoặc trong thời gian gửi hotel.
 Nếu bé có chế độ ăn riêng, hãy chuẩn bị:
 - Hạt.
@@ -1845,7 +1845,7 @@ Hãy chia sẻ với nhân viên các thông tin như:
 - Có dễ bị stress không?
 Thông tin càng chi tiết thì nhân viên càng chăm sóc phù hợp.
 ## 7. Nếu bé đang uống thuốc
-!/images/pawie/tintuc/bai-30-5.webp
+!/images/pawcare/tintuc/bai-30-5.webp
 Đừng quên mang theo:
 - Thuốc.
 - Liều lượng.
@@ -1923,7 +1923,7 @@ Nếu đang tìm kiếm một Pet Hotel uy tín, đừng ngần ngại ghé thă
 
   'news-26': `Nhiều ba mẹ lo lắng không biết thú cưng sẽ ăn gì, chơi gì hay có được quan tâm khi ở khách sạn. Tại PawCare, mỗi ngày của các bé đều được sắp xếp khoa học với thời gian ăn uống, nghỉ ngơi, vui chơi và chăm sóc theo lịch trình riêng.
 ## Một ngày ở Pet Hotel có thật sự vui không?
-!/images/pawie/tintuc/bai-32-0.webp
+!/images/pawcare/tintuc/bai-32-0.webp
 Đây có lẽ là câu hỏi mà gần như ba mẹ nào cũng từng đặt ra trước khi quyết định gửi thú cưng.
 "Liệu bé có buồn không?"
 "Có chịu ăn không?"
@@ -1932,7 +1932,7 @@ Nếu đang tìm kiếm một Pet Hotel uy tín, đừng ngần ngại ghé thă
 Những lo lắng ấy hoàn toàn dễ hiểu, bởi chó mèo không chỉ là thú cưng mà còn là thành viên trong gia đình.
 Chính vì vậy, tại PawCare, Pet Hotel không đơn thuần là nơi lưu trú qua đêm. Chúng tôi mong muốn tạo ra một môi trường gần gũi, nơi các bé vẫn có nhịp sinh hoạt đều đặn, được vận động, nghỉ ngơi và nhận được sự quan tâm như khi ở nhà.
 ## 8:30 – Chào đón một ngày mới
-!/images/pawie/tintuc/bai-32-1.webp
+!/images/pawcare/tintuc/bai-32-1.webp
 Buổi sáng tại PawCare bắt đầu khá nhẹ nhàng.
 Đội ngũ sẽ kiểm tra tổng quát tình trạng của từng bé sau một đêm nghỉ ngơi:
 - Bé có ăn hết bữa tối hôm trước không?
@@ -1942,7 +1942,7 @@ Buổi sáng tại PawCare bắt đầu khá nhẹ nhàng.
 Mỗi bé đều có hồ sơ lưu trú riêng để nhân viên dễ dàng theo dõi trong suốt thời gian ở khách sạn.
 Những bé còn nhút nhát sẽ được dành nhiều thời gian làm quen hơn, giúp các bé cảm thấy an tâm trước khi bắt đầu một ngày mới.
 ## 9:00 – Bữa sáng theo thói quen của từng bé
-!/images/pawie/tintuc/bai-32-2.webp
+!/images/pawcare/tintuc/bai-32-2.webp
 Không phải chú chó hay chú mèo nào cũng có chế độ ăn giống nhau.
 Có bé ăn hạt.
 Có bé quen ăn pate.
@@ -1952,7 +1952,7 @@ Tại PawCare, đội ngũ luôn cố gắng duy trì đúng thói quen ăn uố
 Nếu ba mẹ gửi kèm thức ăn quen thuộc, nhân viên sẽ chuẩn bị theo đúng hướng dẫn.
 Việc giữ nguyên khẩu phần ăn cũng giúp hệ tiêu hóa của thú cưng ổn định hơn trong thời gian lưu trú.
 ## 10:00 – Thời gian vận động và khám phá
-!/images/pawie/tintuc/bai-32-3.webp
+!/images/pawcare/tintuc/bai-32-3.webp
 Sau bữa sáng, các bé sẽ có thời gian vui chơi và vận động.
 Đây là khoảng thời gian được nhiều "khách nhí" mong chờ nhất.
 Những bé thân thiện có thể giao lưu với các bạn khác dưới sự theo dõi của nhân viên.
@@ -2060,7 +2060,7 @@ Viêm da là tình trạng lớp da của chó hoặc mèo bị tổn thương d
 Nếu được phát hiện sớm, việc điều trị sẽ đơn giản hơn rất nhiều. Ngược lại, để kéo dài có thể dẫn đến nhiễm trùng thứ phát, rụng lông diện rộng và ảnh hưởng đến chất lượng cuộc sống của thú cưng.
 ## 7 dấu hiệu chó mèo bị viêm da thường gặp
 ## 1. Gãi liên tục
-!/images/pawie/tintuc/bai-22-0.webp
+!/images/pawcare/tintuc/bai-22-0.webp
 Đây là dấu hiệu dễ nhận biết nhất.
 Nếu bé:
 - Gãi nhiều hơn bình thường
@@ -2068,7 +2068,7 @@ Nếu bé:
 - Dùng chân cào mạnh gây trầy xước thì rất có thể da đang bị kích ứng hoặc viêm.
 Việc gãi quá nhiều còn khiến vùng da bị tổn thương nặng hơn và tạo điều kiện cho vi khuẩn phát triển.
 ## 2. Rụng lông thành từng mảng
-!/images/pawie/tintuc/bai-22-1.webp
+!/images/pawcare/tintuc/bai-22-1.webp
 Chó mèo luôn có chu kỳ thay lông tự nhiên. Tuy nhiên, nếu:
 - Lông rụng thành từng mảng
 - Xuất hiện vùng da trống
@@ -2173,7 +2173,7 @@ Nếu thú cưng của bạn đang có dấu hiệu bất thường về da ho�
   'news-29': `Nhiều người nuôi chó mèo thường nghĩ rằng việc thú cưng có mùi miệng là điều bình thường. Tuy nhiên, nếu hơi thở của bé có mùi hôi nồng, kéo dài hoặc ngày càng nghiêm trọng thì đây có thể là dấu hiệu cảnh báo các vấn đề về sức khỏe răng miệng hoặc nội tạng.
 Tình trạng hôi miệng ở chó mèo không chỉ ảnh hưởng đến chất lượng cuộc sống của bé mà còn khiến việc tương tác giữa thú cưng và gia đình trở nên kém thoải mái hơn. Việc tìm hiểu nguyên nhân và điều trị sớm sẽ giúp ngăn ngừa các bệnh lý nghiêm trọng về sau.
 ## 1. Cao răng và mảng bám tích tụ – Nguyên nhân hàng đầu gây hôi miệng
-!/images/pawie/tintuc/bai-21-0.webp
+!/images/pawcare/tintuc/bai-21-0.webp
 Đây là nguyên nhân phổ biến nhất khiến chó mèo bị hôi miệng.
 Sau khi ăn, các mảnh thức ăn còn sót lại trên bề mặt răng sẽ kết hợp với vi khuẩn trong khoang miệng tạo thành mảng bám. Nếu không được làm sạch thường xuyên, mảng bám sẽ cứng lại thành cao răng.
 Cao răng là môi trường lý tưởng cho vi khuẩn phát triển, gây ra:
@@ -2183,7 +2183,7 @@ Cao răng là môi trường lý tưởng cho vi khuẩn phát triển, gây ra:
 - Nhiễm trùng khoang miệng
 - Mất răng sớm Đặc biệt ở những giống chó nhỏ như Poodle, Pomeranian, Chihuahua hay mèo Anh lông ngắn, tình trạng tích tụ cao răng thường diễn ra nhanh hơn.
 ## 2. Viêm nướu và các bệnh nha chu
-!/images/pawie/tintuc/bai-21-1.webp
+!/images/pawcare/tintuc/bai-21-1.webp
 Khi cao răng tồn tại quá lâu, vi khuẩn sẽ tấn công phần nướu xung quanh răng, gây viêm nướu và bệnh nha chu.
 Một số dấu hiệu thường gặp gồm:
 - Miệng có mùi hôi nặng
@@ -2193,7 +2193,7 @@ Một số dấu hiệu thường gặp gồm:
 - Ngại nhai thức ăn cứng
 Nếu không điều trị kịp thời, vi khuẩn từ vùng nướu có thể đi vào máu và ảnh hưởng đến tim, gan hoặc thận.
 ## 3. Thức ăn và chế độ dinh dưỡng không phù hợp
-!/images/pawie/tintuc/bai-21-2.webp
+!/images/pawcare/tintuc/bai-21-2.webp
 Chế độ ăn uống cũng ảnh hưởng đáng kể đến hơi thở của chó mèo.
 Một số nguyên nhân thường gặp:
 - Ăn thức ăn thừa của người
@@ -2203,7 +2203,7 @@ Một số nguyên nhân thường gặp:
 - Không có sản phẩm hỗ trợ vệ sinh răng miệng
 Những bé chỉ ăn pate hoặc thức ăn mềm trong thời gian dài thường dễ hình thành mảng bám hơn các bé được kết hợp thêm thức ăn khô hoặc sản phẩm nhai hỗ trợ làm sạch răng.
 ## 4. Dị vật mắc kẹt trong miệng
-!/images/pawie/tintuc/bai-21-3.webp
+!/images/pawcare/tintuc/bai-21-3.webp
 Đôi khi nguyên nhân gây hôi miệng đến từ những thứ rất nhỏ như:
 - Mảnh xương
 - Cọng cỏ
@@ -2212,7 +2212,7 @@ Những bé chỉ ăn pate hoặc thức ăn mềm trong thời gian dài thư�
 Những dị vật này có thể gây viêm nhiễm cục bộ và tạo mùi hôi khó chịu.
 Nếu thấy bé đột nhiên hôi miệng nặng, thường xuyên dùng chân cào miệng hoặc nhai bất thường, bạn nên kiểm tra khoang miệng hoặc đưa bé đến cơ sở chăm sóc thú cưng để được hỗ trợ.
 ## 5. Các bệnh về đường tiêu hóa
-!/images/pawie/tintuc/bai-21-4.webp
+!/images/pawcare/tintuc/bai-21-4.webp
 Không phải tất cả trường hợp hôi miệng đều xuất phát từ răng.
 Một số vấn đề về tiêu hóa có thể khiến hơi thở của chó mèo có mùi bất thường:
 - Viêm dạ dày
@@ -2221,7 +2221,7 @@ Một số vấn đề về tiêu hóa có thể khiến hơi thở của chó m
 - Nhiễm khuẩn đường ruột
 Khi hệ tiêu hóa hoạt động không ổn định, mùi thức ăn lên men có thể thoát ra theo hơi thở và tạo cảm giác hôi miệng kéo dài.
 ## 6. Bệnh thận
-!/images/pawie/tintuc/bai-21-5.webp
+!/images/pawcare/tintuc/bai-21-5.webp
 Đối với chó mèo lớn tuổi, hôi miệng đôi khi là dấu hiệu cảnh báo bệnh thận.
 Khi chức năng thận suy giảm, các chất độc trong cơ thể không được đào thải hiệu quả, dẫn đến:
 - Hơi thở có mùi khai giống nước tiểu
@@ -2230,7 +2230,7 @@ Khi chức năng thận suy giảm, các chất độc trong cơ thể không đ
 - Sụt cân
 - Mệt mỏi Đây là tình trạng cần được thăm khám càng sớm càng tốt để tránh những biến chứng nghiêm trọng.
 ## 7. Bệnh tiểu đường
-!/images/pawie/tintuc/bai-21-6.webp
+!/images/pawcare/tintuc/bai-21-6.webp
 Ở chó mèo mắc tiểu đường, hơi thở có thể xuất hiện mùi ngọt hoặc mùi trái cây lên men.
 Ngoài hôi miệng, bé còn có thể gặp các triệu chứng:
 - Uống nước nhiều bất thường
@@ -2275,7 +2275,7 @@ Vì vậy, đừng bỏ qua khi bé cưng có dấu hiệu hôi miệng kéo dà
   'news-30': `Nhiều ba mẹ thường nghĩ chỉ khi thú cưng quá bẩn hoặc quá nóng mới cần đi grooming. Tuy nhiên, trên thực tế, việc grooming định kỳ không chỉ giúp các bé luôn sạch sẽ, thơm tho mà còn đóng vai trò quan trọng trong việc duy trì sức khỏe da, lông và phát hiện sớm các vấn đề bất thường.
 Vậy làm sao để biết đã đến lúc đưa bé đi spa? Dưới đây là 5 dấu hiệu phổ biến nhất mà PawCare thường gặp ở các bé cún và mèo khi đến grooming.
 ## 1. Lông rối, xù hoặc bết lại
-!/images/pawie/tintuc/bai-20-0.webp
+!/images/pawcare/tintuc/bai-20-0.webp
 Đây là dấu hiệu dễ nhận thấy nhất.
 Đối với những giống chó có bộ lông dài như Poodle, Maltese, Bichon Frise, Golden Retriever hay mèo Ba Tư, việc không được chải lông thường xuyên sẽ khiến lông dễ bị rối thành từng mảng. Khi lông bị rối:
 - Không khí khó lưu thông đến da
@@ -2289,7 +2289,7 @@ Một buổi grooming chuyên nghiệp sẽ giúp:
 - Chải mượt và dưỡng lông
 - Tạo kiểu gọn gàng phù hợp với từng giống
 ## 2. Bé có mùi dù mới tắm chưa lâu
-!/images/pawie/tintuc/bai-20-1.webp
+!/images/pawcare/tintuc/bai-20-1.webp
 Bạn vừa tắm cho bé cách đây vài ngày nhưng đã cảm thấy xuất hiện mùi hôi? Đây có thể là dấu hiệu cho thấy:
 - Da đang tiết nhiều dầu
 - Lông tích tụ bụi bẩn
@@ -2302,7 +2302,7 @@ Tại PawCare, các bé được sử dụng sữa tắm Hyponic cao cấp – d
 - Da được làm sạch sâu
 - Giảm nguy cơ kích ứng
 ## 3. Gãi nhiều hơn bình thường
-!/images/pawie/tintuc/bai-20-2.webp
+!/images/pawcare/tintuc/bai-20-2.webp
 Nếu gần đây bé liên tục:
 - Gãi tai
 - Gãi cổ
@@ -2315,7 +2315,7 @@ Nếu gần đây bé liên tục:
 - Tai bẩn gây ngứa
 Một buổi grooming định kỳ giúp loại bỏ các tác nhân gây khó chịu trên da và lông, đồng thời giúp groomer phát hiện sớm những dấu hiệu bất thường để ba mẹ có hướng xử lý phù hợp.
 ## 4. Lông che mắt, che bàn chân
-!/images/pawie/tintuc/bai-20-3.webp
+!/images/pawcare/tintuc/bai-20-3.webp
 Nghe có vẻ không quá nghiêm trọng nhưng thực tế lại ảnh hưởng khá nhiều đến sinh hoạt hàng ngày của bé. Lông che mắt có thể gây:
 - Giảm tầm nhìn
 - Kích ứng mắt
@@ -2328,7 +2328,7 @@ Nghe có vẻ không quá nghiêm trọng nhưng thực tế lại ảnh hưởn
 - Khó vệ sinh sau khi đi dạo
 Một trong những công đoạn quan trọng của grooming là cắt tỉa các khu vực nhạy cảm này để giúp bé thoải mái và an toàn hơn trong sinh hoạt hàng ngày.
 ## 5. Lông rụng khắp nhà
-!/images/pawie/tintuc/bai-20-4.webp
+!/images/pawcare/tintuc/bai-20-4.webp
 Nếu ghế sofa, quần áo hay sàn nhà luôn đầy lông thú cưng thì đây là dấu hiệu rõ ràng cho thấy bé cần được chăm sóc lông kỹ hơn.
 Tất nhiên, việc rụng lông là hoàn toàn bình thường ở nhiều giống chó mèo. Tuy nhiên, khi không được:
 - Chải lông định kỳ
@@ -2383,12 +2383,12 @@ Hãy để PawCare giúp bé luôn sạch sẽ, thơm tho và khỏe mạnh mỗ
 Tuy nhiên, điều mà không phải người nuôi nào cũng biết là bộ lông đẹp đôi khi lại là nguyên nhân khiến Pomeranian dễ gặp các vấn đề về da và lông hơn những giống chó khác. Nhiều bé vẫn ăn uống bình thường, chạy nhảy vui vẻ nhưng bên dưới lớp lông dày đã bắt đầu xuất hiện những dấu hiệu bất thường mà chủ nuôi không dễ nhận ra.
 Vậy đâu là những vấn đề da lông phổ biến ở Pomeranian và làm thế nào để phòng tránh từ sớm?
 ## Khi bộ lông dày trở thành "con dao hai lưỡi"
-!/images/pawie/tintuc/bai-19-0.webp
+!/images/pawcare/tintuc/bai-19-0.webp
 Pomeranian sở hữu cấu trúc lông kép (double coat), gồm lớp lông bảo vệ bên ngoài và lớp lông tơ dày bên trong. Cấu trúc này giúp giữ nhiệt vào mùa lạnh và bảo vệ da khỏi các tác động từ môi trường.
 Tuy nhiên, trong điều kiện thời tiết nóng ẩm như tại Việt Nam, bộ lông dày lại dễ giữ hơi ẩm, bụi bẩn và vi khuẩn hơn. Nếu không được chăm sóc đúng cách, đây sẽ là môi trường lý tưởng cho các vấn đề da liễu phát triển.
 Đó cũng là lý do nhiều ba mẹ thường thắc mắc vì sao bé vẫn được tắm thường xuyên nhưng da lại có mùi, lông dễ bết hoặc xuất hiện các vùng da đỏ bất thường.
 ## Dấu hiệu đầu tiên thường là rụng lông
-!/images/pawie/tintuc/bai-19-1.webp
+!/images/pawcare/tintuc/bai-19-1.webp
 Hầu hết các vấn đề về da lông ở Pomeranian đều bắt đầu bằng một dấu hiệu khá quen thuộc: rụng lông.
 Tất nhiên, việc rụng lông theo mùa là hoàn toàn bình thường. Tuy nhiên, nếu bạn nhận thấy lượng lông rụng tăng đột ngột, lông trở nên khô xơ hoặc xuất hiện các vùng lông thưa bất thường thì đây có thể là tín hiệu cho thấy làn da của bé đang gặp vấn đề.
 Nhiều trường hợp rụng lông xuất phát từ những nguyên nhân đơn giản như thiếu dưỡng chất, căng thẳng kéo dài hoặc chăm sóc lông chưa đúng cách. Nhưng cũng có những trường hợp liên quan đến dị ứng, ký sinh trùng hoặc các bệnh lý về nội tiết.
@@ -2415,7 +2415,7 @@ Khi nhắc đến chăm sóc da lông, nhiều người thường nghĩ ngay đ�
 Chải lông đều đặn giúp loại bỏ lông chết và giảm nguy cơ rối lông. Sấy khô hoàn toàn sau khi tắm giúp hạn chế nấm và vi khuẩn phát triển. Chế độ dinh dưỡng giàu protein cùng Omega-3 và Omega-6 sẽ hỗ trợ nuôi dưỡng da và lông từ bên trong.
 Ngoài ra, việc kiểm tra da lông thường xuyên cũng giúp phát hiện sớm các dấu hiệu bất thường trước khi chúng trở nên nghiêm trọng.
 ## Vì sao Grooming định kỳ quan trọng hơn nhiều người nghĩ?
-!/images/pawie/tintuc/bai-19-2.webp
+!/images/pawcare/tintuc/bai-19-2.webp
 Nhiều chủ nuôi chỉ đưa Pomeranian đi grooming khi lông đã quá dài hoặc bắt đầu rối.
 Tuy nhiên, grooming không đơn thuần là làm đẹp.
 Một buổi grooming chuyên nghiệp giúp loại bỏ lông chết, làm sạch sâu lớp lông kép, vệ sinh những khu vực khó tiếp cận và phát hiện sớm các dấu hiệu bất thường trên da. Đây cũng là thời điểm các groomer có kinh nghiệm nhận ra những thay đổi mà chủ nuôi có thể chưa kịp phát hiện.
@@ -2429,7 +2429,7 @@ Một bộ lông đẹp không đơn thuần là yếu tố thẩm mỹ. Đó c�
   'news-32': `Corgi là một trong những giống chó được yêu thích nhất tại Việt Nam nhờ ngoại hình đáng yêu, đôi chân ngắn đặc trưng và tính cách thông minh, thân thiện. Tuy nhiên, điều mà nhiều người thường bỏ qua là giống chó này có nguồn gốc từ xứ Wales – nơi có khí hậu mát mẻ và dễ chịu quanh năm. Vì vậy, khi sống trong môi trường nóng ẩm như Việt Nam, Corgi cần được chăm sóc đúng cách để đảm bảo sức khỏe và chất lượng cuộc sống.
 Không ít trường hợp Corgi gặp các vấn đề như rụng lông quá mức, viêm da, sốc nhiệt hoặc béo phì chỉ vì chủ nuôi chưa hiểu rõ những nhu cầu đặc biệt của giống chó này. Nếu bạn đang sở hữu hoặc có ý định nuôi một bé Corgi, bài viết dưới đây sẽ giúp bạn hiểu rõ cách chăm sóc Corgi trong điều kiện khí hậu Việt Nam một cách hiệu quả và khoa học.
 ## Vì sao khí hậu Việt Nam là thách thức đối với Corgi?
-!/images/pawie/tintuc/bai-18-0.webp
+!/images/pawcare/tintuc/bai-18-0.webp
 Corgi được lai tạo để làm chó chăn gia súc tại vùng khí hậu ôn đới. Chúng sở hữu bộ lông kép (Double Coat) gồm lớp lông bảo vệ bên ngoài và lớp lông tơ dày bên trong giúp giữ ấm cơ thể vào mùa lạnh.
 Tuy nhiên, tại Việt Nam, đặc biệt ở các thành phố lớn như TP.HCM hay Hà Nội vào mùa hè, nhiệt độ có thể thường xuyên vượt quá 35°C cùng độ ẩm cao. Điều này khiến Corgi dễ gặp tình trạng quá nhiệt nếu không được chăm sóc phù hợp.
 Bên cạnh đó, bộ lông dày cũng khiến bụi bẩn, độ ẩm và vi khuẩn dễ tích tụ hơn, làm tăng nguy cơ mắc các bệnh về da và lông.
@@ -2446,7 +2446,7 @@ Một số dấu hiệu cảnh báo sốc nhiệt bao gồm:
 - Nôn ói Để hạn chế nguy cơ này, chủ nuôi nên cho Corgi vận động vào sáng sớm hoặc chiều tối thay vì giữa trưa. Khu vực sinh hoạt cần thông thoáng, có quạt hoặc điều hòa khi thời tiết quá nóng.
 Ngoài ra, hãy luôn đảm bảo bé có đủ nước sạch trong ngày, đặc biệt vào mùa khô.
 ## Chăm sóc bộ lông Corgi đúng cách
-!/images/pawie/tintuc/bai-18-1.webp
+!/images/pawcare/tintuc/bai-18-1.webp
 Nhiều người nuôi Corgi lần đầu thường lo lắng khi thấy lượng lông rụng trong nhà ngày càng nhiều. Thực tế, Corgi là một trong những giống chó rụng lông khá mạnh, đặc biệt trong giai đoạn thay lông theo mùa.
 Tuy nhiên, việc cạo sát lông để giảm nóng là điều không được khuyến khích.
 Bộ lông kép của Corgi không chỉ giúp giữ ấm mà còn đóng vai trò như một lớp cách nhiệt tự nhiên. Khi cạo quá ngắn, da của bé sẽ dễ bị tác động bởi ánh nắng mặt trời và các yếu tố môi trường.
@@ -2457,7 +2457,7 @@ Thay vì cạo lông, chủ nuôi nên tập trung vào việc chăm sóc lông 
 - Sấy khô hoàn toàn sau khi tắm
 Việc grooming định kỳ cũng giúp duy trì chất lượng bộ lông và giảm đáng kể lượng lông rụng trong nhà.
 ## Các vấn đề da lông mà Corgi thường gặp tại Việt Nam
-!/images/pawie/tintuc/bai-18-2.webp
+!/images/pawcare/tintuc/bai-18-2.webp
 Do thời tiết nóng ẩm quanh năm, Corgi tại Việt Nam dễ gặp một số vấn đề da liễu hơn so với môi trường bản địa.
 Những tình trạng phổ biến bao gồm:
 - Viêm da do nấm
@@ -2492,7 +2492,7 @@ Các hình thức vận động phù hợp bao gồm:
 - Huấn luyện cơ bản
 Mỗi ngày, Corgi nên có khoảng 30–60 phút vận động tùy độ tuổi và thể trạng.
 ## Tại sao Grooming định kỳ quan trọng với Corgi?
-!/images/pawie/tintuc/bai-18-3.webp
+!/images/pawcare/tintuc/bai-18-3.webp
 Nhiều người vẫn nghĩ grooming chỉ dành cho những giống chó lông dài như Poodle hoặc Pomeranian. Thực tế, Corgi cũng cần được grooming định kỳ để duy trì sức khỏe da lông.
 Grooming không chỉ giúp bé sạch sẽ mà còn:
 - Loại bỏ lông chết
@@ -2502,7 +2502,7 @@ Grooming không chỉ giúp bé sạch sẽ mà còn:
 - Vệ sinh tai và cắt móng Đặc biệt trong điều kiện khí hậu nóng ẩm tại Việt Nam, grooming định kỳ giúp giảm đáng kể nguy cơ mắc các bệnh về da.
 Đối với Corgi, khoảng thời gian lý tưởng là từ 4–6 tuần một lần tùy vào tình trạng lông và môi trường sống.
 ## Chăm sóc Corgi tại PawCare
-!/images/pawie/tintuc/bai-18-4.webp
+!/images/pawcare/tintuc/bai-18-4.webp
 Tại PawCare, chúng tôi hiểu rằng mỗi giống chó đều có những nhu cầu chăm sóc riêng biệt.
 Đối với Corgi, quy trình grooming được thiết kế nhằm hỗ trợ sức khỏe da lông tối ưu trong điều kiện khí hậu Việt Nam. Các bé được sử dụng dòng sữa tắm cao cấp Hyponic, kết hợp với quy trình chải lông, sấy lông và loại bỏ lông chết chuyên nghiệp.
 Không chỉ tập trung vào việc làm đẹp, PawCare còn chú trọng đến việc kiểm tra tình trạng da lông để giúp ba mẹ phát hiện sớm những dấu hiệu bất thường.
@@ -2512,7 +2512,7 @@ Một chú Corgi khỏe mạnh không chỉ sở hữu bộ lông đẹp mà cò
 
   'news-33': `Tại PawCare, chúng tôi hiểu rằng mỗi bé chó mèo đều có tính cách, kích thước và nhu cầu nghỉ ngơi khác nhau. Vì vậy, PawCare xây dựng nhiều hạng phòng lưu trú riêng biệt nhằm mang đến trải nghiệm thoải mái, an toàn và phù hợp nhất cho từng bé trong suốt thời gian xa nhà.
 ## PAW COZY – không gian dành riêng cho các bé dưới 5kg
-!/images/pawie/tintuc/bai-1-0.webp
+!/images/pawcare/tintuc/bai-1-0.webp
 Kích thước: 120 x 75 x 120 cm
 PAW COZY được thiết kế dành riêng cho các bé chó mèo có cân nặng dưới 5kg.
 Với diện tích vừa vặn, ấm cúng và an toàn, đây là lựa chọn lý tưởng cho những bé nhỏ cần một không gian riêng để nghỉ ngơi. Thiết kế giúp các bé cảm thấy dễ chịu, nhanh chóng thích nghi với môi trường mới và hạn chế căng thẳng khi xa gia đình.
@@ -2544,20 +2544,20 @@ Dù là một bé Chihuahua nhỏ nhắn, một bạn Poodle năng động hay m
 Đó chính là lý do dịch vụ Nhà Trẻ Thú Cưng (Pet Daycare) ngày càng được nhiều gia đình lựa chọn. Tại PawCare, Daycare không đơn thuần là nơi gửi thú cưng trong ngày mà còn là môi trường để các bé vui chơi, vận động, giao lưu và được chăm sóc trong suốt thời gian ba mẹ bận rộn.
 ## Daycare cho thú cưng là gì?
 Pet Daycare có thể hiểu đơn giản là "nhà trẻ dành cho thú cưng". Thay vì ở nhà một mình suốt nhiều giờ, các bé sẽ được đưa đến PawCare vào buổi sáng và đón về vào cuối ngày. Trong khoảng thời gian đó, thú cưng sẽ được tham gia các hoạt động phù hợp với độ tuổi, tính cách và nhu cầu vận động của mình. Các bé được vui chơi trong môi trường an toàn, có nhân viên theo dõi thường xuyên và luôn nhận được sự quan tâm cần thiết. Đối với nhiều chú chó và mèo, một ngày tại Daycare mang lại niềm vui không khác gì một ngày đi học hay đi chơi công viên cùng bạn bè.
-!/images/pawie/tintuc/bai-4-0.webp
+!/images/pawcare/tintuc/bai-4-0.webp
 ## Vì sao thú cưng không nên ở nhà một mình quá lâu?
 Nhiều người nghĩ rằng chỉ cần chuẩn bị đủ thức ăn và nước uống là thú cưng có thể tự ở nhà cả ngày. Tuy nhiên, trên thực tế, chó mèo cũng có cảm xúc và nhu cầu tương tác xã hội giống như con người. Khi thường xuyên ở một mình, các bé có thể xuất hiện những biểu hiện như buồn chán, lo âu, sủa nhiều, cào cửa, cắn phá đồ đạc hoặc giảm hứng thú với các hoạt động thường ngày. Một số bé thậm chí có thể gặp tình trạng căng thẳng kéo dài dẫn đến thay đổi hành vi hoặc ảnh hưởng đến sức khỏe. Đặc biệt với những bé năng động hoặc đang trong giai đoạn phát triển, việc thiếu vận động và thiếu tương tác có thể khiến năng lượng bị tích tụ, dẫn đến nhiều vấn đề về thể chất lẫn tinh thần.
-!/images/pawie/tintuc/bai-4-1.webp
+!/images/pawcare/tintuc/bai-4-1.webp
 ## Một ngày tại PawCare Daycare diễn ra như thế nào?
 Ngay khi đến PawCare, các bé sẽ được làm quen với môi trường và đội ngũ chăm sóc. Mỗi bé đều được quan sát để đảm bảo có thể hòa nhập một cách thoải mái và an toàn. Trong suốt thời gian lưu lại, các bé được tự do vui chơi trong không gian chung sạch sẽ, rộng rãi và được giám sát liên tục. Đây là cơ hội để các bé vận động, khám phá môi trường mới và tương tác với những người bạn bốn chân khác. Ngoài thời gian vui chơi, PawCare cũng bố trí các khoảng nghỉ ngơi hợp lý để các bé thư giãn, nạp lại năng lượng và duy trì tâm trạng thoải mái trong suốt cả ngày. Đối với những bé nhút nhát hoặc chưa quen với môi trường mới, đội ngũ PawCare sẽ hỗ trợ từng bước để giúp các bé cảm thấy an tâm và tự tin hơn.
-!/images/pawie/tintuc/bai-4-2.webp
+!/images/pawcare/tintuc/bai-4-2.webp
 ## Lợi ích của dịch vụ Daycare đối với thú cưng
 Một trong những lợi ích lớn nhất của Pet Daycare là giúp thú cưng giải phóng năng lượng một cách tích cực. Các bé được vận động nhiều hơn, từ đó cải thiện sức khỏe thể chất, duy trì cân nặng hợp lý và giảm nguy cơ béo phì. Bên cạnh đó, việc được giao lưu với những người bạn khác giúp các bé phát triển kỹ năng xã hội, học cách tương tác phù hợp và trở nên tự tin hơn trong nhiều tình huống. Daycare cũng góp phần giảm cảm giác cô đơn và lo lắng khi xa gia đình. Thay vì chờ đợi trong sự buồn chán, các bé có một ngày đầy hoạt động, niềm vui và sự quan tâm. Nhiều khách hàng của PawCare nhận thấy thú cưng của mình trở nên vui vẻ hơn, ngủ ngon hơn và ít có các hành vi phá phách sau khi tham gia Daycare thường xuyên.
 ## Điều gì khiến Daycare tại PawCare khác biệt?
 PawCare được xây dựng với mong muốn mang lại trải nghiệm gần gũi như ở nhà cho mỗi bé thú cưng. Không gian được thiết kế để các bé có thể thoải mái vận động và vui chơi trong môi trường an toàn. Đội ngũ nhân viên luôn theo dõi sát sao nhằm đảm bảo mọi hoạt động diễn ra thuận lợi và phù hợp với từng bé. Chúng tôi hiểu rằng mỗi thú cưng đều có cá tính riêng. Vì vậy, PawCare không áp dụng một quy trình cứng nhắc cho tất cả mà luôn điều chỉnh cách chăm sóc dựa trên nhu cầu thực tế của từng bé. Ngoài ra, ba mẹ cũng sẽ nhận được những hình ảnh và cập nhật trong ngày để có thể yên tâm theo dõi tình hình của thú cưng dù đang làm việc hay bận rộn với các công việc cá nhân.
 ## Daycare phù hợp với những bé nào?
 Dịch vụ Nhà Trẻ Thú Cưng đặc biệt phù hợp với những gia đình thường xuyên đi làm cả ngày, có lịch trình bận rộn hoặc không muốn để thú cưng ở nhà một mình trong thời gian dài. Đây cũng là lựa chọn lý tưởng cho những bé chó mèo năng động, thích vui chơi, cần vận động nhiều hoặc cần được làm quen với môi trường xã hội để phát triển kỹ năng giao tiếp. Dù là một chú cún hiếu động hay một bé mèo còn rụt rè, PawCare luôn cố gắng tạo ra một môi trường thân thiện để các bé có thể tận hưởng khoảng thời gian của mình theo cách thoải mái nhất.
-!/images/pawie/tintuc/bai-4-3.webp
+!/images/pawcare/tintuc/bai-4-3.webp
 ## PawCare Daycare – Một ngày vui cho bé, một ngày an tâm cho ba mẹ
 Tại PawCare, chúng tôi tin rằng thú cưng xứng đáng có những ngày thật vui vẻ ngay cả khi ba mẹ bận rộn. Dịch vụ Daycare được tạo ra không chỉ để trông giữ mà còn để mang đến cho các bé một môi trường tích cực, nơi các bé được vận động, giao lưu, chăm sóc và yêu thương.
 Khi lựa chọn PawCare Daycare, ba mẹ không chỉ tìm được một nơi gửi bé trong ngày mà còn tìm thấy một người bạn đồng hành đáng tin cậy trong hành trình chăm sóc thú cưng. Bởi với PawCare, hạnh phúc của các bé luôn là ưu tiên hàng đầu.`,
@@ -2566,12 +2566,12 @@ Khi lựa chọn PawCare Daycare, ba mẹ không chỉ tìm được một nơi 
 Nhiều ba mẹ thú cưng cho rằng việc cạo vôi răng là không cần thiết hoặc chỉ thực hiện khi bé đã có dấu hiệu hôi miệng nặng. Trên thực tế, vôi răng tích tụ lâu ngày có thể gây ra nhiều vấn đề nghiêm trọng hơn bạn nghĩ.
 Vậy cạo vôi răng cho chó mèo có thực sự cần thiết không? Bao lâu nên thực hiện một lần? Và nếu không cạo vôi răng thì điều gì sẽ xảy ra? Hãy cùng PawCare tìm hiểu trong bài viết dưới đây.
 ## Vôi răng ở chó mèo là gì?
-!/images/pawie/tintuc/bai-11-0.webp
+!/images/pawcare/tintuc/bai-11-0.webp
 Sau mỗi bữa ăn, các mảng thức ăn thừa và vi khuẩn sẽ bám lại trên bề mặt răng của chó mèo. Nếu không được làm sạch thường xuyên, những mảng bám này sẽ dần cứng lại và hình thành nên vôi răng.
 Thông thường, vôi răng có màu vàng nhạt hoặc nâu, bám quanh chân răng và đường viền nướu. Theo thời gian, lớp vôi này ngày càng dày lên, tạo môi trường thuận lợi cho vi khuẩn phát triển.
 Đây chính là nguyên nhân hàng đầu dẫn đến các bệnh lý răng miệng ở thú cưng.
 ## Dấu hiệu cho thấy chó mèo đang bị tích tụ vôi răng
-!/images/pawie/tintuc/bai-11-1.webp
+!/images/pawcare/tintuc/bai-11-1.webp
 Không phải lúc nào thú cưng cũng thể hiện rõ rằng chúng đang gặp vấn đề về răng miệng. Tuy nhiên, ba mẹ có thể nhận biết qua một số dấu hiệu sau:
 - Hơi thở có mùi hôi bất thường
 - Răng ngả vàng hoặc xuất hiện mảng nâu
@@ -2635,7 +2635,7 @@ Thức ăn phù hợp và hạn chế đồ ăn quá mềm có thể góp phần
 ### Kiểm tra định kỳ
 Quan sát màu sắc răng, nướu và hơi thở của thú cưng để phát hiện sớm các dấu hiệu bất thường.
 ## Chăm sóc răng miệng cho thú cưng tại PawCare
-!/images/pawie/tintuc/bai-11-2.webp
+!/images/pawcare/tintuc/bai-11-2.webp
 Tại PawCare, chúng tôi hiểu rằng sức khỏe răng miệng ảnh hưởng trực tiếp đến chất lượng cuộc sống của mỗi bé cưng.
 Vì vậy, dịch vụ làm sạch răng tại PawCare được thực hiện với tiêu chí:
 - Nhẹ nhàng và hạn chế gây căng thẳng cho thú cưng
@@ -2668,11 +2668,11 @@ Các dịch vụ phổ biến thường bao gồm tắm bằng sản phẩm chuy
 Da là cơ quan lớn nhất trên cơ thể thú cưng và đóng vai trò bảo vệ khỏi các tác nhân gây hại từ môi trường. Khi da và lông không được chăm sóc đúng cách, bụi bẩn, vi khuẩn và ký sinh trùng có thể tích tụ, làm tăng nguy cơ mắc các bệnh ngoài da.
 Đặc biệt tại Việt Nam, khí hậu nóng ẩm quanh năm tạo điều kiện thuận lợi cho nấm da, ve rận và các bệnh lý về da phát triển. Việc đưa thú cưng đi spa định kỳ giúp loại bỏ các yếu tố gây hại, giữ cho làn da thông thoáng và bộ lông luôn sạch sẽ.
 Ngoài ra, quá trình chải lông và loại bỏ lông chết còn giúp giảm đáng kể lượng lông rụng trong nhà, một vấn đề khiến nhiều người nuôi đau đầu.
-!/images/pawie/tintuc/bai-5-0.webp
+!/images/pawcare/tintuc/bai-5-0.webp
 ## Những dấu hiệu cho thấy thú cưng cần đến Spa ngay
 Không phải lúc nào chó mèo cũng biểu hiện rõ ràng khi cơ thể đang gặp vấn đề. Tuy nhiên, có một số dấu hiệu mà chủ nuôi nên chú ý như lông bết dính, xuất hiện mùi hôi kéo dài, gãi liên tục, da đỏ bất thường hoặc rụng lông nhiều hơn bình thường.
 Khi xuất hiện những biểu hiện này, việc đưa thú cưng đến các cửa hàng chăm sóc thú cưng chuyên nghiệp sẽ giúp xác định nguyên nhân và có hướng xử lý phù hợp trước khi tình trạng trở nên nghiêm trọng hơn.
-!/images/pawie/tintuc/bai-5-1.webp
+!/images/pawcare/tintuc/bai-5-1.webp
 ## Spa định kỳ giúp phát hiện sớm các vấn đề sức khỏe
 Một lợi ích quan trọng nhưng thường bị bỏ qua của dịch vụ spa thú cưng là khả năng hỗ trợ phát hiện sớm các dấu hiệu bất thường.
 Trong quá trình chăm sóc, nhân viên grooming thường tiếp xúc trực tiếp với toàn bộ cơ thể của thú cưng. Nhờ đó, họ có thể nhận biết các dấu hiệu như nấm da, ve rận, viêm tai, khối u dưới da hoặc các vết thương nhỏ mà chủ nuôi khó phát hiện tại nhà.
@@ -2685,9 +2685,9 @@ Việc xây dựng lịch chăm sóc phù hợp sẽ giúp hạn chế nhiều v
 ## Lựa chọn petshop chuyên nghiệp để đảm bảo an toàn cho thú cưng
 Không phải tất cả các cơ sở chăm sóc thú cưng đều có chất lượng dịch vụ như nhau. Một petshop uy tín cần có đội ngũ nhân viên được đào tạo bài bản, sử dụng sản phẩm phù hợp với từng loại da lông và đảm bảo quy trình vệ sinh nghiêm ngặt.
 Ngoài ra, môi trường chăm sóc sạch sẽ, trang thiết bị hiện đại và sự tận tâm trong quá trình phục vụ cũng là những yếu tố quan trọng giúp thú cưng có trải nghiệm thoải mái và an toàn.
-!/images/pawie/tintuc/bai-5-2.webp`,
+!/images/pawcare/tintuc/bai-5-2.webp`,
 
-  'news-38': `!/images/pawie/tintuc/bai-6-1.webp
+  'news-38': `!/images/pawcare/tintuc/bai-6-1.webp
 Thú cưng không chỉ là vật nuôi mà còn là một thành viên trong gia đình. Chính vì vậy, việc lựa chọn một địa chỉ chăm sóc uy tín, an toàn và chuyên nghiệp luôn là mối quan tâm của nhiều chủ nuôi.
 PawCare ra đời với mong muốn mang đến hệ sinh thái chăm sóc thú cưng toàn diện, bao gồm Spa, Grooming, Pet Hotel, Daycare và các dịch vụ hỗ trợ dành cho chó mèo.
 ## Dịch vụ tắm và vệ sinh thú cưng
@@ -2699,7 +2699,7 @@ Dịch vụ bao gồm:
 - Vệ sinh tai, mắt và bàn chân.
 - Cắt móng an toàn.
 - Kiểm tra tình trạng da và lông.
-!/images/pawie/tintuc/bai-6-2.webp
+!/images/pawcare/tintuc/bai-6-2.webp
 ## Dịch vụ Grooming và tỉa lông tạo kiểu
 Đội ngũ Groomer tại PawCare được đào tạo bài bản, giúp các bé luôn sạch sẽ, gọn gàng và phù hợp với từng giống chó mèo.
 Các dịch vụ grooming bao gồm:
@@ -2716,7 +2716,7 @@ Các bé được:
 - Vận động và vui chơi phù hợp.
 - Cập nhật hình ảnh thường xuyên cho chủ nuôi.
 ## Daycare giữ thú cưng trong ngày
-!/images/pawie/tintuc/bai-6-3.webp
+!/images/pawcare/tintuc/bai-6-3.webp
 Đối với những khách hàng bận rộn, PawCare cung cấp dịch vụ Daycare giúp các bé có môi trường vui chơi và được chăm sóc trong thời gian chủ nuôi làm việc hoặc có việc cá nhân.
 ## Cạo vôi răng và chăm sóc răng miệng
 Sức khỏe răng miệng ảnh hưởng trực tiếp đến chất lượng cuộc sống của thú cưng.
@@ -2740,14 +2740,14 @@ Nếu bạn đang tìm kiếm một địa chỉ chăm sóc thú cưng uy tín, 
   'news-39': `Da là cơ quan lớn nhất trên cơ thể chó mèo và cũng là “hàng rào bảo vệ” đầu tiên trước các tác nhân từ môi trường. Tuy nhiên, nhiều chủ nuôi chỉ thực sự quan tâm khi thú cưng xuất hiện các dấu hiệu như ngứa ngáy, rụng lông, nổi mẩn đỏ hoặc có mùi hôi bất thường. Trên thực tế, các bệnh ngoài da là một trong những vấn đề sức khỏe phổ biến nhất ở chó mèo và hoàn toàn có thể phòng ngừa nếu được chăm sóc đúng cách.
 Đặc biệt tại TP.HCM, nơi có khí hậu nóng ẩm quanh năm và mùa mưa kéo dài nhiều tháng, nguy cơ mắc các bệnh về da ở thú cưng càng tăng cao. Vậy làm thế nào để bảo vệ chó mèo khỏi các bệnh ngoài da? Hãy cùng PawCare tìm hiểu những nguyên nhân phổ biến và các biện pháp phòng ngừa hiệu quả nhất.
 ## Những bệnh ngoài da thường gặp ở chó mèo
-!/images/pawie/tintuc/bai-0-0.webp
+!/images/pawcare/tintuc/bai-0-0.webp
 Trước khi tìm hiểu cách phòng tránh, người nuôi cần biết những bệnh da liễu nào thường xuất hiện ở thú cưng.
 ### Nấm Da
-!/images/pawie/tintuc/bai-0-1.webp
+!/images/pawcare/tintuc/bai-0-1.webp
 Nấm da là tình trạng khá phổ biến, đặc biệt ở chó mèo sống trong môi trường có độ ẩm cao. Các dấu hiệu thường gặp bao gồm rụng lông từng mảng, da bong tróc, xuất hiện các vùng da đỏ hoặc có vảy trắng.
 Nếu không điều trị sớm, nấm có thể lây lan sang các vùng khác trên cơ thể và thậm chí lây sang vật nuôi khác trong nhà.
 ### Viêm da dị ứng
-!/images/pawie/tintuc/bai-0-2.webp
+!/images/pawcare/tintuc/bai-0-2.webp
 Viêm da dị ứng có thể xuất phát từ nhiều nguyên nhân như thức ăn, phấn hoa, bụi bẩn, hóa chất tẩy rửa hoặc côn trùng cắn. Chó mèo thường gãi liên tục, liếm chân nhiều hoặc cọ người vào đồ vật để giảm cảm giác khó chịu.
 ### Ve rận và bọ chét
 Đây là những ký sinh trùng gây ra tình trạng ngứa ngáy, kích ứng da và có thể dẫn đến viêm nhiễm nếu không được xử lý kịp thời. Ve rận đặc biệt phát triển mạnh trong điều kiện nóng ẩm.
@@ -2795,14 +2795,14 @@ Nếu chó mèo xuất hiện một trong những dấu hiệu dưới đây, ch
 - Có vết thương hoặc chảy dịch trên da.
 Việc phát hiện sớm giúp quá trình điều trị đơn giản và tiết kiệm chi phí hơn rất nhiều.
 ## PawCare – đồng hành cùng thú cưng trong việc chăm sóc da lông
-!/images/pawie/tintuc/bai-0-3.webp
+!/images/pawcare/tintuc/bai-0-3.webp
 Đối với những chủ nuôi chó mèo, việc chăm sóc da lông định kỳ là một trong những cách hiệu quả nhất để phòng ngừa các bệnh ngoài da. Tại PawCare, thú cưng được chăm sóc bởi đội ngũ giàu kinh nghiệm với các dịch vụ tắm sấy, vệ sinh tai, cắt móng, dưỡng lông và grooming chuyên nghiệp.
 Thông qua việc kiểm tra thường xuyên tình trạng da và lông, nhiều vấn đề có thể được phát hiện từ sớm trước khi ảnh hưởng đến sức khỏe của thú cưng.
 Các bệnh ngoài da ở chó mèo tuy phổ biến nhưng hoàn toàn có thể phòng tránh bằng việc chăm sóc đúng cách. Một môi trường sống sạch sẽ, chế độ dinh dưỡng cân bằng, kiểm soát ký sinh trùng và chăm sóc lông định kỳ sẽ giúp thú cưng luôn khỏe mạnh, năng động và sở hữu bộ lông đẹp quanh năm.
 Đừng đợi đến khi thú cưng xuất hiện các dấu hiệu bất thường mới bắt đầu quan tâm. Việc phòng bệnh từ sớm luôn là giải pháp hiệu quả và tiết kiệm nhất cho mọi người nuôi thú cưng.`,
 
   'news-40': `Chó chảy nước mắt là tình trạng phổ biến nhưng có thể là dấu hiệu của các vấn đề sức khỏe nghiêm trọng. Hiểu rõ nguyên nhân và cách điều trị sẽ giúp bảo vệ đôi mắt của chó một cách tốt nhất.
-!/images/pawie/tintuc/bai-13-0.webp
+!/images/pawcare/tintuc/bai-13-0.webp
 ## 1. Nguyên nhân chó chảy nước mắt
 Có nhiều nguyên nhân khiến chó bị chảy nước mắt, bao gồm:
 - Kích ứng do bụi bẩn, dị vật: Lông, bụi hoặc hóa chất có thể làm mắt chó bị kích thích và tiết nước nhiều hơn.
@@ -2880,7 +2880,7 @@ Rối loạn tiêu hóa ở mèo là một tình trạng phổ biến nhưng n�
 "Ai sẽ chăm sóc bé khi mình vắng nhà?" Để thú cưng ở nhà một mình trong nhiều ngày có thể khiến các bé gặp phải nhiều vấn đề về sức khỏe, tâm lý và an toàn. Chính vì vậy, lựa chọn một dịch vụ trông giữ thú cưng uy tín trong dịp lễ, Tết là giải pháp được nhiều gia đình hiện đại tin tưởng.
 Tại PawCare, chúng tôi cung cấp dịch vụ trông giữ chó mèo xuyên Tết Âm lịch và Dương lịch, giúp ba mẹ hoàn toàn yên tâm tận hưởng kỳ nghỉ trong khi các bé vẫn được chăm sóc chu đáo mỗi ngày.
 ## Vì sao không nên để thú cưng ở nhà một mình trong dịp Tết?
-!/images/pawie/tintuc/bai-3-0.webp
+!/images/pawcare/tintuc/bai-3-0.webp
 Nhiều người cho rằng chỉ cần chuẩn bị đủ thức ăn và nước uống là thú cưng có thể ở nhà vài ngày. Tuy nhiên, thực tế các bé vẫn cần được theo dõi và chăm sóc thường xuyên. Một số rủi ro có thể xảy ra khi thú cưng ở nhà một mình quá lâu:
 - Thiếu sự giám sát
 - Thú cưng có thể gặp các vấn đề như:
@@ -2899,7 +2899,7 @@ Nhiều người cho rằng chỉ cần chuẩn bị đủ thức ăn và nướ
 - Việc không được vận động, vui chơi và tương tác có thể ảnh hưởng đến sức khỏe thể chất lẫn tinh thần của thú cưng.
 ## Dịch vụ trông giữ thú cưng xuyên Tết tại PawCare có gì đặc biệt?
 ### Mô hình Hotel không nhốt chuồng
-!/images/pawie/tintuc/bai-3-1.webp
+!/images/pawcare/tintuc/bai-3-1.webp
 Điểm khác biệt lớn nhất tại PawCare là mô hình lưu trú không nhốt chuồng. Các bé được sinh hoạt trong không gian chung rộng rãi, sạch sẽ và an toàn thay vì phải ở trong lồng suốt cả ngày. Điều này giúp:
 - Giảm căng thẳng khi xa gia đình.
 - Duy trì hoạt động thể chất.

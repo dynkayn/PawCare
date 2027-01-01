@@ -12,8 +12,8 @@ export default function SpaceGallery() {
 
   return (
     <section className="relative overflow-hidden py-16 md:py-20">
-      <img src="/images/pawie/trangchu/song-trai.webp" alt="" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 hidden w-28 lg:block" />
-      <img src="/images/pawie/trangchu/song-phai.webp" alt="" aria-hidden="true" className="pointer-events-none absolute right-0 top-0 hidden w-28 lg:block" />
+      <img src="/images/pawcare/trangchu/song-trai.webp" alt="" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 hidden w-28 lg:block" />
+      <img src="/images/pawcare/trangchu/song-phai.webp" alt="" aria-hidden="true" className="pointer-events-none absolute right-0 top-0 hidden w-28 lg:block" />
 
       <div className="container-page relative">
         <PawHeading title={content.galleryTitle || 'Không gian'} subtitle={content.gallerySubtitle} />

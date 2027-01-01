@@ -77,3 +77,13 @@ export async function mockGetUserDetail(id) {
     orders: db.orders.filter((o) => o.userId === id),
   }
 }
+
+export async function mockResetCustomerPassword(id, newPassword) {
+  await delay()
+  const db = getDb()
+  const user = db.users.find((u) => u.id === id && u.role === 'customer')
+  if (!user) fail('Không tìm thấy khách hàng', 404)
+  user.password = newPassword
+  saveDb()
+  return { message: 'Đã đặt mật khẩu mới cho khách' }
+}

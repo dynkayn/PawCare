@@ -40,9 +40,9 @@ export default function RegisterService() {
     <section className="relative overflow-hidden bg-gradient-to-b from-cream-100 via-[#C7D6EE] to-[#6F92D8] py-16 md:py-24">
       {/* Trang tri: nen hinh ve va hai con meo hai ben */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <img src="/images/pawie/trangchu/nen-dang-ky.webp" alt="" loading="lazy" className="absolute inset-0 hidden h-full w-full object-fill lg:block" />
-        <img src="/images/pawie/trangchu/meo-1.webp" alt="" loading="lazy" className="absolute bottom-[18%] left-[4%] hidden w-[clamp(150px,15vw,230px)] lg:block" />
-        <img src="/images/pawie/trangchu/meo-2.webp" alt="" loading="lazy" className="absolute bottom-[18%] right-[5%] hidden w-[clamp(130px,13vw,200px)] lg:block" />
+        <img src="/images/pawcare/trangchu/nen-dang-ky.webp" alt="" loading="lazy" className="absolute inset-0 hidden h-full w-full object-fill lg:block" />
+        <img src="/images/pawcare/trangchu/meo-1.webp" alt="" loading="lazy" className="absolute bottom-[18%] left-[4%] hidden w-[clamp(150px,15vw,230px)] lg:block" />
+        <img src="/images/pawcare/trangchu/meo-2.webp" alt="" loading="lazy" className="absolute bottom-[18%] right-[5%] hidden w-[clamp(130px,13vw,200px)] lg:block" />
       </div>
 
       <div className="container-page relative">

@@ -8,6 +8,7 @@ import ErrorBoundary from './components/common/ErrorBoundary'
 import { AuthProvider } from './context/AuthContext'
 import { LogoutProvider } from './context/LogoutContext'
 import { CartProvider } from './context/CartContext'
+import { FavoritesProvider } from './context/FavoritesContext'
 import { SettingsProvider } from './context/SettingsContext'
 import { HomeContentProvider } from './context/HomeContentContext'
 import './index.css'
@@ -20,11 +21,13 @@ createRoot(document.getElementById('root')).render(
           <HomeContentProvider>
             <AuthProvider>
               <CartProvider>
-                <LogoutProvider>
-                  <ErrorBoundary>
-                    <App />
-                  </ErrorBoundary>
-                </LogoutProvider>
+                <FavoritesProvider>
+                  <LogoutProvider>
+                    <ErrorBoundary>
+                      <App />
+                    </ErrorBoundary>
+                  </LogoutProvider>
+                </FavoritesProvider>
                 <AppToaster />
               </CartProvider>
             </AuthProvider>

@@ -1,26 +1,7 @@
-import { useReducer } from 'react'
-import { useAuth } from '../context/AuthContext'
+import { useFavorites } from '../context/FavoritesContext'
 
-function readIds(key) {
-  try {
-    return JSON.parse(window.localStorage.getItem(key)) || []
-  } catch {
-    return []
-  }
-}
-
-// San pham yeu thich, luu rieng cho tung tai khoan tren trinh duyet nay
+// Trang thai yeu thich cua mot san pham: [dangThich, doiTrangThai]
 export function useFavorite(productId) {
-  const { user } = useAuth()
-  const [, refresh] = useReducer((n) => n + 1, 0)
-  const key = `pawcare.favorites.${user?.id || 'guest'}`
-  const liked = readIds(key).includes(productId)
-
-  function toggleFavorite() {
-    const ids = readIds(key).filter((id) => id !== productId)
-    window.localStorage.setItem(key, JSON.stringify(liked ? ids : [...ids, productId]))
-    refresh()
-  }
-
-  return [liked, toggleFavorite]
+  const { items, toggle } = useFavorites()
+  return [items.some((p) => p.id === productId), () => toggle(productId)]
 }

@@ -21,6 +21,7 @@ import {
   isDateKey,
 } from '../utils/datetime.js'
 import { vnIncludes } from '../utils/vnSearch.js'
+import { withBookingLock } from '../utils/bookingLock.js'
 
 export const CANCEL_WINDOW_HOURS = 2
 // So ngay toi da duoc dat truoc (khop voi lich 30 ngay o giao dien)
@@ -232,7 +233,12 @@ export async function getAvailabilityDays({ serviceId }) {
   })
 }
 
-export async function createAppointment(userId, { serviceId, petId, startTime, note }) {
+// Kiem tra cho trong va luu lich phai chay lien mach, neu khong cac yeu cau cung luc se cung thay con cho
+export function createAppointment(userId, payload) {
+  return withBookingLock(() => bookAppointment(userId, payload))
+}
+
+async function bookAppointment(userId, { serviceId, petId, startTime, note }) {
   const service = await Service.findById(serviceId)
   if (!service || service.isActive === false) throw ApiError.notFound('Không tìm thấy dịch vụ')
 
@@ -365,7 +371,11 @@ export async function cancelAppointment(userId, id) {
   return serialize(appointment)
 }
 
-export async function rescheduleAppointment(userId, id, { startTime }) {
+export function rescheduleAppointment(userId, id, payload) {
+  return withBookingLock(() => moveAppointment(userId, id, payload))
+}
+
+async function moveAppointment(userId, id, { startTime }) {
   const appointment = await Appointment.findById(id)
   if (!appointment) throw ApiError.notFound('Không tìm thấy lịch hẹn')
   if (String(appointment.userId) !== String(userId)) {

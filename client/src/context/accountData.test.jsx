@@ -8,6 +8,7 @@ import { useFavorite } from '../hooks/useFavorite'
 import { MemoryRouter } from 'react-router-dom'
 import { AuthProvider, CHAT_KEY, useAuth } from './AuthContext'
 import { CartProvider, useCart } from './CartContext'
+import { FavoritesProvider } from './FavoritesContext'
 import { createFakeCartServer } from '../test/fakeCartServer'
 
 vi.mock('../api/auth.api', () => ({ getMe: vi.fn(), login: vi.fn(), register: vi.fn() }))
@@ -22,6 +23,22 @@ vi.mock('../api/cart.api', () => {
   )
 })
 server.current = createFakeCartServer({ a: A, b: B })
+
+// May chu yeu thich gia: moi tai khoan mot danh sach
+const favorites = vi.hoisted(() => ({}))
+vi.mock('../api/favorites.api', () => {
+  const list = () => {
+    const owner = window.localStorage.getItem('pawcare.token')
+    favorites[owner] = favorites[owner] || []
+    return favorites[owner]
+  }
+  const result = () => ({ items: list().map((id) => ({ id })) })
+  return {
+    getFavorites: async () => result(),
+    addFavorite: async (id) => { if (!list().includes(id)) list().push(id); return result() },
+    removeFavorite: async (id) => { list().splice(list().indexOf(id), 1); return result() },
+  }
+})
 
 function Shop() {
   const auth = useAuth()
@@ -49,8 +66,10 @@ function setup() {
     <MemoryRouter>
       <AuthProvider>
         <CartProvider>
-          <Shop />
-          <ChatWidget />
+          <FavoritesProvider>
+            <Shop />
+            <ChatWidget />
+          </FavoritesProvider>
         </CartProvider>
       </AuthProvider>
     </MemoryRouter>
@@ -63,6 +82,7 @@ function setup() {
 const cart = () => screen.getByTestId('cart').textContent
 
 beforeEach(() => {
+  Object.keys(favorites).forEach((key) => delete favorites[key])
   server.current.reset()
   window.localStorage.clear()
   window.sessionStorage.clear()
@@ -130,10 +150,14 @@ it('gop gio loi thi giu san pham tren trinh duyet de lan sau gop lai', async () 
 
 it('yeu thich duoc luu theo tung tai khoan', async () => {
   const click = setup()
-  await click('vào u1', 'tim', 'thoát')
+  await click('vào u1', 'tim')
+  await waitFor(() => expect(screen.getByTestId('liked')).toHaveTextContent('thích'))
+  await click('thoát')
   expect(screen.getByTestId('liked')).toHaveTextContent('chưa')
-  await click('vào u1')
-  expect(screen.getByTestId('liked')).toHaveTextContent('thích')
+  await click('vào u2')
+  expect(screen.getByTestId('liked')).toHaveTextContent('chưa')
+  await click('thoát', 'vào u1')
+  await waitFor(() => expect(screen.getByTestId('liked')).toHaveTextContent('thích'))
 })
 
 it('khung chat giu khi vua dang nhap, xoa khi dang xuat', async () => {

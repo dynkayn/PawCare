@@ -9,11 +9,14 @@ import { buildProducts } from './seed/products'
 import { buildOrders } from './seed/orders'
 
 let memoryDb = null
-const CATALOG_VERSION = 'pawie-2026'
-const OLD = (name) => `/images/pawie/${name}`
+const CATALOG_VERSION = 'pawcare-2026'
+const OLD = (name) => `/images/pawcare/${name}`
 const OLD_BANNERS = ['hero-1.png', 'hero-2.png', 'gallery-3.png'].map(OLD)
 const OLD_GALLERY = ['gallery-1.png', 'gallery-2.jpg', 'gallery-3.png', 'hero-1.png', 'hero-2.png', 'pet-1.png'].map(OLD)
-const SERVICES_VERSION = 'pawie-dichvu-2026'
+const SERVICES_VERSION = 'pawcare-dichvu-2026'
+
+// Thu muc anh da doi ten: sua duong dan trong du lieu da luu tu truoc
+const renameImages = (db) => JSON.parse(JSON.stringify(db).replaceAll('/images/pawie/', '/images/pawcare/'))
 
 // Dam bao cac khoa duoc them moi ton tai trong db da luu tu phien truoc
 function migrate(db) {
@@ -54,7 +57,7 @@ function migrate(db) {
 
 export function getDb() {
   if (!memoryDb) {
-    memoryDb = migrate(readDb() || createSeedDb())
+    memoryDb = migrate(renameImages(readDb() || createSeedDb()))
     writeDb(memoryDb)
   }
   return memoryDb

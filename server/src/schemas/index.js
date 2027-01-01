@@ -35,15 +35,19 @@ export const changePasswordSchema = z.object({
   newPassword: passwordSchema,
 })
 
+export const resetPasswordSchema = z.object({
+  newPassword: passwordSchema,
+})
+
 export const petSchema = z.object({
   name: z.string().trim().min(1, 'Vui lòng nhập tên thú cưng'),
   species: z.enum(['dog', 'cat', 'other'], {
-    errorMap: () => ({ message: 'Vui lòng chọn loài thú cưng' }),
+    error: 'Vui lòng chọn loài thú cưng',
   }),
   breed: z.string().trim().min(1, 'Vui lòng nhập giống'),
   birthDate: z.string().min(1, 'Vui lòng chọn ngày sinh'),
   weight: z.coerce
-    .number({ invalid_type_error: 'Cân nặng phải là số' })
+    .number({ error: (issue) => (issue.input === undefined ? undefined : 'Cân nặng phải là số') })
     .gt(0, 'Cân nặng phải lớn hơn 0')
     .max(100, 'Cân nặng tối đa 100 kg'),
   note: z.string().optional().default(''),
@@ -63,7 +67,7 @@ const textLines = z.array(z.string().trim().min(1)).max(30).optional()
 export const serviceSchema = z.object({
   name: nameField('Tên dịch vụ'),
   type: z.enum(['grooming', 'checkup', 'vaccine', 'boarding'], {
-    errorMap: () => ({ message: 'Vui lòng chọn loại dịch vụ' }),
+    error: 'Vui lòng chọn loại dịch vụ',
   }),
   description: z.string().trim().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
   duration: z.coerce.number().gt(0, 'Thời lượng phải lớn hơn 0'),
@@ -80,7 +84,7 @@ export const productSchema = z.object({
   name: nameField('Tên sản phẩm'),
   categoryId: z.string().min(1, 'Vui lòng chọn danh mục'),
   petType: z.enum(['dog', 'cat', 'other'], {
-    errorMap: () => ({ message: 'Vui lòng chọn loài thú cưng' }),
+    error: 'Vui lòng chọn loài thú cưng',
   }),
   brand: z.string().trim().min(1, 'Vui lòng nhập thương hiệu'),
   description: z.string().trim().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
@@ -132,7 +136,7 @@ export const orderSchema = z.object({
 })
 
 const cartQty = z.coerce
-  .number({ invalid_type_error: 'Số lượng phải là số' })
+  .number({ error: (issue) => (issue.input === undefined ? undefined : 'Số lượng phải là số') })
   .int('Số lượng phải là số nguyên')
   .min(1, 'Số lượng tối thiểu là 1')
   .max(999, 'Số lượng tối đa là 999')

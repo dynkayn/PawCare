@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { validate } from '../middlewares/validate.js'
+import { validate, validatePartial } from '../middlewares/validate.js'
 import { requireAuth, requireAdmin, optionalAuth, isAdmin } from '../middlewares/auth.js'
 import { productSchema, categorySchema } from '../schemas/index.js'
 import {
@@ -51,7 +51,7 @@ productRouter.put(
   '/:id',
   requireAuth,
   requireAdmin,
-  validate(productSchema.partial()),
+  validatePartial(productSchema),
   asyncHandler(async (req, res) => {
     res.json(await updateProduct(req.params.id, req.body))
   })

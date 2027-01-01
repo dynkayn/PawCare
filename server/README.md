@@ -34,9 +34,9 @@ Kiểm tra: `GET http://localhost:5000/api/health` → `{ "status": "ok" }`.
 | Biến | Mặc định | Ý nghĩa |
 | --- | --- | --- |
 | `PORT` | `5000` | Cổng chạy server |
-| `NODE_ENV` | `development` | `production` sẽ tắt morgan và chặn reset dữ liệu mẫu |
+| `NODE_ENV` | `production` | Để trống được coi là `production`: tắt morgan, chặn nạp và reset dữ liệu mẫu |
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/pawcare` | Chuỗi kết nối MongoDB |
-| `JWT_SECRET` | — | Khóa ký token, **bắt buộc đổi khi deploy** |
+| `JWT_SECRET` | — | Khóa ký token. Khi chạy thật phải là chuỗi riêng từ 32 ký tự, nếu không server không khởi động |
 | `JWT_EXPIRES_IN` | `7d` | Hạn token |
 | `CORS_ORIGIN` | `http://localhost:5173` | Origin của frontend |
 

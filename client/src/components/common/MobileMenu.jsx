@@ -42,6 +42,7 @@ export default function MobileMenu({ open, onClose }) {
     { to: ROUTES.pets, label: 'Thú cưng của tôi' },
     { to: ROUTES.appointments, label: 'Lịch hẹn của tôi' },
     { to: ROUTES.orders, label: 'Đơn hàng của tôi' },
+    { to: ROUTES.favorites, label: 'Sản phẩm yêu thích' },
     ...(isAdmin ? [{ to: ROUTES.admin, label: 'Trang quản trị' }] : []),
   ]
 

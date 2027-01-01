@@ -10,11 +10,27 @@ function required(name, fallback) {
   return value
 }
 
+// Khong khai bao NODE_ENV thi coi nhu chay that, de khong vo tinh mo cac tinh nang danh cho phat trien
+const nodeEnv = process.env.NODE_ENV || 'production'
+export const isDev = nodeEnv === 'development' || nodeEnv === 'test'
+
+const DEV_SECRET = 'pawcare_dev_secret'
+const PUBLIC_SECRETS = [DEV_SECRET, 'thay_bang_chuoi_bi_mat_khong_bao_lo']
+
+function jwtSecret() {
+  if (isDev) return required('JWT_SECRET', DEV_SECRET)
+  const value = required('JWT_SECRET')
+  if (PUBLIC_SECRETS.includes(value) || value.length < 32) {
+    throw new Error('JWT_SECRET khi chạy thật phải là chuỗi bí mật riêng, dài ít nhất 32 ký tự')
+  }
+  return value
+}
+
 export const env = {
   port: Number(required('PORT', '5000')),
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv,
   mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/pawcare'),
-  jwtSecret: required('JWT_SECRET', 'pawcare_dev_secret'),
+  jwtSecret: jwtSecret(),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
 
@@ -44,5 +60,4 @@ export const env = {
   clientUrl: process.env.CLIENT_URL || process.env.CORS_ORIGIN || 'http://localhost:5173',
 }
 
-export const isDev = env.nodeEnv !== 'production'
 export const TIMEZONE = 'Asia/Ho_Chi_Minh'

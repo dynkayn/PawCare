@@ -5,6 +5,7 @@ import {
   mockUpdateSettings,
   mockGetUsers,
   mockGetUserDetail,
+  mockResetCustomerPassword,
 } from '../mocks/settings.mock'
 
 export function getSettings() {
@@ -25,4 +26,9 @@ export function getUsers(params = {}) {
 export function getUserDetail(id) {
   if (USE_MOCK) return mockGetUserDetail(id)
   return http.get(`/admin/users/${id}`).then((r) => r.data)
+}
+
+export function resetCustomerPassword(id, newPassword) {
+  if (USE_MOCK) return mockResetCustomerPassword(id, newPassword)
+  return http.put(`/admin/users/${id}/password`, { newPassword }).then((r) => r.data)
 }
