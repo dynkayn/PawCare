@@ -1,46 +1,63 @@
-// Sinh 60 lich hen mau trong 90 ngay
+// Sinh 60 lich hen mau, tu 75 ngay truoc den khoang 2 tuan toi.
+// Moi lich khop voi du lieu that: thu cung thuoc dung khach, gia theo bac can nang,
+// thoi luong theo dich vu. Giong het server/src/seed/data.js.
 import dayjs from 'dayjs'
 import timezone from 'dayjs/plugin/timezone'
 import utc from 'dayjs/plugin/utc'
+import { SEED_PETS } from './pets'
+import { SEED_SERVICES } from './services'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
 
 const TZ = 'Asia/Ho_Chi_Minh'
 
-const USERS = ['usr-cus-1', 'usr-cus-2', 'usr-cus-3']
-const PETS = ['pet-1', 'pet-2', 'pet-3', 'pet-4', 'pet-5', 'pet-6', 'pet-7']
 const SERVICES = ['srv-1', 'srv-2', 'srv-3', 'srv-4', 'srv-5', 'srv-6', 'srv-7', 'srv-8', 'srv-9']
-const STATUSES = ['pending', 'confirmed', 'completed', 'cancelled']
-const PRICES = [180000, 250000, 320000, 420000, 250000, 350000, 280000, 420000, 300000]
+const COUNT = 60
+const PAST_DAYS = 75
+
+function tierPrice(service, weight) {
+  const tiers = service.priceTiers || []
+  const found = tiers.find((t) => weight >= t.minKg && (t.maxKg == null || weight <= t.maxKg))
+  return (found || tiers[tiers.length - 1] || { price: 0 }).price
+}
+
+// Lich da qua: phan lon hoan thanh, mot phan bi huy.
+// Lich sap toi: cho xac nhan / da xac nhan, thinh thoang bi huy.
+function seedStatus(i, isPast) {
+  if (i % 4 === 3) return 'cancelled'
+  if (isPast) return 'completed'
+  return i % 2 === 0 ? 'pending' : 'confirmed'
+}
 
 export function buildAppointments() {
   const now = dayjs().tz(TZ)
   const items = []
-  for (let i = 0; i < 60; i += 1) {
-    const daysAgo = Math.floor((i * 90) / 60)
+  for (let i = 0; i < COUNT; i += 1) {
+    const dayOffset = Math.floor((i * 90) / COUNT) - PAST_DAYS
     const slot = 9 + ((i * 3) % 9)
     const start = now
-      .subtract(daysAgo, 'day')
+      .add(dayOffset, 'day')
       .hour(slot)
       .minute(i % 2 === 0 ? 0 : 30)
       .second(0)
       .millisecond(0)
-    const serviceIndex = i % SERVICES.length
-    const status = STATUSES[i % STATUSES.length]
-    const duration = [90, 120, 120, 150, 45, 60, 30, 30, 1440][serviceIndex]
+    const pet = SEED_PETS[i % SEED_PETS.length]
+    const service = SEED_SERVICES.find((s) => s.id === SERVICES[i % SERVICES.length])
+    const end = start.add(service.duration, 'minute')
+    const status = seedStatus(i, end.valueOf() < Date.now())
     items.push({
       id: `apt-${i + 1}`,
-      userId: USERS[i % USERS.length],
-      petId: PETS[i % PETS.length],
-      serviceId: SERVICES[serviceIndex],
+      userId: pet.ownerId,
+      petId: pet.id,
+      serviceId: service.id,
       startTime: start.toISOString(),
-      endTime: start.add(duration, 'minute').toISOString(),
+      endTime: end.toISOString(),
       status,
       note: i % 5 === 0 ? 'Vui lòng gọi trước khi đến.' : '',
-      totalPrice: PRICES[serviceIndex],
+      totalPrice: tierPrice(service, pet.weight),
       paymentStatus: status === 'completed' ? 'paid' : 'unpaid',
-      paidAt: status === 'completed' ? start.add(duration, 'minute').toISOString() : null,
+      paidAt: status === 'completed' ? end.toISOString() : null,
     })
   }
   return items

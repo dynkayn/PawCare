@@ -163,47 +163,51 @@ function toTzDate(localMs) {
   return new Date(localMs - TZ_OFFSET_MS)
 }
 
-const APPOINTMENT_USERS = ['usr-cus-1', 'usr-cus-2', 'usr-cus-3']
-const APPOINTMENT_PETS = ['pet-1', 'pet-2', 'pet-3', 'pet-4', 'pet-5', 'pet-6', 'pet-7']
-const APPOINTMENT_SERVICES = [
-  'srv-1',
-  'srv-2',
-  'srv-3',
-  'srv-4',
-  'srv-5',
-  'srv-6',
-  'srv-7',
-  'srv-8',
-  'srv-9',
-]
-const APPOINTMENT_DURATIONS = [90, 120, 120, 150, 45, 60, 30, 30, 1440]
-const APPOINTMENT_PRICES = [180000, 250000, 320000, 420000, 250000, 350000, 280000, 420000, 300000]
-const STATUSES = ['pending', 'confirmed', 'completed', 'cancelled']
+// Moi lich hen mau phai khop voi du lieu that: thu cung thuoc dung khach,
+// gia lay theo bac can nang cua be, thoi luong lay theo dich vu.
+const APPOINTMENT_SERVICES = ['srv-1', 'srv-2', 'srv-3', 'srv-4', 'srv-5', 'srv-6', 'srv-7', 'srv-8', 'srv-9']
+const APPOINTMENT_COUNT = 60
+// Lich rai tu 75 ngay truoc den khoang 2 tuan toi
+const APPOINTMENT_PAST_DAYS = 75
+
+function tierPrice(service, weight) {
+  const tiers = service.priceTiers || []
+  const found = tiers.find((t) => weight >= t.minKg && (t.maxKg == null || weight <= t.maxKg))
+  return (found || tiers[tiers.length - 1] || { price: 0 }).price
+}
+
+// Lich da qua: phan lon hoan thanh, mot phan bi huy.
+// Lich sap toi: cho xac nhan / da xac nhan, thinh thoang bi huy.
+function seedStatus(i, isPast) {
+  if (i % 4 === 3) return 'cancelled'
+  if (isPast) return 'completed'
+  return i % 2 === 0 ? 'pending' : 'confirmed'
+}
 
 export function buildAppointments() {
   const now = nowInTz()
   const items = []
-  for (let i = 0; i < 60; i += 1) {
-    const daysAgo = Math.floor((i * 90) / 60)
+  for (let i = 0; i < APPOINTMENT_COUNT; i += 1) {
+    const dayOffset = Math.floor((i * 90) / APPOINTMENT_COUNT) - APPOINTMENT_PAST_DAYS
     const slot = 9 + ((i * 3) % 9)
     // now da duoc dich +7h nen cac truong UTC chinh la gio dia phuong VN
-    const base = new Date(now.getTime() - daysAgo * 86400000)
+    const base = new Date(now.getTime() + dayOffset * 86400000)
     base.setUTCHours(slot, i % 2 === 0 ? 0 : 30, 0, 0)
     const start = toTzDate(base.getTime())
-    const serviceIndex = i % APPOINTMENT_SERVICES.length
-    const status = STATUSES[i % STATUSES.length]
-    const duration = APPOINTMENT_DURATIONS[serviceIndex]
-    const end = new Date(start.getTime() + duration * 60000)
+    const pet = SEED_PETS[i % SEED_PETS.length]
+    const service = SEED_SERVICES.find((s) => s._id === APPOINTMENT_SERVICES[i % APPOINTMENT_SERVICES.length])
+    const end = new Date(start.getTime() + service.duration * 60000)
+    const status = seedStatus(i, end.getTime() < Date.now())
     items.push({
       _id: `apt-${i + 1}`,
-      userId: APPOINTMENT_USERS[i % APPOINTMENT_USERS.length],
-      petId: APPOINTMENT_PETS[i % APPOINTMENT_PETS.length],
-      serviceId: APPOINTMENT_SERVICES[serviceIndex],
+      userId: pet.ownerId,
+      petId: pet._id,
+      serviceId: service._id,
       startTime: start,
       endTime: end,
       status,
       note: i % 5 === 0 ? 'Vui lòng gọi trước khi đến.' : '',
-      totalPrice: APPOINTMENT_PRICES[serviceIndex],
+      totalPrice: tierPrice(service, pet.weight),
       paymentStatus: status === 'completed' ? 'paid' : 'unpaid',
       paidAt: status === 'completed' ? end : null,
     })
@@ -211,6 +215,7 @@ export function buildAppointments() {
   return items
 }
 
+const ORDER_USERS = ['usr-cus-1', 'usr-cus-2', 'usr-cus-3']
 const ORDER_STATUSES = ['pending', 'shipping', 'completed', 'cancelled']
 
 export function buildOrders() {
@@ -226,7 +231,7 @@ export function buildOrders() {
     const status = ORDER_STATUSES[i % ORDER_STATUSES.length]
     items.push({
       _id: `ord-${i + 1}`,
-      userId: APPOINTMENT_USERS[i % APPOINTMENT_USERS.length],
+      userId: ORDER_USERS[i % ORDER_USERS.length],
       items: orderItems,
       totalPrice: total,
       status,

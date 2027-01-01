@@ -4,7 +4,7 @@ import utc from 'dayjs/plugin/utc'
 import { getDb, saveDb } from './db'
 import { delay, fail, paginate, uid } from './helpers'
 import { computeAvailability, computeAvailabilityDays, isSlotFull } from './availability'
-import { CANCEL_WINDOW_HOURS } from '../utils/constants'
+import { APPOINTMENT_STATUS, CANCEL_WINDOW_HOURS } from '../utils/constants'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
@@ -122,47 +122,66 @@ export async function mockRescheduleAppointment(id, payload) {
   return appointment
 }
 
+// Kem thong tin khach / thu cung / dich vu, cung hinh dang voi API that
+function withDetails(a, db) {
+  const user = db.users.find((u) => u.id === a.userId)
+  const pet = db.pets.find((p) => p.id === a.petId)
+  const service = db.services.find((s) => s.id === a.serviceId)
+  return {
+    ...a,
+    customerName: user ? user.name : 'Khách lạ',
+    customerPhone: user?.phone || '',
+    customerEmail: user?.email || '',
+    petName: pet?.name || '',
+    petSpecies: pet?.species || '',
+    petBreed: pet?.breed || '',
+    petWeight: pet?.weight ?? null,
+    serviceName: service?.name || '',
+    serviceType: service?.type || '',
+    serviceDuration: service?.duration ?? null,
+  }
+}
+
+const normalize = (value) =>
+  String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+
 export async function mockGetAppointments(params = {}) {
   await delay()
   const db = getDb()
-  let items = [...db.appointments]
+  let items = db.appointments.map((a) => withDetails(a, db))
   if (params.status && params.status !== 'all') {
     items = items.filter((a) => a.status === params.status)
   }
-  if (params.serviceId) items = items.filter((a) => a.serviceId === params.serviceId)
-  if (params.date) items = items.filter((a) => a.startTime.slice(0, 10) === params.date)
-  if (params.from) items = items.filter((a) => a.startTime >= params.from)
-  if (params.to) items = items.filter((a) => a.startTime <= params.to)
+  if (params.serviceId && params.serviceId !== 'all') {
+    items = items.filter((a) => a.serviceId === params.serviceId)
+  }
+  // Ngay loc theo gio Viet Nam, giong backend
+  const startMs = (key) => dayjs.tz(String(key).slice(0, 10), TZ).startOf('day').valueOf()
+  const endMs = (key) => dayjs.tz(String(key).slice(0, 10), TZ).endOf('day').valueOf()
+  const at = (a) => new Date(a.startTime).getTime()
+  if (params.date) {
+    items = items.filter((a) => at(a) >= startMs(params.date) && at(a) <= endMs(params.date))
+  } else {
+    if (params.from) items = items.filter((a) => at(a) >= startMs(params.from))
+    if (params.to) items = items.filter((a) => at(a) <= endMs(params.to))
+  }
   if (params.search) {
-    const q = params.search.toLowerCase()
-    items = items.filter((a) => {
-      const user = db.users.find((u) => u.id === a.userId)
-      const pet = db.pets.find((p) => p.id === a.petId)
-      return (
-        (user && user.name.toLowerCase().includes(q)) ||
-        (pet && pet.name.toLowerCase().includes(q)) ||
-        a.id.toLowerCase().includes(q)
-      )
-    })
+    const q = normalize(params.search.trim())
+    items = items.filter((a) =>
+      [a.customerName, a.customerPhone, a.petName, a.id].some((v) => normalize(v).includes(q))
+    )
   }
   items.sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
-  const pageSize = params.pageSize || 10
-  const page = params.page || 1
-  const enriched = items.map((a) => {
-    const user = db.users.find((u) => u.id === a.userId)
-    const pet = db.pets.find((p) => p.id === a.petId)
-    const service = db.services.find((s) => s.id === a.serviceId)
-    return {
-      ...a,
-      customerName: user ? user.name : 'Khách lạ',
-      customerPhone: user ? user.phone : '',
-      petName: pet ? pet.name : '',
-      serviceName: service ? service.name : '',
-    }
-  })
+  const pageSize = Number(params.pageSize) || 10
+  const page = Number(params.page) || 1
   return {
-    items: enriched.slice((page - 1) * pageSize, page * pageSize),
-    total: enriched.length,
+    items: items.slice((page - 1) * pageSize, page * pageSize),
+    total: items.length,
     page,
     pageSize,
   }
@@ -181,7 +200,8 @@ export async function mockUpdateAppointmentStatus(id, payload) {
   }
   const next = payload.status
   if (!flow[appointment.status].includes(next)) {
-    fail(`Không thể chuyển trạng thái từ "${appointment.status}" sang "${next}"`, 400)
+    const label = (k) => APPOINTMENT_STATUS[k]?.label || k
+    fail(`Không thể chuyển trạng thái lịch hẹn từ "${label(appointment.status)}" sang "${label(next)}"`, 400)
   }
   appointment.status = next
   if (next === 'completed') {
@@ -189,5 +209,5 @@ export async function mockUpdateAppointmentStatus(id, payload) {
     appointment.paidAt = new Date().toISOString()
   }
   saveDb()
-  return appointment
+  return withDetails(appointment, db)
 }

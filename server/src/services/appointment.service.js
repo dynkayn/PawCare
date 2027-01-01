@@ -34,6 +34,13 @@ const STATUS_FLOW = {
   cancelled: [],
 }
 
+const STATUS_LABELS = {
+  pending: 'Chờ xử lý',
+  confirmed: 'Đã xác nhận',
+  completed: 'Hoàn thành',
+  cancelled: 'Đã hủy',
+}
+
 // Tim tier gia theo can nang, khong khop thi lay tier cuoi
 export function priceForWeight(service, weight) {
   const tiers = service.priceTiers || []
@@ -441,18 +448,28 @@ export async function listAppointments(query = {}) {
     const service = serviceMap.get(String(a.serviceId))
     return serialize(a, {
       customerName: user ? user.name : 'Khách lạ',
-      customerPhone: user ? user.phone : '',
-      petName: pet ? pet.name : '',
-      serviceName: service ? service.name : '',
+      customerPhone: user?.phone || '',
+      customerEmail: user?.email || '',
+      petName: pet?.name || '',
+      petSpecies: pet?.species || '',
+      petBreed: pet?.breed || '',
+      petWeight: pet?.weight ?? null,
+      serviceName: service?.name || '',
+      serviceType: service?.type || '',
+      serviceDuration: service?.duration ?? null,
     })
   })
 
-  if (search) {
+  const keyword = String(search || '').trim()
+  if (keyword) {
+    const digits = keyword.replace(/\D/g, '')
     enriched = enriched.filter(
       (a) =>
-        vnIncludes(a.customerName, search) ||
-        vnIncludes(a.petName, search) ||
-        vnIncludes(a.id, search)
+        vnIncludes(a.customerName, keyword) ||
+        vnIncludes(a.petName, keyword) ||
+        vnIncludes(a.id, keyword) ||
+        // So dien thoai: bo khoang trang / dau cham khi so khop
+        (digits.length >= 3 && a.customerPhone.replace(/\D/g, '').includes(digits))
     )
   }
 
@@ -471,9 +488,9 @@ export async function updateAppointmentStatus(id, { status }) {
   if (!appointment) throw ApiError.notFound('Không tìm thấy lịch hẹn')
   const allowed = STATUS_FLOW[appointment.status] || []
   if (!allowed.includes(status)) {
-    throw ApiError.badRequest(
-      `Không thể chuyển trạng thái từ "${appointment.status}" sang "${status}"`
-    )
+    const from = STATUS_LABELS[appointment.status] || appointment.status
+    const to = STATUS_LABELS[status] || status
+    throw ApiError.badRequest(`Không thể chuyển trạng thái lịch hẹn từ "${from}" sang "${to}"`)
   }
   appointment.status = status
   if (status === 'completed') {
