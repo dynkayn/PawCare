@@ -72,11 +72,18 @@ repository.
 | Vai trò | Email | Mật khẩu |
 | --- | --- | --- |
 | Quản trị | `admin@pawcare.vn` | `admin123` |
+| Nhân viên cửa hàng | `nhanvien@pawcare.vn` | `nhanvien123` |
 | Khách hàng | `anh@gmail.com` | `khach123` |
 | Khách hàng | `ngoc@gmail.com` | `khach123` |
 | Khách hàng | `long@gmail.com` | `khach123` |
 
 - Khách hàng mở `/admin` sẽ thấy trang **"Không có quyền truy cập"**.
+- **Nhân viên** vào được trang quản trị nhưng chỉ thấy: Lịch hẹn, Đơn hàng, Khách hàng (chỉ xem) và Yêu cầu
+  tư vấn (không xóa). Dashboard doanh thu, dịch vụ, sản phẩm, danh mục, nhận tin, trang chủ, cài đặt, đặt lại
+  mật khẩu khách và quản lý nhân viên chỉ dành cho quản trị viên. Backend chặn cả API, không chỉ ẩn menu.
+- Đổi việc nhân viên được làm: sửa `STAFF_PERMISSIONS` ở `server/src/config/permissions.js` và
+  `client/src/utils/permissions.js` (giữ hai file giống nhau).
+- Admin tạo / đổi mật khẩu / xóa tài khoản nhân viên ở `/admin/nhan-vien`.
 - Chưa đăng nhập mà mở trang cần quyền sẽ bị chuyển về `/dang-nhap` và quay lại đúng trang cũ sau
   khi đăng nhập.
 
@@ -193,15 +200,16 @@ client/
 | `/tai-khoan/don-hang` | Đơn hàng của tôi | Đã đăng nhập |
 | `/tai-khoan/don-hang/:id` | Chi tiết đơn hàng | Đã đăng nhập |
 | `/admin` | Dashboard | Admin |
-| `/admin/lich-hen` | Quản lý lịch hẹn | Admin |
+| `/admin/lich-hen` | Quản lý lịch hẹn | Admin, Nhân viên |
 | `/admin/dich-vu` | Quản lý dịch vụ | Admin |
 | `/admin/san-pham` | Quản lý sản phẩm | Admin |
 | `/admin/danh-muc` | Quản lý danh mục | Admin |
-| `/admin/don-hang` | Quản lý đơn hàng | Admin |
-| `/admin/khach-hang` | Quản lý khách hàng | Admin |
-| `/admin/lien-he` | Yêu cầu tư vấn | Admin |
+| `/admin/don-hang` | Quản lý đơn hàng | Admin, Nhân viên |
+| `/admin/khach-hang` | Quản lý khách hàng | Admin, Nhân viên |
+| `/admin/lien-he` | Yêu cầu tư vấn | Admin, Nhân viên |
 | `/admin/nhan-tin` | Đăng ký nhận tin | Admin |
 | `/admin/trang-chu` | Giao diện trang chủ | Admin |
+| `/admin/nhan-vien` | Quản lý tài khoản nhân viên | Admin |
 | `/admin/cai-dat` | Cài đặt cửa hàng | Admin |
 | `*` | Trang 404 | Công khai |
 

@@ -3,6 +3,7 @@ import { getMe, login, register } from '../api/auth.api'
 import { SESSION_EXPIRED_EVENT } from '../api/http'
 import toast from 'react-hot-toast'
 import { notifySessionExpired } from '../utils/notify'
+import { hasPermission, isBackoffice } from '../utils/permissions'
 
 const AuthContext = createContext(null)
 
@@ -139,6 +140,10 @@ export function AuthProvider({ children }) {
       loading: state.loading,
       isAuthenticated: Boolean(state.user),
       isAdmin: state.user?.role === 'admin',
+      isStaff: state.user?.role === 'staff',
+      // Admin hoac nhan vien: vao duoc khu quan tri
+      isBackoffice: isBackoffice(state.user),
+      can: (permission) => hasPermission(state.user, permission),
       login: handleLogin,
       register: handleRegister,
       logout,

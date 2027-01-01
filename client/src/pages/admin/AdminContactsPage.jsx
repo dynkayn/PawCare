@@ -11,6 +11,7 @@ import Drawer from '../../components/ui/Drawer'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
+import { useAuth } from '../../context/AuthContext'
 import {
   getContactRequests,
   updateContactRequest,
@@ -25,6 +26,8 @@ const STATUS_META = {
 }
 
 export default function AdminContactsPage() {
+  // Nhan vien chi xu ly yeu cau, khong duoc xoa
+  const { isAdmin } = useAuth()
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('all')
   const [page, setPage] = useState(1)
@@ -126,15 +129,17 @@ export default function AdminContactsPage() {
           >
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => setDeleting(r)}
-            aria-label={`Xóa yêu cầu của ${r.name}`}
-            className="text-coral-600 hover:bg-coral-50"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-          </Button>
+          {isAdmin && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setDeleting(r)}
+              aria-label={`Xóa yêu cầu của ${r.name}`}
+              className="text-coral-600 hover:bg-coral-50"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          )}
         </div>
       ),
     },
@@ -279,14 +284,16 @@ export default function AdminContactsPage() {
                 <Check className="h-4 w-4" aria-hidden="true" />
                 {detail.status === 'done' ? 'Chuyển về chưa xử lý' : 'Đánh dấu đã xử lý'}
               </Button>
-              <Button
-                variant="ghost"
-                onClick={() => setDeleting(detail)}
-                className="text-coral-600 hover:bg-coral-50"
-              >
-                <Trash2 className="h-4 w-4" aria-hidden="true" />
-                Xóa
-              </Button>
+              {isAdmin && (
+                <Button
+                  variant="ghost"
+                  onClick={() => setDeleting(detail)}
+                  className="text-coral-600 hover:bg-coral-50"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  Xóa
+                </Button>
+              )}
             </div>
           </div>
         )}

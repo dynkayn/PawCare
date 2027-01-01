@@ -10,11 +10,14 @@ import Drawer from '../../components/ui/Drawer'
 import ResetPasswordForm from '../../components/admin/ResetPasswordForm'
 import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
+import { useAuth } from '../../context/AuthContext'
 import { getUsers, getUserDetail } from '../../api/settings.api'
 import { ADMIN_PAGE_SIZE, APPOINTMENT_STATUS, ORDER_STATUS } from '../../utils/constants'
 import { formatDate, formatDateTime, formatPrice } from '../../utils/format'
 
 export default function AdminCustomersPage() {
+  // Dat lai mat khau khach chi danh cho quan tri vien
+  const { isAdmin } = useAuth()
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [detail, setDetail] = useState(null)
@@ -174,7 +177,7 @@ export default function AdminCustomersPage() {
               </p>
             </div>
 
-            <ResetPasswordForm key={detail.id} customer={detail} />
+            {isAdmin && <ResetPasswordForm key={detail.id} customer={detail} />}
 
             <section>
               <h3 className="mb-2 font-semibold text-ink-900">

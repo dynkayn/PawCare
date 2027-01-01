@@ -3,6 +3,7 @@ import { env } from '../config/env.js'
 import { User } from '../models/User.js'
 import { ApiError } from '../utils/ApiError.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
+import { hasPermission } from '../config/permissions.js'
 
 export function signToken(user) {
   return jwt.sign({ sub: String(user._id), role: user.role }, env.jwtSecret, {
@@ -49,6 +50,16 @@ export const optionalAuth = asyncHandler(async (req, _res, next) => {
 
 // Dung sau optionalAuth: chi quan tri vien duoc xem san pham / dich vu dang an
 export const isAdmin = (req) => req.user?.role === 'admin'
+
+// Admin luon qua; nhan vien chi qua neu vai tro co quyen do (xem config/permissions.js)
+export function requirePermission(permission) {
+  return function checkPermission(req, _res, next) {
+    if (!hasPermission(req.user, permission)) {
+      return next(ApiError.forbidden('Tài khoản của bạn không có quyền thực hiện thao tác này'))
+    }
+    return next()
+  }
+}
 
 export function requireAdmin(req, _res, next) {
   if (req.user?.role !== 'admin') {

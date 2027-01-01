@@ -32,7 +32,7 @@ const linkClass = ({ isActive }) =>
   }`
 
 export default function MobileMenu({ open, onClose }) {
-  const { isAuthenticated, isAdmin, user } = useAuth()
+  const { isAuthenticated, isBackoffice, user } = useAuth()
   const requestLogout = useLogout()
   const { settings } = useSettings()
   const [expanded, setExpanded] = useState(null)
@@ -43,7 +43,7 @@ export default function MobileMenu({ open, onClose }) {
     { to: ROUTES.appointments, label: 'Lịch hẹn của tôi' },
     { to: ROUTES.orders, label: 'Đơn hàng của tôi' },
     { to: ROUTES.favorites, label: 'Sản phẩm yêu thích' },
-    ...(isAdmin ? [{ to: ROUTES.admin, label: 'Trang quản trị' }] : []),
+    ...(isBackoffice ? [{ to: ROUTES.admin, label: 'Trang quản trị' }] : []),
   ]
 
   return (

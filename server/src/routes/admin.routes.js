@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requireAdmin, requirePermission } from '../middlewares/auth.js'
 import { seedAll } from '../seed/index.js'
 import { isDev } from '../config/env.js'
 import { ApiError } from '../utils/ApiError.js'
@@ -10,7 +10,8 @@ import { Appointment } from '../models/Appointment.js'
 import { Order } from '../models/Order.js'
 import { idOf } from '../utils/ids.js'
 import { validate } from '../middlewares/validate.js'
-import { resetPasswordSchema } from '../schemas/index.js'
+import { resetPasswordSchema, staffSchema } from '../schemas/index.js'
+import { listStaff, createStaff, resetStaffPassword, deleteStaff } from '../services/staff.service.js'
 import { resetCustomerPassword } from '../services/auth.service.js'
 import { customerCounts } from '../services/user.service.js'
 import { serializePet } from '../services/pet.service.js'
@@ -37,7 +38,7 @@ adminRouter.post(
 adminRouter.get(
   '/users',
   requireAuth,
-  requireAdmin,
+  requirePermission('customers'),
   asyncHandler(async (req, res) => {
     const { search, page = 1, pageSize = 10 } = req.query
     const match = { role: 'customer' }
@@ -79,9 +80,10 @@ adminRouter.get(
 adminRouter.get(
   '/users/:id',
   requireAuth,
-  requireAdmin,
+  requirePermission('customers'),
   asyncHandler(async (req, res) => {
-    const user = await User.findById(req.params.id)
+    // Chi mo ho so khach hang, khong lo tai khoan quan tri / nhan vien
+    const user = await User.findOne({ _id: req.params.id, role: 'customer' })
     if (!user) throw ApiError.notFound('Không tìm thấy khách hàng')
 
     const userId = idOf(user)
@@ -119,5 +121,46 @@ adminRouter.put(
   validate(resetPasswordSchema),
   asyncHandler(async (req, res) => {
     res.json(await resetCustomerPassword(req.params.id, req.body))
+  })
+)
+
+// ---------------------------------------------------------------------------
+// Nhan vien cua hang: chi admin tao, doi mat khau, xoa
+// ---------------------------------------------------------------------------
+adminRouter.get(
+  '/staff',
+  requireAuth,
+  requireAdmin,
+  asyncHandler(async (_req, res) => {
+    res.json(await listStaff())
+  })
+)
+
+adminRouter.post(
+  '/staff',
+  requireAuth,
+  requireAdmin,
+  validate(staffSchema),
+  asyncHandler(async (req, res) => {
+    res.status(201).json(await createStaff(req.body))
+  })
+)
+
+adminRouter.put(
+  '/staff/:id/password',
+  requireAuth,
+  requireAdmin,
+  validate(resetPasswordSchema),
+  asyncHandler(async (req, res) => {
+    res.json(await resetStaffPassword(req.params.id, req.body))
+  })
+)
+
+adminRouter.delete(
+  '/staff/:id',
+  requireAuth,
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    res.json(await deleteStaff(req.params.id))
   })
 )

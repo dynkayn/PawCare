@@ -42,7 +42,7 @@ const NAV_ITEMS = [
   { label: 'Liên hệ', to: ROUTES.contact },
 ]
 
-function AccountMenu({ user, isAdmin, onLogout }) {
+function AccountMenu({ user, isBackoffice, onLogout }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -60,7 +60,7 @@ function AccountMenu({ user, isAdmin, onLogout }) {
     { to: ROUTES.appointments, label: 'Lịch hẹn của tôi', icon: CalendarDays },
     { to: ROUTES.orders, label: 'Đơn hàng của tôi', icon: ShoppingBag },
     { to: ROUTES.favorites, label: 'Sản phẩm yêu thích', icon: Heart },
-    ...(isAdmin ? [{ to: ROUTES.admin, label: 'Trang quản trị', icon: LayoutDashboard }] : []),
+    ...(isBackoffice ? [{ to: ROUTES.admin, label: 'Trang quản trị', icon: LayoutDashboard }] : []),
   ]
 
   return (
@@ -121,7 +121,7 @@ function AccountMenu({ user, isAdmin, onLogout }) {
 }
 
 export default function Header({ onOpenCart, onOpenMenu }) {
-  const { user, isAuthenticated, isAdmin } = useAuth()
+  const { user, isAuthenticated, isBackoffice } = useAuth()
   const requestLogout = useLogout()
   const { totalQuantity } = useCart()
   const { settings } = useSettings()
@@ -305,7 +305,7 @@ export default function Header({ onOpenCart, onOpenMenu }) {
             </button>
 
             {isAuthenticated ? (
-              <AccountMenu user={user} isAdmin={isAdmin} onLogout={requestLogout} />
+              <AccountMenu user={user} isBackoffice={isBackoffice} onLogout={requestLogout} />
             ) : (
               <Link
                 to={ROUTES.login}

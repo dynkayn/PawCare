@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { validate } from '../middlewares/validate.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requirePermission } from '../middlewares/auth.js'
 import {
   appointmentSchema,
   rescheduleSchema,
@@ -73,7 +73,7 @@ appointmentRouter.put(
 appointmentRouter.get(
   '/',
   requireAuth,
-  requireAdmin,
+  requirePermission('appointments'),
   asyncHandler(async (req, res) => {
     res.json(await listAppointments(req.query))
   })
@@ -82,7 +82,7 @@ appointmentRouter.get(
 appointmentRouter.put(
   '/:id/status',
   requireAuth,
-  requireAdmin,
+  requirePermission('appointments'),
   validate(appointmentStatusSchema),
   asyncHandler(async (req, res) => {
     res.json(await updateAppointmentStatus(req.params.id, req.body))

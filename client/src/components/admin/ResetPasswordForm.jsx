@@ -9,7 +9,12 @@ import { passwordSchema } from '../../utils/validators'
 
 // Khach quen mat khau thi goi cho shop: admin dat mat khau moi roi doc cho khach.
 // Hien ro chu (khong che) vi admin can doc lai cho khach.
-export default function ResetPasswordForm({ customer }) {
+// Dung lai cho tai khoan nhan vien: truyen onReset (goi API khac) va description
+export default function ResetPasswordForm({
+  customer,
+  onReset = resetCustomerPassword,
+  description = 'Dùng khi khách quên mật khẩu. Hãy xác minh đúng là khách (gọi số đã đăng ký) trước khi đặt.',
+}) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [confirming, setConfirming] = useState(false)
@@ -25,7 +30,7 @@ export default function ResetPasswordForm({ customer }) {
   async function handleConfirm() {
     setSaving(true)
     try {
-      const { message } = await resetCustomerPassword(customer.id, password)
+      const { message } = await onReset(customer.id, password)
       toast.success(message)
       setPassword('')
     } catch (err) {
@@ -43,7 +48,7 @@ export default function ResetPasswordForm({ customer }) {
         Đặt lại mật khẩu
       </h3>
       <p className="mt-1 text-xs text-ink-500">
-        Dùng khi khách quên mật khẩu. Hãy xác minh đúng là khách (gọi số đã đăng ký) trước khi đặt.
+        {description}
       </p>
       <form onSubmit={handleSubmit} className="mt-3 space-y-3" noValidate>
         <Input

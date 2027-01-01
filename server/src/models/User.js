@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema(
     },
     phone: { type: String, required: [true, 'Số điện thoại không hợp lệ'], trim: true },
     password: { type: String, required: true, select: false },
-    role: { type: String, enum: ['admin', 'customer'], default: 'customer' },
+    role: { type: String, enum: ['admin', 'staff', 'customer'], default: 'customer' },
     createdAt: { type: Date, default: Date.now },
   },
   schemaOptions

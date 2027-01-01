@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
 import AdminLayout from './layouts/AdminLayout'
 import AuthLayout from './layouts/AuthLayout'
@@ -8,6 +8,7 @@ import AdminRoute from './routes/AdminRoute'
 import ScrollToTop from './components/common/ScrollToTop'
 import Spinner from './components/ui/Spinner'
 import { lazyWithRetry } from './utils/lazyWithRetry'
+import { useAuth } from './context/AuthContext'
 
 const HomePage = lazyWithRetry(() => import('./pages/public/HomePage'))
 const ServicesPage = lazyWithRetry(() => import('./pages/public/ServicesPage'))
@@ -43,6 +44,7 @@ const AdminContactsPage = lazyWithRetry(() => import('./pages/admin/AdminContact
 const AdminNewsletterPage = lazyWithRetry(() => import('./pages/admin/AdminNewsletterPage'))
 const AdminSettingsPage = lazyWithRetry(() => import('./pages/admin/AdminSettingsPage'))
 const AdminHomeContentPage = lazyWithRetry(() => import('./pages/admin/AdminHomeContentPage'))
+const AdminStaffPage = lazyWithRetry(() => import('./pages/admin/AdminStaffPage'))
 
 function PageFallback() {
   return (
@@ -50,6 +52,15 @@ function PageFallback() {
       <Spinner className="h-8 w-8" />
     </div>
   )
+}
+
+// Boc trang quan tri bang quyen can co (xem utils/permissions.js)
+const guard = (permission, page) => <AdminRoute permission={permission}>{page}</AdminRoute>
+
+// Trang dau khu quan tri: admin xem Dashboard (co doanh thu), nhan vien vao thang Lich hen
+function AdminIndex() {
+  const { isAdmin } = useAuth()
+  return isAdmin ? <AdminDashboardPage /> : <Navigate to="lich-hen" replace />
 }
 
 export default function App() {
@@ -148,17 +159,18 @@ export default function App() {
               </AdminRoute>
             }
           >
-            <Route index element={<AdminDashboardPage />} />
-            <Route path="lich-hen" element={<AdminAppointmentsPage />} />
-            <Route path="dich-vu" element={<AdminServicesPage />} />
-            <Route path="san-pham" element={<AdminProductsPage />} />
-            <Route path="danh-muc" element={<AdminCategoriesPage />} />
-            <Route path="don-hang" element={<AdminOrdersPage />} />
-            <Route path="khach-hang" element={<AdminCustomersPage />} />
-            <Route path="lien-he" element={<AdminContactsPage />} />
-            <Route path="nhan-tin" element={<AdminNewsletterPage />} />
-            <Route path="cai-dat" element={<AdminSettingsPage />} />
-            <Route path="trang-chu" element={<AdminHomeContentPage />} />
+            <Route index element={<AdminIndex />} />
+            <Route path="lich-hen" element={guard('appointments', <AdminAppointmentsPage />)} />
+            <Route path="dich-vu" element={guard('admin', <AdminServicesPage />)} />
+            <Route path="san-pham" element={guard('admin', <AdminProductsPage />)} />
+            <Route path="danh-muc" element={guard('admin', <AdminCategoriesPage />)} />
+            <Route path="don-hang" element={guard('orders', <AdminOrdersPage />)} />
+            <Route path="khach-hang" element={guard('customers', <AdminCustomersPage />)} />
+            <Route path="lien-he" element={guard('contacts', <AdminContactsPage />)} />
+            <Route path="nhan-tin" element={guard('admin', <AdminNewsletterPage />)} />
+            <Route path="nhan-vien" element={guard('admin', <AdminStaffPage />)} />
+            <Route path="cai-dat" element={guard('admin', <AdminSettingsPage />)} />
+            <Route path="trang-chu" element={guard('admin', <AdminHomeContentPage />)} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

@@ -16,6 +16,15 @@ export const SEED_USERS = [
     createdAt: new Date('2024-01-05T02:00:00.000Z'),
   },
   {
+    _id: 'usr-staff-1',
+    name: 'Võ Thị Hoa',
+    email: 'nhanvien@pawcare.vn',
+    phone: '0901000002',
+    password: 'nhanvien123',
+    role: 'staff',
+    createdAt: new Date('2024-01-10T02:00:00.000Z'),
+  },
+  {
     _id: 'usr-cus-1',
     name: 'Trần Minh Anh',
     email: 'anh@gmail.com',

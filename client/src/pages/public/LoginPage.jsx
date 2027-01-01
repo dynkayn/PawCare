@@ -11,6 +11,7 @@ import LoginNotice from '../../components/common/LoginNotice'
 import { useAuth } from '../../context/AuthContext'
 import { loginSchema } from '../../utils/validators'
 import { ROUTES } from '../../utils/constants'
+import { isBackoffice } from '../../utils/permissions'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -33,7 +34,7 @@ export default function LoginPage() {
     try {
       const user = await login(values)
       toast.success(`Chào mừng ${user.name} quay lại PawCare!`, { id: 'session' })
-      navigate(from || (user.role === 'admin' ? ROUTES.admin : ROUTES.home), { replace: true })
+      navigate(from || (isBackoffice(user) ? ROUTES.admin : ROUTES.home), { replace: true })
     } catch (error) {
       setFormError(error.message)
       toast.error(error.message)
@@ -111,6 +112,7 @@ export default function LoginPage() {
         <div className="mt-6 rounded-lg bg-ink-50 p-3.5 text-xs text-ink-600">
           <p className="font-semibold text-ink-700">Tài khoản mẫu để thử:</p>
           <p className="mt-1">Admin: admin@pawcare.vn / admin123</p>
+          <p>Nhân viên: nhanvien@pawcare.vn / nhanvien123</p>
           <p>Khách: anh@gmail.com / khach123</p>
         </div>
       </div>

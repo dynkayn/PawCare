@@ -1,7 +1,8 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { validate } from '../middlewares/validate.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requirePermission } from '../middlewares/auth.js'
+import { hasPermission } from '../config/permissions.js'
 import { orderSchema, orderStatusSchema } from '../schemas/index.js'
 import {
   createOrder,
@@ -52,7 +53,7 @@ orderRouter.put(
 orderRouter.put(
   '/:id/confirm-payment',
   requireAuth,
-  requireAdmin,
+  requirePermission('orders'),
   asyncHandler(async (req, res) => {
     res.json(await confirmPayment(req.params.id))
   })
@@ -62,7 +63,7 @@ orderRouter.get(
   '/:id',
   requireAuth,
   asyncHandler(async (req, res) => {
-    res.json(await getOrderDetail(req.params.id, req.user.id, req.user.role === 'admin'))
+    res.json(await getOrderDetail(req.params.id, req.user.id, hasPermission(req.user, 'orders')))
   })
 )
 
@@ -70,7 +71,7 @@ orderRouter.get(
 orderRouter.get(
   '/',
   requireAuth,
-  requireAdmin,
+  requirePermission('orders'),
   asyncHandler(async (req, res) => {
     res.json(await listOrders(req.query))
   })
@@ -79,7 +80,7 @@ orderRouter.get(
 orderRouter.put(
   '/:id/status',
   requireAuth,
-  requireAdmin,
+  requirePermission('orders'),
   validate(orderStatusSchema),
   asyncHandler(async (req, res) => {
     res.json(await updateOrderStatus(req.params.id, req.body))

@@ -20,6 +20,9 @@ export const registerSchema = z.object({
   password: passwordSchema,
 })
 
+// Admin tao tai khoan nhan vien: cung rang buoc nhu dang ky
+export const staffSchema = registerSchema
+
 export const loginSchema = z.object({
   email: z.string().trim().email('Email không hợp lệ'),
   password: z.string().min(1, 'Vui lòng nhập mật khẩu'),

@@ -3,8 +3,9 @@ import { useAuth } from '../context/AuthContext'
 import Spinner from '../components/ui/Spinner'
 import { ROUTES } from '../utils/constants'
 
-export default function AdminRoute({ children }) {
-  const { isAuthenticated, isAdmin, loading } = useAuth()
+// permission: quyen can co de mo trang (xem utils/permissions.js); bo trong = chi can vao duoc khu quan tri
+export default function AdminRoute({ children, permission }) {
+  const { isAuthenticated, isBackoffice, can, loading } = useAuth()
   const location = useLocation()
 
   if (loading) {
@@ -19,7 +20,7 @@ export default function AdminRoute({ children }) {
     return <Navigate to={ROUTES.login} state={{ from: location.pathname + location.search }} replace />
   }
 
-  if (!isAdmin) {
+  if (!isBackoffice || (permission && !can(permission))) {
     return <Navigate to="/khong-co-quyen" replace />
   }
 

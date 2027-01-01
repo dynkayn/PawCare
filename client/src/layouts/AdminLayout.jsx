@@ -17,27 +17,33 @@ import {
   ExternalLink,
   MessageSquare,
   Mails,
+  UserCog,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useLogout } from '../context/LogoutContext'
 import { ROUTES } from '../utils/constants'
+import { ROLE_LABELS } from '../utils/permissions'
 
+// permission: quyen can co de thay muc nay (xem utils/permissions.js), 'admin' = chi quan tri vien
 const MENU_ITEMS = [
-  { label: 'Dashboard', to: ROUTES.admin, icon: LayoutDashboard, end: true },
-  { label: 'Lịch hẹn', to: `${ROUTES.admin}/lich-hen`, icon: CalendarDays },
-  { label: 'Dịch vụ', to: `${ROUTES.admin}/dich-vu`, icon: Scissors },
-  { label: 'Sản phẩm', to: `${ROUTES.admin}/san-pham`, icon: Package },
-  { label: 'Danh mục', to: `${ROUTES.admin}/danh-muc`, icon: Tags },
-  { label: 'Đơn hàng', to: `${ROUTES.admin}/don-hang`, icon: ShoppingBag },
-  { label: 'Khách hàng', to: `${ROUTES.admin}/khach-hang`, icon: Users },
-  { label: 'Yêu cầu tư vấn', to: `${ROUTES.admin}/lien-he`, icon: MessageSquare },
-  { label: 'Đăng ký nhận tin', to: `${ROUTES.admin}/nhan-tin`, icon: Mails },
-  { label: 'Trang chủ', to: `${ROUTES.admin}/trang-chu`, icon: LayoutTemplate },
-  { label: 'Cài đặt', to: `${ROUTES.admin}/cai-dat`, icon: SettingsIcon },
+  { label: 'Dashboard', to: ROUTES.admin, icon: LayoutDashboard, end: true, permission: 'admin' },
+  { label: 'Lịch hẹn', to: `${ROUTES.admin}/lich-hen`, icon: CalendarDays, permission: 'appointments' },
+  { label: 'Dịch vụ', to: `${ROUTES.admin}/dich-vu`, icon: Scissors, permission: 'admin' },
+  { label: 'Sản phẩm', to: `${ROUTES.admin}/san-pham`, icon: Package, permission: 'admin' },
+  { label: 'Danh mục', to: `${ROUTES.admin}/danh-muc`, icon: Tags, permission: 'admin' },
+  { label: 'Đơn hàng', to: `${ROUTES.admin}/don-hang`, icon: ShoppingBag, permission: 'orders' },
+  { label: 'Khách hàng', to: `${ROUTES.admin}/khach-hang`, icon: Users, permission: 'customers' },
+  { label: 'Yêu cầu tư vấn', to: `${ROUTES.admin}/lien-he`, icon: MessageSquare, permission: 'contacts' },
+  { label: 'Đăng ký nhận tin', to: `${ROUTES.admin}/nhan-tin`, icon: Mails, permission: 'admin' },
+  { label: 'Nhân viên', to: `${ROUTES.admin}/nhan-vien`, icon: UserCog, permission: 'admin' },
+  { label: 'Trang chủ', to: `${ROUTES.admin}/trang-chu`, icon: LayoutTemplate, permission: 'admin' },
+  { label: 'Cài đặt', to: `${ROUTES.admin}/cai-dat`, icon: SettingsIcon, permission: 'admin' },
 ]
 
 export default function AdminLayout() {
-  const { user } = useAuth()
+  const { user, isStaff, can } = useAuth()
+  const menuItems = MENU_ITEMS.filter((item) => can(item.permission))
+  const roleLabel = ROLE_LABELS[user?.role] || 'Quản trị viên'
   const requestLogout = useLogout()
   const [open, setOpen] = useState(false)
 
@@ -52,7 +58,7 @@ export default function AdminLayout() {
             PawCare
           </p>
           <p className="text-[11px] font-medium uppercase tracking-wider text-lilac-300">
-            Quản trị
+            {isStaff ? 'Nhân viên' : 'Quản trị'}
           </p>
         </div>
       </div>
@@ -63,14 +69,14 @@ export default function AdminLayout() {
             {user?.name?.charAt(0)?.toUpperCase() || 'A'}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">{user?.name || 'Quản trị viên'}</p>
+            <p className="truncate text-sm font-semibold text-white">{user?.name || roleLabel}</p>
             <p className="truncate text-[11px] text-white/65">{user?.email}</p>
           </div>
         </div>
       </div>
 
       <ul className="flex-1 space-y-1 overflow-y-auto p-3 hide-scrollbar">
-        {MENU_ITEMS.map((item) => {
+        {menuItems.map((item) => {
           const Icon = item.icon
           return (
             <li key={item.to}>
@@ -163,12 +169,12 @@ export default function AdminLayout() {
               Bảng điều khiển
             </p>
             <p className="truncate font-display text-base font-bold text-ink-900">
-              Quản trị PawCare
+              {isStaff ? 'Nhân viên PawCare' : 'Quản trị PawCare'}
             </p>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden rounded-full bg-lilac-50 px-3 py-1.5 text-xs font-semibold text-lilac-700 sm:inline-flex">
-              {user?.name}
+              {user?.name} · {roleLabel}
             </span>
             <button
               type="button"

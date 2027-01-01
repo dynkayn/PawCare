@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { asyncHandler } from '../utils/asyncHandler.js'
 import { validate } from '../middlewares/validate.js'
-import { requireAuth, requireAdmin } from '../middlewares/auth.js'
+import { requireAuth, requireAdmin, requirePermission } from '../middlewares/auth.js'
 import { contactRequestSchema, contactStatusSchema, newsletterSchema } from '../schemas/index.js'
 import { publicFormLimiter } from '../middlewares/rateLimit.js'
 import {
@@ -47,7 +47,7 @@ export const adminContactRouter = Router()
 adminContactRouter.get(
   '/',
   requireAuth,
-  requireAdmin,
+  requirePermission('contacts'),
   asyncHandler(async (req, res) => {
     res.json(await listContactRequests(req.query))
   })
@@ -56,7 +56,7 @@ adminContactRouter.get(
 adminContactRouter.put(
   '/:id',
   requireAuth,
-  requireAdmin,
+  requirePermission('contacts'),
   validate(contactStatusSchema),
   asyncHandler(async (req, res) => {
     res.json(await updateContactStatus(req.params.id, req.body))
