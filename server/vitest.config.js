@@ -11,6 +11,8 @@ export default defineConfig({
       NODE_ENV: 'test',
       MONGODB_URI: 'mongodb://127.0.0.1:27017/pawcare_test',
       MAIL_DRIVER: 'log',
+      // Test khong goi AI that
+      NVIDIA_API_KEY: '',
     },
     testTimeout: 30000,
     hookTimeout: 60000,

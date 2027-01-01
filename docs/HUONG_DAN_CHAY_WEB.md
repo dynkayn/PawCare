@@ -77,7 +77,21 @@ Làm theo đúng thứ tự để thấy một bên đổi trạng thái thì b�
 - **Chống bán vượt kho.** Kho chỉ bị trừ khi còn đủ hàng (`createOrder` trong `services/order.service.js`).
 - **Luồng đi của một chức năng:** trang (`client/src/pages`) gọi `client/src/api`, tới `server/src/routes`, rồi `services`, rồi `models`.
 
-## 4. Lưu ý
+## 4. Chatbot AI
+
+Chatbot gọi AI của NVIDIA. Khóa nằm ở dòng `NVIDIA_API_KEY` trong `server/.env` (lấy ở https://build.nvidia.com). Đổi khóa hoặc model xong phải chạy lại backend.
+
+- Model chính: `nvidia/nemotron-3-ultra-550b-a55b`.
+- Model dự phòng khi model chính lỗi: `qwen/qwen4-35b-a3b`.
+- Muốn đổi model chính, thêm vào `server/.env` dòng `NVIDIA_MODEL=tên_model`.
+- Giới hạn tài khoản: tối đa 40 lượt gọi mỗi phút, một câu hỏi tốn vài lượt.
+- AI lỗi hoặc quá 30 giây thì chatbot tự trả lời theo luật.
+
+Code: `server/src/services/aiChat.service.js` (prompt và công cụ AI được dùng), `server/src/utils/nvidia.js` (gọi NVIDIA).
+
+Điểm nên nói: AI chỉ đọc dữ liệu qua công cụ do mình viết, không tự đặt lịch, không nhận tên, số điện thoại, email, địa chỉ của khách. Tình huống khẩn cấp trả lời theo luật, không phụ thuộc AI.
+
+## 5. Lưu ý
 
 - Dữ liệu nằm ở `C:\Users\<tên bạn>\PawCare-mongo-data`, là bản chép từ dữ liệu gốc.
 - Nếu sau này dịch vụ MongoDB của Windows chạy lại được thì bỏ qua Terminal 1, và chạy một lần `node scripts/rename-image-paths.mjs` trong thư mục `server` để ảnh không bị lỗi.

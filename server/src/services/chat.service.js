@@ -5,6 +5,8 @@ import { News } from '../models/News.js'
 import { Pet } from '../models/Pet.js'
 import { plan, planAction, planDate, rankByWords } from '../chat/careBrain.js'
 import { composeReply } from '../chat/careReply.js'
+import { askAi } from './aiChat.service.js'
+import { env } from '../config/env.js'
 import { idOf } from '../utils/ids.js'
 import { ApiError } from '../utils/ApiError.js'
 import { getSettings } from './settings.service.js'
@@ -339,6 +341,21 @@ async function myPets(user) {
 
 const PET_ACTIONS = ['care_pet', 'care_food']
 
+// The xac nhan cho lich do AI soan; tra ve null neu gio khong con trong hoac thong tin sai
+async function draftBooking(sessionId, user, { serviceId, petId, date, time }) {
+  const slots = await getAvailability({ serviceId, date })
+  if (!slots.some((s) => s.time === time && s.available)) return null
+  const { blocks } = await askConfirm(sessionId, user, { serviceId, petId, date, value: time })
+  return blocks.find((b) => b.type === 'confirm') || null
+}
+
+// Cau go tay duoc chuyen cho AI. Tinh huong khan cap va lenh "dat lich" ngan van theo luat cho nhanh va chac.
+function useAi(message, result) {
+  if (!env.ai.apiKey) return false
+  if (result.context?.kind === 'emergency') return false
+  return !(result.intent === 'booking' && message.split(/\s+/).length <= 3)
+}
+
 export async function sendMessage(payload = {}, user = null) {
   const message = String(payload.message || '').trim()
   const action = payload.action
@@ -364,6 +381,21 @@ export async function sendMessage(payload = {}, user = null) {
     return reply(sessionId, [textBlock('Bạn muốn hỏi về chăm sóc thú cưng, dịch vụ hay đặt lịch ạ?')])
   } else {
     result = plan({ message, pets, context: payload.context })
+    if (useAi(message, result)) {
+      try {
+        const blocks = await askAi({
+          message,
+          history: payload.history,
+          pets,
+          data: shopData(user),
+          draft: (args) => draftBooking(sessionId, user, args),
+        })
+        return { ...reply(sessionId, blocks), context: result.context || null }
+      } catch (error) {
+        // AI loi hoac het luot: tra loi theo luat nhu binh thuong
+        console.error(`[chat] Không dùng được AI: ${error.message}`)
+      }
+    }
   }
 
   if (result.intent === 'booking') {

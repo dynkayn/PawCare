@@ -56,6 +56,13 @@ export const env = {
     holder: process.env.BANK_HOLDER || '',
   },
 
+  // Tro ly AI (NVIDIA). De trong NVIDIA_API_KEY thi chatbot chi tra loi theo luat
+  ai: {
+    apiKey: (process.env.NVIDIA_API_KEY || '').trim(),
+    model: process.env.NVIDIA_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b',
+    fallbackModel: process.env.NVIDIA_FALLBACK_MODEL || 'qwen/qwen4-35b-a3b',
+  },
+
   // Dia chi frontend de tao link trong email
   clientUrl: process.env.CLIENT_URL || process.env.CORS_ORIGIN || 'http://localhost:5173',
 }

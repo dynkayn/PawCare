@@ -7,5 +7,6 @@ export async function sendMessage(payload) {
     const { mockSendMessage } = await import('../mocks/chatbot.mock')
     return mockSendMessage(payload)
   }
-  return http.post('/chat', payload).then((r) => r.data)
+  // Tro ly AI co the mat lau hon cac API khac
+  return http.post('/chat', payload, { timeout: 45000 }).then((r) => r.data)
 }

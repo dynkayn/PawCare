@@ -152,3 +152,10 @@ node tests/stage8.content.mjs
 ```
 
 > Chạy `npm run seed` trước khi test lại từ đầu, vì các script tạo dữ liệu mới.
+
+## Chatbot AI (NVIDIA)
+
+Điền `NVIDIA_API_KEY` vào `server/.env` (lấy ở https://build.nvidia.com). Để trống thì chatbot trả lời theo luật.
+
+- `NVIDIA_MODEL` mặc định `nvidia/nemotron-3-ultra-550b-a55b`, `NVIDIA_FALLBACK_MODEL` mặc định `qwen/qwen4-35b-a3b`.
+- Tin khách nhắn, lịch hẹn, đơn hàng và thú cưng (không gồm tên, số điện thoại, email, địa chỉ) được gửi tới NVIDIA để trả lời.

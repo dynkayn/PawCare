@@ -19,7 +19,7 @@ Tự lấy lại mật khẩu qua email (khách liên hệ cửa hàng, admin đ
 
 | Hạng mục | Kết quả |
 | --- | --- |
-| Test tự động backend | 171/171 đạt |
+| Test tự động backend | 179/179 đạt |
 | Test tự động frontend | 99/99 đạt |
 | Lint (soát lỗi cú pháp, quy tắc code) | 0 lỗi, 0 cảnh báo |
 | Build (đóng gói để chạy thật) | Thành công |
@@ -44,7 +44,7 @@ Tự lấy lại mật khẩu qua email (khách liên hệ cửa hàng, admin đ
 | 12 | Xem và hủy đơn hàng | ✅ | |
 | 13 | Tin tức | ✅ | |
 | 14 | Liên hệ, đăng ký nhận tin | ✅ | |
-| 15 | Chatbot tư vấn | ✅ | |
+| 15 | Chatbot tư vấn bằng AI (NVIDIA) | ✅ | Không có khóa hoặc AI lỗi thì trả lời theo luật |
 | 16 | Yêu thích sản phẩm | ✅ | Lưu theo tài khoản trên máy chủ, có trang danh sách |
 | 17 | Tự lấy lại mật khẩu qua email | Không làm | Khách liên hệ cửa hàng |
 | 18 | Mã giảm giá | Không làm | |

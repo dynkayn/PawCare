@@ -177,6 +177,11 @@ export const settingsSchema = z.object({
 export const chatSchema = z.object({
   message: z.string().max(500, 'Tin nhắn tối đa 500 ký tự').optional().default(''),
   sessionId: z.string().optional(),
+  // Vai tin gan nhat de AI hieu cau hoi noi tiep
+  history: z
+    .array(z.object({ role: z.enum(['user', 'bot']), text: z.string().max(2000) }))
+    .max(8)
+    .optional(),
   // Chu de cua cau tra loi truoc, de hieu cau hoi noi tiep
   context: z
     .object({

@@ -130,7 +130,12 @@ function ChatPanel() {
     if (content && !isRetry) await pushMessage('user', content)
     setTyping(true)
     try {
-      const data = await sendMessage({ message: content, sessionId, action, context })
+      // Vai tin gan nhat de tro ly hieu cau hoi noi tiep
+      const history = messages
+        .filter((m) => m.content)
+        .slice(-8)
+        .map((m) => ({ role: m.role, text: m.content.slice(0, 2000) }))
+      const data = await sendMessage({ message: content, sessionId, action, context, history })
       setContext(data.context || null)
       setSessionId(data.sessionId || sessionId)
       const textBlocks = (data.blocks || []).filter((b) => b.type === 'text')
