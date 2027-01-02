@@ -271,7 +271,7 @@ export default function AdminDashboardPage() {
                   innerRadius={60}
                   outerRadius={100}
                   paddingAngle={3}
-                  label={({ name, percent }) => `${name}: ${percent}%`}
+                  label={({ name, percent }) => `${name}: ${Math.round(percent * 100)}%`}
                   labelLine={false}
                   style={{ fontSize: 12 }}
                 >
