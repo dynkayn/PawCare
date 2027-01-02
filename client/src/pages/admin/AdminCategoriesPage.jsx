@@ -105,7 +105,7 @@ export default function AdminCategoriesPage() {
         ) : rows.length === 0 ? (
           <div className="py-10 text-center text-sm text-ink-500">Chưa có danh mục nào</div>
         ) : (
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
             {rows.map((category) => (
               <li
                 key={category.id}
@@ -115,7 +115,7 @@ export default function AdminCategoriesPage() {
                   <FolderTree className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-ink-900">{category.name}</p>
+                  <p className="break-words font-semibold text-ink-900">{category.name}</p>
                   <p className="truncate text-xs text-ink-500">/{category.slug}</p>
                 </div>
                 <Badge color={category.productCount > 0 ? 'info' : 'neutral'}>
