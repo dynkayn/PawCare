@@ -58,10 +58,11 @@ export const petSchema = z.object({
 
 const priceTierSchema = z.object({
   minKg: z.coerce.number().min(0, 'Cân nặng tối thiểu không được âm'),
-  maxKg: z
-    .union([z.coerce.number(), z.null()])
-    .optional()
-    .transform((v) => (v === undefined || v === '' ? null : v)),
+  // Rong = khong gioi han. Xu ly truoc khi coerce, vi Number(null) va Number('') deu ra 0
+  maxKg: z.preprocess(
+    (v) => (v === '' || v === undefined ? null : v),
+    z.union([z.null(), z.coerce.number()])
+  ),
   price: z.coerce.number().min(0, 'Giá không được âm'),
 })
 
@@ -96,7 +97,7 @@ export const productSchema = z.object({
   // Gia rong ("") = khong khuyen mai
   salePrice: z.preprocess(
     (v) => (v === '' || v === undefined || v === null ? null : v),
-    z.union([z.coerce.number().min(0, 'Giá khuyến mại không được âm'), z.null()])
+    z.union([z.null(), z.coerce.number().min(0, 'Giá khuyến mại không được âm')])
   ),
   stock: z.coerce.number().min(0, 'Tồn kho không được âm'),
   images: z.array(z.object({ url: z.string() })).optional().default([]),
