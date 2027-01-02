@@ -185,7 +185,7 @@ export default function ProductsPage() {
         <title>Sản phẩm cho thú cưng - PawCare</title>
         <meta
           name="description"
-          content="Cửa hàng thức ăn hạt, pate, cát vệ sinh và thuốc thú y cho chó mèo tại PawCare."
+          content="Cửa hàng thức ăn, pate, cát vệ sinh, phụ kiện và đồ chơi cho chó mèo tại PawCare."
         />
       </Helmet>
 
@@ -200,7 +200,7 @@ export default function ProductsPage() {
             Sản phẩm
           </h1>
           <p className="mt-1.5 text-sm text-ink-600">
-            {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn hạt, pate, cát vệ sinh và thuốc thú y
+            {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn, pate, cát vệ sinh, phụ kiện và đồ chơi
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
