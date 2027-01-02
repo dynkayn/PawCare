@@ -22,7 +22,16 @@ export const PET_TYPES = [
   { value: 'other', label: 'Khác' },
 ]
 
-export const PET_TYPE_LABELS = Object.fromEntries(PET_TYPES.map((item) => [item.value, item.label]))
+export const HEALTH_GROUPS = [
+  { value: 'dieu-tri', label: 'Thuốc điều trị bệnh' },
+  { value: 'ky-sinh-trung', label: 'Thuốc phòng và trị ký sinh trùng' },
+  { value: 'ngoai-da', label: 'Thuốc điều trị bệnh ngoài da' },
+  { value: 'tieu-hoa', label: 'Men vi sinh & hỗ trợ tiêu hóa' },
+  { value: 'vac-xin', label: 'Vắc-xin thú y' },
+]
+
+export const PRODUCT_PET_TYPES = [...PET_TYPES, { value: 'both', label: 'Chó và mèo' }]
+export const PET_TYPE_LABELS = Object.fromEntries(PRODUCT_PET_TYPES.map((item) => [item.value, item.label]))
 
 export const APPOINTMENT_STATUS = {
   pending: { label: 'Chờ xử lý', color: 'warning' },

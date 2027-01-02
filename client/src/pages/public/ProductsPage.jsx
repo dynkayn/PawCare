@@ -13,7 +13,7 @@ import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
 import { useCategories } from '../../hooks/useCategories'
 import { getProducts } from '../../api/products.api'
-import { SORT_OPTIONS, PET_TYPES, PRODUCT_PAGE_SIZE } from '../../utils/constants'
+import { HEALTH_GROUPS, SORT_OPTIONS, PET_TYPES, PRODUCT_PAGE_SIZE } from '../../utils/constants'
 
 export default function ProductsPage() {
   const [params, setParams] = useSearchParams()
@@ -32,6 +32,8 @@ export default function ProductsPage() {
   }
 
   const category = params.get('category') || 'all'
+  const isHealth = category === 'thuoc' || categories.some(c => c.id === 'cat-4' && c.slug === category)
+  const subcategory = isHealth ? params.get('subcategory') || '' : ''
   const petType = params.get('petType') || 'all'
   const sort = params.get('sort') || 'newest'
   const page = Number(params.get('page')) || 1
@@ -41,6 +43,7 @@ export default function ProductsPage() {
   const query = useMemo(
     () => ({
       category: category === 'all' ? '' : category,
+      subcategory: subcategory || undefined,
       petType: petType === 'all' ? '' : petType,
       sort,
       page,
@@ -49,11 +52,12 @@ export default function ProductsPage() {
       minPrice: minPrice || undefined,
       maxPrice: maxPrice || undefined,
     }),
-    [category, petType, sort, page, search, minPrice, maxPrice]
+    [category, subcategory, petType, sort, page, search, minPrice, maxPrice]
   )
 
   const { data, loading, error, reload } = useFetch(() => getProducts(query), [
     query.category,
+    query.subcategory,
     query.petType,
     query.sort,
     query.page,
@@ -72,13 +76,14 @@ export default function ProductsPage() {
     const next = new URLSearchParams(params)
     if (value && value !== 'all') next.set(key, value)
     else next.delete(key)
+    if (key === 'category') next.delete('subcategory')
     if (key !== 'page') next.delete('page')
     // Doi so trang thi len dau danh sach, doi bo loc thi giu nguyen vi tri
     setParams(next, { replace: true, state: { keepScroll: key !== 'page' } })
   }
 
   const totalPages = data ? Math.ceil(data.total / data.pageSize) : 0
-  const activeFilters = [category !== 'all', petType !== 'all', minPrice, maxPrice, search].filter(
+  const activeFilters = [category !== 'all', subcategory, petType !== 'all', minPrice, maxPrice, search].filter(
     Boolean
   ).length
 
@@ -114,6 +119,23 @@ export default function ProductsPage() {
           ))}
         </div>
       </div>
+
+      {isHealth && (
+        <fieldset className="space-y-1">
+          <legend className="mb-2 text-sm font-semibold text-ink-800">Nhóm sản phẩm</legend>
+          {[{ value: '', label: 'Tất cả nhóm' }, ...HEALTH_GROUPS].map(group => (
+            <label key={group.value} className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-2 text-sm text-ink-700 hover:bg-ink-100">
+              <input
+                type="radio"
+                className="mt-1 shrink-0 accent-brand-500"
+                checked={subcategory === group.value}
+                onChange={() => update('subcategory', group.value)}
+              />
+              {group.label}
+            </label>
+          ))}
+        </fieldset>
+      )}
 
       <div>
         <h2 className="mb-2 text-sm font-semibold text-ink-800">Loài thú cưng</h2>
@@ -185,7 +207,7 @@ export default function ProductsPage() {
         <title>Sản phẩm cho thú cưng - PawCare</title>
         <meta
           name="description"
-          content="Cửa hàng thức ăn, pate, cát vệ sinh, phụ kiện và đồ chơi cho chó mèo tại PawCare."
+          content="Cửa hàng thức ăn, pate, cát vệ sinh và thuốc cho chó mèo tại PawCare."
         />
       </Helmet>
 
@@ -200,7 +222,7 @@ export default function ProductsPage() {
             Sản phẩm
           </h1>
           <p className="mt-1.5 text-sm text-ink-600">
-            {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn, pate, cát vệ sinh, phụ kiện và đồ chơi
+            {data ? `${data.total} sản phẩm` : 'Đang tải...'} · Thức ăn, pate, cát vệ sinh và thuốc
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">

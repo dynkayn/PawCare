@@ -26,7 +26,7 @@ import {
   toggleProduct,
 } from '../../api/products.api'
 import { productSchema } from '../../utils/validators'
-import { PET_TYPES, ADMIN_PAGE_SIZE, LOW_STOCK_THRESHOLD, PLACEHOLDER_IMAGES } from '../../utils/constants'
+import { HEALTH_GROUPS, PRODUCT_PET_TYPES, ADMIN_PAGE_SIZE, LOW_STOCK_THRESHOLD, PLACEHOLDER_IMAGES } from '../../utils/constants'
 import { formatPrice } from '../../utils/format'
 
 export default function AdminProductsPage() {
@@ -56,6 +56,7 @@ export default function AdminProductsPage() {
 
   const {
     register,
+    watch,
     handleSubmit,
     reset,
     formState: { errors },
@@ -63,6 +64,7 @@ export default function AdminProductsPage() {
     resolver: zodResolver(productSchema),
     defaultValues: {
       name: '',
+      subcategory: '',
       categoryId: '',
       petType: 'dog',
       brand: '',
@@ -78,6 +80,7 @@ export default function AdminProductsPage() {
   function openCreate() {
     reset({
       name: '',
+      subcategory: '',
       categoryId: categories?.[0]?.id || '',
       petType: 'dog',
       brand: '',
@@ -96,6 +99,7 @@ export default function AdminProductsPage() {
   function openEdit(product) {
     reset({
       name: product.name,
+      subcategory: product.subcategory || '',
       categoryId: product.categoryId,
       petType: product.petType,
       brand: product.brand,
@@ -391,9 +395,18 @@ export default function AdminProductsPage() {
               error={errors.categoryId?.message}
               {...register('categoryId')}
             />
+            {watch('categoryId') === 'cat-4' && (
+              <Select
+                label="Nhóm sản phẩm"
+                options={HEALTH_GROUPS}
+                placeholder="Chọn nhóm sản phẩm"
+                error={errors.subcategory?.message}
+                {...register('subcategory')}
+              />
+            )}
             <Select
               label="Loài thú cưng"
-              options={PET_TYPES}
+              options={PRODUCT_PET_TYPES}
               error={errors.petType?.message}
               {...register('petType')}
             />

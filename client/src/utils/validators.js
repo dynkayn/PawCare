@@ -96,8 +96,9 @@ export const serviceSchema = z.object({
 
 export const productSchema = z.object({
   name: z.string().min(2, 'Tên sản phẩm phải có ít nhất 2 ký tự'),
+  subcategory: z.enum(['', 'dieu-tri', 'ky-sinh-trung', 'ngoai-da', 'tieu-hoa', 'vac-xin']).optional(),
   categoryId: z.string().min(1, 'Vui lòng chọn danh mục'),
-  petType: z.enum(['dog', 'cat', 'other'], { message: 'Vui lòng chọn loài thú cưng' }),
+  petType: z.enum(['dog', 'cat', 'other', 'both'], { message: 'Vui lòng chọn loài thú cưng' }),
   brand: z.string().min(1, 'Vui lòng nhập thương hiệu'),
   description: z.string().min(10, 'Mô tả phải có ít nhất 10 ký tự'),
   price: z.coerce.number().positive('Giá phải lớn hơn 0'),

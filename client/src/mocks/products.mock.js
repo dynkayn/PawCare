@@ -15,8 +15,9 @@ export async function mockGetProducts(params = {}) {
     const category = db.categories.find((c) => c.slug === params.category || c.id === params.category)
     if (category) items = items.filter((p) => p.categoryId === category.id)
   }
+  if (params.subcategory) items = items.filter(p => p.subcategory === params.subcategory)
   if (params.petType && params.petType !== 'all') {
-    items = items.filter((p) => p.petType === params.petType)
+    items = items.filter((p) => p.petType === params.petType || (p.petType === 'both' && ['dog', 'cat'].includes(params.petType)))
   }
   if (params.minPrice) items = items.filter((p) => effectivePrice(p) >= Number(params.minPrice))
   if (params.maxPrice) items = items.filter((p) => effectivePrice(p) <= Number(params.maxPrice))
@@ -53,6 +54,7 @@ export async function mockCreateProduct(payload) {
     slug: slugify(payload.name),
     description: payload.description,
     categoryId: payload.categoryId,
+    subcategory: payload.categoryId === 'cat-4' ? payload.subcategory : '',
     petType: payload.petType,
     brand: payload.brand,
     price: Number(payload.price),
@@ -74,6 +76,7 @@ export async function mockUpdateProduct(id, payload) {
   if (!product) fail('Không tìm thấy sản phẩm', 404)
   if (payload.name) product.slug = slugify(payload.name)
   Object.assign(product, payload)
+  if (product.categoryId !== 'cat-4') product.subcategory = ''
   product.price = Number(payload.price ?? product.price)
   product.stock = Number(payload.stock ?? product.stock)
   if (payload.salePrice !== undefined) {

@@ -370,6 +370,7 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 430000,
     "images": [
       "/images/pawcare/sanpham/nexgard-spectra-15-30kg.webp"
@@ -381,6 +382,7 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 350000,
     "images": [
       "/images/pawcare/sanpham/nexgard-spectra-7-5-15kg.webp"
@@ -392,6 +394,7 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 320000,
     "images": [
       "/images/pawcare/sanpham/nexgard-spectra-3-5-7-5kg.webp"
@@ -403,6 +406,7 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 280000,
     "images": [
       "/images/pawcare/sanpham/nexgard-spectra-2-3-5kg.webp"
@@ -414,6 +418,7 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 220000,
     "images": [
       "/images/pawcare/sanpham/nexgard-10-25kg.webp"
@@ -425,6 +430,7 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 190000,
     "images": [
       "/images/pawcare/sanpham/nexgard-4-10kg.webp"
@@ -436,10 +442,297 @@ export const PRODUCT_CATALOG = [
     "brand": "NexGard",
     "petType": "dog",
     "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
     "price": 170000,
     "images": [
       "/images/pawcare/sanpham/nexgard-2-4kg.webp"
     ],
     "description": "NexGard là thuốc ngừa ve, rận và bọ chét dạng viên nhai dành cho chó, với hoạt chất chính là afoxolaner. Thuốc hoạt động bằng cách hấp thu vào máu, tiêu diệt ve và bọ chét khi chúng hút máu vật nuôi. NexGard được sử dụng cho chó từ 8 tuần tuổi trở lên và có cân nặng tối thiểu khoảng 2 kg.\n\nCông dụng của NexGard :\nNexGard mang lại nhiều lợi ích cho thú cưng:\n• Tiêu diệt ve chó, ve nâu và nhiều loại ve khác.\n• Diệt bọ chét trưởng thành nhanh chóng.\n• Hỗ trợ ngăn ngừa tái nhiễm ve rận trong vòng 1 tháng.\n• Dạng viên nhai vị thịt bò dễ sử dụng, không cần nhỏ gáy.\n• Có thể dùng quanh năm để bảo vệ thú cưng trước nguy cơ ký sinh trùng.\nNexGard được sử dụng bằng đường uống với liều lượng theo cân nặng của chó.\n• Dùng 1 viên mỗi tháng.\n• Có thể cho ăn trực tiếp hoặc trộn cùng thức ăn.\n• Nên sử dụng đều đặn hàng tháng để đạt hiệu quả tối ưu.\n\n• Mã sản phẩm: 4028691568797"
+  },
+  {
+    "name": "Apoquel – Thuốc theo chỉ định cho chó (1 viên)",
+    "brand": "Zoetis",
+    "petType": "dog",
+    "categoryId": "cat-4",
+    "subcategory": "dieu-tri",
+    "price": 40000,
+    "stock": 0,
+    "images": [
+      "/images/pawcare/sanpham/vet-apoquel-pack.jpg"
+    ],
+    "description": "Apoquel là thuốc viên chứa oclacitinib, dùng theo đơn để kiểm soát ngứa do dị ứng ở chó. Khi chó gãi nhiều hoặc liếm chân liên tục, bác sĩ cần xác định nguyên nhân trước khi lựa chọn thuốc.\n\nGiá minh họa tính theo một viên. Ảnh minh họa lọ 16 mg. Đối chiếu đúng hàm lượng trên đơn, không chọn theo màu nhãn.\n\nKhi đi khám, hãy mang theo danh sách thuốc chó đang dùng và thông tin về các bệnh gần đây. Sản phẩm chỉ để tham khảo, không bán trực tuyến."
+  },
+  {
+    "name": "Drontal Cat – Viên tẩy giun sán cho mèo (1 viên)",
+    "brand": "Drontal",
+    "petType": "cat",
+    "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
+    "price": 58000,
+    "stock": 15,
+    "images": [
+      "/images/pawcare/sanpham/vet-drontal-cat-pack.jpg"
+    ],
+    "description": "Drontal Cat là viên tẩy giun sán dành riêng cho mèo. Sản phẩm dùng để kiểm soát ký sinh trùng đường ruột. Nếu cần xử lý ve hoặc bọ chét trên lông, hãy hỏi bác sĩ về sản phẩm phù hợp khác.\n\nGiá tính theo một viên, ảnh minh họa hộp sản phẩm. Kiểm tra chữ Cat trên hộp để tránh nhầm với dòng Drontal Plus cho chó.\n\nCân mèo trước khi hỏi bác sĩ về liều và lịch tẩy giun. Giữ viên trong vỉ đến khi sử dụng và lưu lại ngày dùng để tiện theo dõi."
+  },
+  {
+    "name": "Alkin Fabricil – Xịt ngoài da cho chó mèo 50 ml",
+    "brand": "Alkin",
+    "petType": "both",
+    "categoryId": "cat-4",
+    "subcategory": "ngoai-da",
+    "price": 118000,
+    "stock": 10,
+    "images": [
+      "/images/pawcare/sanpham/vet-alkin-fabricil-pack.jpg"
+    ],
+    "description": "Fabricil của Alkin là sản phẩm dạng xịt dùng ngoài da cho chó và mèo. Đầu phun giúp đưa dung dịch tới vùng da nhỏ nằm dưới lớp lông, chẳng hạn ở thân hoặc chân.\n\nChai 50 ml kèm đầu xịt và nắp bảo vệ. Khi kiểm tra da, hãy ghi nhận vị trí, kích thước vùng bất thường và thời điểm bắt đầu ngứa để cung cấp cho bác sĩ.\n\nChỉ dùng theo hướng dẫn thú y. Tránh mắt, miệng và niêm mạc. Nếu da có mủ, chảy dịch hoặc tổn thương lan rộng, cần đưa thú cưng đi khám."
+  },
+  {
+    "name": "CloSTOP SP – Men vi sinh hỗ trợ tiêu hóa cho chó mèo 20 g",
+    "brand": "CloSTOP",
+    "petType": "both",
+    "categoryId": "cat-4",
+    "subcategory": "tieu-hoa",
+    "price": 35000,
+    "stock": 20,
+    "images": [
+      "/images/pawcare/sanpham/vet-clostop-sp.jpg"
+    ],
+    "description": "CloSTOP SP là men vi sinh dạng bột dành cho chó và mèo, dùng bổ sung trong khẩu phần để hỗ trợ tiêu hóa. Dạng gói tiện mang theo khi gửi thú cưng ở khách sạn hoặc đi xa.\n\nMỗi gói nặng 20 g. Ảnh minh họa nhiều gói, giá hiển thị cho một gói. Kiểm tra hạn sử dụng và tình trạng bao bì trước khi mở.\n\nDùng theo hướng dẫn trên nhãn, bảo quản nơi khô ráo và tránh để thìa ướt tiếp xúc với bột. Khi thú cưng tiêu chảy kéo dài hoặc bỏ ăn, cần liên hệ bác sĩ thú y."
+  },
+  {
+    "name": "Nobivac DHPPi – Vắc-xin cho chó",
+    "brand": "MSD Animal Health",
+    "petType": "dog",
+    "categoryId": "cat-4",
+    "subcategory": "vac-xin",
+    "price": 250000,
+    "stock": 0,
+    "images": [
+      "/images/pawcare/sanpham/vet-nobivac-dhppi.jpg"
+    ],
+    "description": "Nobivac DHPPi là vắc-xin phối hợp của MSD Animal Health dành cho chó. Các thành phần hướng tới phòng bệnh Care, viêm gan truyền nhiễm, bệnh do parvovirus và á cúm ở chó.\n\nTrên hộp có ký hiệu DHPPi và chữ Dogs. Đây là thông tin quan trọng khi đối chiếu với tem trong sổ tiêm. Vắc-xin phòng dại được ghi nhận riêng.\n\nMang sổ tiêm và thông tin về các lần phản ứng sau tiêm tới phòng khám. Bác sĩ sẽ đánh giá sức khỏe và hẹn lịch phù hợp. Chỉ giới thiệu tại đây, không giao vắc-xin về nhà."
+  },
+  {
+    "name": "Bravecto Plus – Thuốc nhỏ gáy cho mèo",
+    "brand": "MSD Animal Health",
+    "petType": "cat",
+    "categoryId": "cat-4",
+    "subcategory": "ky-sinh-trung",
+    "price": 625000,
+    "stock": 0,
+    "images": [
+      "/images/pawcare/sanpham/nt-bravecto-plus.jpg"
+    ],
+    "description": "Bravecto Plus là thuốc kiểm soát ký sinh trùng dành cho mèo, kết hợp fluralaner và moxidectin. Sản phẩm có dạng dung dịch nhỏ ngoài da dành cho những bé khó uống thuốc viên.\n\nHộp trong ảnh ghi khoảng cân nặng theo đơn vị pound (lb). Cần đối chiếu đơn vị trên bao bì với cân nặng thực tế của mèo để chọn đúng phiên bản.\n\nTrao đổi với bác sĩ về các thuốc phòng ký sinh trùng đã dùng gần đây. Không tự phối hợp với sản phẩm khác hoặc dùng đường uống. Chỉ giới thiệu tại phòng khám."
+  },
+  {
+    "name": "Royal Canin Mini Dermacomfort – Hạt cho chó nhỏ 1 kg",
+    "brand": "Royal Canin",
+    "petType": "dog",
+    "categoryId": "cat-1",
+    "price": 335000,
+    "stock": 16,
+    "images": [
+      "/images/pawcare/sanpham/nt-mini-dermacomfort.jpg"
+    ],
+    "description": "Mini Dermacomfort là thức ăn khô dành cho chó giống nhỏ có làn da nhạy cảm. Hạt cỡ nhỏ giúp chó có khuôn miệng bé dễ lấy thức ăn trong bát.\n\nTúi 1 kg phù hợp để thử mức độ yêu thích của chó trước khi chọn túi lớn. Dùng bảng khẩu phần ở mặt sau bao bì theo cân nặng và mức vận động.\n\nKhi đổi từ thức ăn cũ, tăng dần tỷ lệ hạt mới và theo dõi phân, da và lông. Luôn đặt nước sạch cạnh bát ăn."
+  },
+  {
+    "name": "Royal Canin Skin & Coat – Pate cho mèo 85 g",
+    "brand": "Royal Canin",
+    "petType": "cat",
+    "categoryId": "cat-3",
+    "price": 45000,
+    "stock": 32,
+    "images": [
+      "/images/pawcare/sanpham/nt-skin-coat-wet.jpg"
+    ],
+    "description": "Skin & Coat là thức ăn ướt thuộc dòng dinh dưỡng thú y của Royal Canin cho mèo trưởng thành. Công thức hướng đến việc duy trì hàng rào bảo vệ da và chăm sóc bộ lông.\n\nGói 85 g có kết cấu mềm, thích hợp cho mèo thích thức ăn ẩm. Nếu kết hợp cùng hạt Skin & Coat, cần tính cả hai phần trong tổng khẩu phần ngày.\n\nTham khảo bác sĩ trước khi áp dụng chế độ ăn chuyên biệt. Đậy kín phần còn lại sau khi mở, giữ lạnh và dùng trong thời hạn ghi trên gói."
+  },
+  {
+    "name": "Vemedim – Thuốc nhỏ tai cho chó mèo 10 ml",
+    "brand": "Vemedim",
+    "petType": "both",
+    "categoryId": "cat-4",
+    "subcategory": "dieu-tri",
+    "price": 40000,
+    "stock": 0,
+    "images": [
+      "/images/pawcare/sanpham/nt-vemedim.jpg"
+    ],
+    "description": "Thuốc nhỏ tai Vemedim dành cho chó và mèo gặp vấn đề ở tai ngoài. Bác sĩ cần kiểm tra ống tai và màng nhĩ trước khi quyết định có phù hợp với thú cưng hay không.\n\nLọ 10 ml có đầu nhỏ giọt. Giữ đầu lọ sạch, tránh để chạm vào tai và ghi ngày mở nắp lên hộp để theo dõi thời gian sử dụng.\n\nNếu thú cưng lắc đầu liên tục, đau khi chạm tai hoặc có dịch bất thường, hãy đưa đi khám. Không dùng như dung dịch vệ sinh tai hằng ngày."
+  },
+  {
+    "name": "Prunus Dr. Micochlodine – Sữa tắm cho chó mèo 200 ml",
+    "brand": "Prunus",
+    "petType": "both",
+    "categoryId": "cat-5",
+    "price": 270000,
+    "stock": 12,
+    "images": [
+      "/images/pawcare/sanpham/nt-prunus.png"
+    ],
+    "description": "Dr. Micochlodine là sữa tắm chuyên dụng cho chó và mèo cần chăm sóc da theo hướng dẫn thú y. Chai 200 ml có nắp bật, tiện lấy sản phẩm khi đang tắm.\n\nTrước khi tắm, gỡ các búi lông rối và chuẩn bị khăn khô. Đọc hướng dẫn của nhà sản xuất về lượng dùng và thời gian tiếp xúc với da.\n\nTránh để bọt vào mắt, tai và miệng. Xả sạch lớp bọt còn lại dưới bụng và kẽ chân, sau đó lau khô nhẹ nhàng."
+  },
+  {
+    "name": "TropiClean OxyMed – Xịt chăm sóc da cho chó mèo 236 ml",
+    "brand": "TropiClean",
+    "petType": "both",
+    "categoryId": "cat-5",
+    "price": 295000,
+    "stock": 14,
+    "images": [
+      "/images/pawcare/sanpham/nt-oxymed.jpg"
+    ],
+    "description": "OxyMed Anti-Itch là sản phẩm xịt chăm sóc vùng da ngứa ở chó và mèo. Dạng phun thuận tiện khi chỉ muốn chăm sóc một vùng nhỏ giữa hai lần tắm.\n\nChai 236 ml có vòi phun. Vạch nhẹ lớp lông để kiểm tra bề mặt da và đọc kỹ hướng dẫn trên chai trước khi sử dụng.\n\nTránh xịt gần mắt và mũi. Nếu thú cưng gãi đến trầy da hoặc tình trạng ngứa tái diễn, hãy nhờ bác sĩ xác định nguyên nhân."
+  },
+  {
+    "name": "Royal Canin Skin & Coat – Hạt cho mèo 400 g",
+    "brand": "Royal Canin",
+    "petType": "cat",
+    "categoryId": "cat-1",
+    "price": 497000,
+    "stock": 15,
+    "images": [
+      "/images/pawcare/sanpham/nt-skin-coat-dry.jpg"
+    ],
+    "description": "Thức ăn khô Skin & Coat thuộc dòng dinh dưỡng thú y cho mèo cần chăm sóc da và lông. Phiên bản dạng hạt thuận tiện khi muốn cân chính xác mỗi bữa hoặc chia thành nhiều phần nhỏ.\n\nTúi 400 g dễ mang theo khi đi xa. Nếu mèo ăn cả thức ăn ướt, tham khảo bảng khẩu phần kết hợp để điều chỉnh lượng hạt tương ứng.\n\nTrao đổi với bác sĩ khi lựa chọn khẩu phần chuyên biệt. Gấp kín miệng túi sau mỗi lần lấy hạt và giữ lại nhãn để tra cứu hạn sử dụng."
+  },
+  {
+    "name": "Probisol – Men hỗ trợ tiêu hóa cho chó mèo",
+    "brand": "Probisol",
+    "petType": "both",
+    "categoryId": "cat-4",
+    "subcategory": "tieu-hoa",
+    "price": 8000,
+    "stock": 35,
+    "images": [
+      "/images/pawcare/sanpham/nt-probisol.png"
+    ],
+    "description": "Probisol là sản phẩm bổ sung hỗ trợ tiêu hóa cho chó và mèo. Dạng gói 5 g tiện chuẩn bị cùng các bữa ăn khi chủ nuôi cần gửi thú cưng cho người chăm sóc.\n\nGiá tính theo một gói. Trước khi sử dụng, kiểm tra phần mép hàn và đọc hướng dẫn về lượng bổ sung phù hợp trên bao bì.\n\nGiữ gói ở nơi khô mát. Nếu đang thay thức ăn, hãy ghi lại loại thức ăn mới và tình trạng phân để dễ theo dõi khả năng thích nghi."
+  },
+  {
+    "name": "Bene-Bac Plus – Gel vi sinh cho chó mèo",
+    "brand": "PetAg",
+    "petType": "both",
+    "categoryId": "cat-4",
+    "subcategory": "tieu-hoa",
+    "price": 112000,
+    "stock": 19,
+    "images": [
+      "/images/pawcare/sanpham/nt-bene-bac.png"
+    ],
+    "description": "Bene-Bac Plus là sản phẩm bổ sung vi sinh dạng gel cho chó và mèo. Kết cấu sệt thích hợp khi người nuôi muốn dùng dạng tuýp thay cho men bột đóng gói.\n\nMột vỉ gồm 4 tuýp nhỏ, thuận tiện để mang theo từng tuýp trong túi đồ chăm sóc. Đọc nhãn để xác định lượng dùng cho từng bé.\n\nGiữ đầu tuýp sạch và bảo quản theo hướng dẫn của nhà sản xuất. Nếu thú cưng đang dùng thuốc hoặc có bệnh đường ruột, hãy hỏi bác sĩ trước khi bổ sung."
+  },
+  {
+    "name": "Biotic – Men hỗ trợ tiêu hóa cho chó mèo 5 g",
+    "brand": "Biotic",
+    "petType": "both",
+    "categoryId": "cat-4",
+    "subcategory": "tieu-hoa",
+    "price": 8000,
+    "stock": 40,
+    "images": [
+      "/images/pawcare/sanpham/nt-biotic.jpg"
+    ],
+    "description": "Biotic là men hỗ trợ tiêu hóa dạng gói cho chó và mèo. Quy cách nhỏ phù hợp với gia đình muốn chuẩn bị riêng từng phần đồ dùng khi di chuyển.\n\nMỗi gói chứa 5 g. Khối lượng ghi trên bao bì là lượng sản phẩm trong gói, liều dùng cần đối chiếu với hướng dẫn cho từng vật nuôi.\n\nDùng dụng cụ khô để lấy sản phẩm và tránh để gói mở ở nơi có độ ẩm cao. Luôn chuẩn bị nước sạch cho thú cưng trong ngày."
+  },
+  {
+    "name": "PETKIT Pura Max – Máy dọn vệ sinh tự động cho mèo",
+    "brand": "PETKIT",
+    "petType": "cat",
+    "categoryId": "cat-6",
+    "price": 10500000,
+    "stock": 5,
+    "images": [
+      "/images/pawcare/sanpham/nt-pura-max.jpg"
+    ],
+    "description": "Pura Max là nhà vệ sinh cho mèo có cơ chế tự động tách phần cát vón và chuyển chất thải vào ngăn chứa riêng. Thiết kế kín giúp gom khu vực đi vệ sinh vào một góc nhà.\n\nKích thước tham khảo 62 × 54 × 56 cm. Khi đo chỗ đặt, chừa khoảng trống phía trước để mèo ra vào và đủ chỗ để kéo ngăn chứa ra vệ sinh.\n\nĐặt máy trên nền phẳng, kiểm tra giới hạn cân nặng và loại cát tương thích trong hướng dẫn. Cho mèo làm quen khi máy tắt trước khi bật chế độ tự động."
+  },
+  {
+    "name": "Pet Marvel – Lồng sấy tự động cho chó mèo",
+    "brand": "Pet Marvel",
+    "petType": "both",
+    "categoryId": "cat-6",
+    "price": 4500000,
+    "stock": 4,
+    "images": [
+      "/images/pawcare/sanpham/nt-pet-marvel.jpg"
+    ],
+    "description": "Lồng sấy Pet Marvel giúp làm khô lông sau khi tắm bằng luồng khí trong khoang. Cửa trong suốt giúp người chăm sóc quan sát tư thế và phản ứng của thú cưng suốt quá trình sấy.\n\nChọn theo kích thước cơ thể, bảo đảm bé có thể đứng, xoay người và nằm thoải mái. Lau bớt nước bằng khăn trước khi đưa thú cưng vào lồng.\n\nLuôn ở cạnh trong lúc máy hoạt động. Dừng ngay nếu thú cưng có dấu hiệu khó chịu. Làm sạch lông bám ở lưới lọc sau mỗi lần sử dụng."
+  },
+  {
+    "name": "Royal Canin Maxi Adult – Hạt cho chó trưởng thành giống lớn",
+    "brand": "Royal Canin",
+    "petType": "dog",
+    "categoryId": "cat-1",
+    "price": 1513000,
+    "stock": 11,
+    "images": [
+      "/images/pawcare/sanpham/nt-maxi-adult.jpg"
+    ],
+    "description": "Maxi Adult là thức ăn khô dành cho chó trưởng thành giống lớn. Bao bì minh họa dành cho chó từ 15 tháng tuổi có cân nặng trưởng thành khoảng 26–44 kg.\n\nCỡ hạt được thiết kế cho khuôn hàm của chó lớn. Cân lượng hạt trong ngày theo bảng trên túi và chia thành các bữa phù hợp với lịch sinh hoạt.\n\nKhi tính khẩu phần, nhớ trừ phần năng lượng từ bánh thưởng. Giữ túi kín ở nơi mát và dùng cốc hoặc thìa khô để lấy hạt."
+  },
+  {
+    "name": "Papi Plus – Lồng sấy lông cho chó mèo",
+    "brand": "Papi Plus",
+    "petType": "both",
+    "categoryId": "cat-6",
+    "price": 2600000,
+    "stock": 6,
+    "images": [
+      "/images/pawcare/sanpham/nt-papi-plus.jpg"
+    ],
+    "description": "Papi Plus là lồng sấy dạng hộp có cửa tròn trong suốt, dùng để hỗ trợ làm khô lông chó mèo sau khi tắm. Người chăm sóc có thể quan sát thú cưng qua cửa trước.\n\nKích thước ngoài tham khảo 57 × 53 × 38 cm. Đo chiều cao và chiều dài thân thú cưng rồi đối chiếu với khoang bên trong trước khi chọn mua.\n\nĐặt máy nơi thông thoáng, giữ các khe gió không bị che. Luôn giám sát quá trình sấy, dừng nếu bé căng thẳng và vệ sinh khoang khi máy đã nguội."
+  },
+  {
+    "name": "CIAO – Súp thưởng cho mèo (1 thanh)",
+    "brand": "CIAO",
+    "petType": "cat",
+    "categoryId": "cat-3",
+    "price": 9000,
+    "stock": 55,
+    "images": [
+      "/images/pawcare/sanpham/nt-ciao.jpg"
+    ],
+    "description": "Súp thưởng CIAO có kết cấu mềm mịn, đóng trong thanh nhỏ để dễ cho mèo liếm từng chút. Có thể dùng làm phần thưởng sau khi chải lông hoặc khi tập cho mèo quen với lồng vận chuyển.\n\nGiá áp dụng cho một thanh. Ảnh giới thiệu nhiều hương vị, hãy kiểm tra thành phần trên từng gói nếu mèo nhạy cảm với một loại đạm.\n\nBóp một lượng nhỏ ra đĩa sạch và tránh để mèo cắn mép bao bì. Tính phần thưởng vào tổng khẩu phần và duy trì thức ăn chính đầy đủ dinh dưỡng."
+  },
+  {
+    "name": "Farmina Matisse – Hạt cho mèo 10 kg",
+    "brand": "Farmina",
+    "petType": "cat",
+    "categoryId": "cat-1",
+    "price": 1225000,
+    "stock": 8,
+    "images": [
+      "/images/pawcare/sanpham/nt-matisse.jpg"
+    ],
+    "description": "Matisse là dòng thức ăn khô của Farmina dành cho mèo. Bao lớn phù hợp với gia đình nuôi nhiều mèo hoặc đã chọn được hương vị các bé ăn ổn định.\n\nGiá tính cho một bao 10 kg. Hình minh họa công thức gà và gạo, hãy đối chiếu tên vị và thành phần trên bao trước khi lựa chọn.\n\nGiữ hạt trong bao gốc, ép bớt không khí và đóng kín sau mỗi lần dùng. Ghi ngày mở bao và chia khẩu phần riêng cho từng mèo để dễ theo dõi sức ăn."
+  },
+  {
+    "name": "Molik Tofu – Cát đậu nành cho mèo 6 lít",
+    "brand": "Molik",
+    "petType": "cat",
+    "categoryId": "cat-2",
+    "price": 88000,
+    "stock": 30,
+    "images": [
+      "/images/pawcare/sanpham/nt-molik.png"
+    ],
+    "description": "Cát Molik Tofu sử dụng nguyên liệu đậu nành, dùng để lót khay vệ sinh của mèo. Khi tiếp xúc với chất lỏng, cát tạo thành các cụm để người nuôi dễ xúc bỏ.\n\nMột túi có thể tích 6 lít, khối lượng khoảng 2 kg. Nếu mèo đang quen với loại cát khác, hãy trộn một ít cát mới vào khay và tăng dần tỷ lệ.\n\nXúc bỏ chất thải mỗi ngày, bổ sung cát sạch và rửa khay định kỳ. Nếu dùng máy vệ sinh tự động, kiểm tra kích thước hạt mà máy hỗ trợ."
+  },
+  {
+    "name": "Dr.Healmedix Soft Mobility – Hạt mềm cho chó 1 kg",
+    "brand": "Dr.Healmedix",
+    "petType": "dog",
+    "categoryId": "cat-1",
+    "price": 466000,
+    "stock": 12,
+    "images": [
+      "/images/pawcare/sanpham/nt-soft-mobility.png"
+    ],
+    "description": "Soft Mobility là thức ăn dạng hạt mềm cho chó, hướng đến nhu cầu dinh dưỡng hỗ trợ vận động và chăm sóc khớp. Kết cấu mềm phù hợp với những bé ít thích hạt khô cứng.\n\nTúi 1 kg dễ chia thành các bữa nhỏ. Cân khẩu phần dựa trên thể trạng và mức vận động thực tế, đặc biệt với chó dành phần lớn thời gian trong nhà.\n\nĐóng kín túi sau mỗi bữa để giữ kết cấu hạt. Nếu chó đi khập khiễng hoặc đột ngột ngại vận động, nên đưa đi khám để tìm nguyên nhân."
   }
 ]

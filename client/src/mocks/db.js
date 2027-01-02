@@ -19,6 +19,14 @@ const SERVICES_VERSION = 'pawcare-dichvu-2026'
 const renameImages = (db) => JSON.parse(JSON.stringify(db).replaceAll('/images/pawie/', '/images/pawcare/'))
 
 // Dam bao cac khoa duoc them moi ton tai trong db da luu tu phien truoc
+const previousVetDescriptions = new Set([
+  "Thuốc dùng theo chỉ định của bác sĩ thú y cho chó bị ngứa do dị ứng. Hình minh họa nhiều hàm lượng. Không bán trực tuyến.",
+  "Thuốc chống ký sinh trùng đường ruột cho mèo. Hỏi bác sĩ thú y để chọn liều theo cân nặng.",
+  "Thuốc xịt ngoài da dạng chai 50 ml. Tham khảo bác sĩ thú y trước khi dùng trên vùng da bị viêm.",
+  "Men vi sinh dạng gói 20 g hỗ trợ tiêu hóa cho chó và mèo. Đây là sản phẩm bổ sung.",
+  "Vắc-xin thú y dành cho chó. Liên hệ cơ sở thú y để được tư vấn lịch tiêm. Không bán trực tuyến."
+])
+
 function migrate(db) {
   if (!db.home) {
     db.home = {
@@ -43,6 +51,32 @@ function migrate(db) {
     db.products = buildProducts()
     db.orders = buildOrders()
     db.catalogVersion = CATALOG_VERSION
+  }
+  if (!db.expandedCatalogAdded) {
+    for (const category of CATEGORIES) {
+      if (!db.categories.some(c => c.id === category.id || c.slug === category.slug)) {
+        db.categories.push({ ...category })
+      }
+    }
+    for (const product of buildProducts()) {
+      if (!/\/sanpham\/(vet|nt)-/.test(product.images[0]?.url)) continue
+      const existing = db.products.find(p => p.id === product.id || p.slug === product.slug)
+      if (!existing) db.products.push(product)
+      else if (existing.slug === product.slug && existing.images?.[0]?.url === product.images[0].url.replace('-pack.jpg', '.jpg')) {
+        existing.images = product.images
+        if (previousVetDescriptions.has(existing.description)) existing.description = product.description
+      }
+    }
+    db.expandedCatalogAdded = true
+  }
+  if (!db.healthGroupsAdded) {
+    const health = db.categories.find(c => c.id === 'cat-4')
+    if (health) health.name = CATEGORIES.find(c => c.id === health.id).name
+    const groups = new Map(buildProducts().map(p => [p.id, p.subcategory]))
+    for (const product of db.products) {
+      if (product.categoryId === 'cat-4') product.subcategory ||= groups.get(product.id) || ''
+    }
+    db.healthGroupsAdded = true
   }
   // Dich vu moi (ten, anh, quy trinh ro rang); id giu nguyen nen lich hen cu van dung
   if (db.servicesVersion !== SERVICES_VERSION) {

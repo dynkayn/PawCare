@@ -15,7 +15,7 @@ function slugify(text) {
 export function buildProducts() {
   return PRODUCT_CATALOG.map((item, index) => {
     const { price } = item
-    const hasSale = index % 4 === 0
+    const hasSale = item.stock == null && index % 4 === 0
     const outOfStock = index === 7 || index === 22
     const lowStock = index % 5 === 0 && !outOfStock
     const stock = outOfStock ? 0 : lowStock ? 4 + (index % 5) : 25 + index * 3
@@ -26,11 +26,12 @@ export function buildProducts() {
       slug: slugify(item.name),
       description: item.description,
       categoryId: item.categoryId,
+      subcategory: item.subcategory || '',
       petType: item.petType,
       brand: item.brand,
       price,
       salePrice,
-      stock,
+      stock: item.stock ?? stock,
       images: item.images.map((url) => ({ url })),
       isActive: index !== 9,
       isFeatured: index % 3 === 0,

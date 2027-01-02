@@ -57,7 +57,9 @@ export const SEED_CATEGORIES = [
   { _id: 'cat-1', name: 'Thức ăn hạt', slug: 'thuc-an' },
   { _id: 'cat-2', name: 'Cát vệ sinh', slug: 'cat-san' },
   { _id: 'cat-3', name: 'Pate & Thức ăn ướt', slug: 'pate' },
-  { _id: 'cat-4', name: 'Thuốc & Ký sinh trùng', slug: 'thuoc' },
+  { _id: 'cat-4', name: 'Thuốc & Chăm sóc sức khỏe', slug: 'thuoc' },
+  { _id: 'cat-5', name: 'Chăm sóc da & lông', slug: 'cham-soc-da-long' },
+  { _id: 'cat-6', name: 'Thiết bị thú cưng', slug: 'thiet-bi' },
 ]
 
 export const SEED_SERVICES = SERVICE_CATALOG.map(({ id, ...service }) => ({ _id: id, ...service }))
@@ -138,7 +140,7 @@ export const SEED_PETS = [
 export function buildProducts() {
   return PRODUCT_CATALOG.map((item, index) => {
     const { price } = item
-    const hasSale = index % 4 === 0
+    const hasSale = item.stock == null && index % 4 === 0
     const outOfStock = index === 7 || index === 22
     const lowStock = index % 5 === 0 && !outOfStock
     const stock = outOfStock ? 0 : lowStock ? 4 + (index % 5) : 25 + index * 3
@@ -149,11 +151,12 @@ export function buildProducts() {
       slug: slugify(item.name),
       description: item.description,
       categoryId: item.categoryId,
+      subcategory: item.subcategory || '',
       petType: item.petType,
       brand: item.brand,
       price,
       salePrice,
-      stock,
+      stock: item.stock ?? stock,
       images: item.images.map((url) => ({ url })),
       isActive: index !== 9,
       isFeatured: index % 3 === 0,

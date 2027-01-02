@@ -85,8 +85,9 @@ export const serviceSchema = z.object({
 
 export const productSchema = z.object({
   name: nameField('Tên sản phẩm'),
+  subcategory: z.enum(['', 'dieu-tri', 'ky-sinh-trung', 'ngoai-da', 'tieu-hoa', 'vac-xin']).optional(),
   categoryId: z.string().min(1, 'Vui lòng chọn danh mục'),
-  petType: z.enum(['dog', 'cat', 'other'], {
+  petType: z.enum(['dog', 'cat', 'other', 'both'], {
     error: 'Vui lòng chọn loài thú cưng',
   }),
   brand: z.string().trim().min(1, 'Vui lòng nhập thương hiệu'),

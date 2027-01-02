@@ -19,6 +19,7 @@ export function serializeProduct(product) {
     slug: p.slug,
     description: p.description,
     categoryId: String(p.categoryId),
+    subcategory: p.subcategory || '',
     petType: p.petType,
     brand: p.brand,
     price: p.price,
@@ -56,7 +57,8 @@ export async function listProducts(query = {}) {
     match.categoryId = String(categoryId)
   }
 
-  if (petType && petType !== 'all') match.petType = petType
+  if (query.subcategory) match.subcategory = String(query.subcategory)
+  if (petType && petType !== 'all') match.petType = ['dog', 'cat'].includes(petType) ? { $in: [petType, 'both'] } : petType
   if (featured === 'true' || featured === true) match.isFeatured = true
   if (search) {
     const rx = vnRegex(search)
@@ -140,6 +142,7 @@ export async function createProduct(payload) {
     slug,
     description: payload.description,
     categoryId: idOf(category),
+    subcategory: idOf(category) === 'cat-4' ? payload.subcategory : '',
     petType: payload.petType,
     brand: payload.brand,
     price: payload.price,
@@ -172,6 +175,7 @@ export async function updateProduct(id, payload) {
     'name',
     'description',
     'categoryId',
+    'subcategory',
     'petType',
     'brand',
     'price',
@@ -184,6 +188,7 @@ export async function updateProduct(id, payload) {
   fields.forEach((field) => {
     if (payload[field] !== undefined) product[field] = payload[field]
   })
+  if (product.categoryId !== 'cat-4') product.subcategory = ''
   await product.save()
   return serializeProduct(product)
 }
