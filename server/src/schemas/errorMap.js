@@ -3,7 +3,7 @@ import { z } from 'zod'
 // Thong bao loi mac dinh cua zod bang tieng Viet. Chi dung khi schema khong tu ghi message
 // (vd. thieu truong, sai kieu, gia tri enum la) - message rieng trong schema van duoc uu tien.
 function fieldName(issue) {
-  return issue.path.length ? `"${issue.path.join('.')}"` : 'dữ liệu'
+  return issue.path?.length ? `"${issue.path.join('.')}"` : 'dữ liệu'
 }
 
 export function vietnameseErrorMap(issue) {

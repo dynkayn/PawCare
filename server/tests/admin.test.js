@@ -437,6 +437,12 @@ describe('Form lien he', () => {
       .send({ name: 'B', phone: '123', message: 'hi' })
     expect(res.status).toBe(400)
     expect(res.body.message).toMatch(/[ạảãáàâăđêôơư]/i)
+
+    // Sai kieu o truong co nhieu kieu hop le (email) tung lam may chu tra 500
+    const wrongType = await api()
+      .post('/api/contact-requests')
+      .send({ name: 'Nguyễn Văn B', phone: '0912345678', email: { a: 1 }, message: 'Tư vấn tắm cho mèo' })
+    expect(wrongType.status).toBe(400)
   })
 
   it('admin xem, danh dau da xu ly, xoa; khach bi chan', async () => {
