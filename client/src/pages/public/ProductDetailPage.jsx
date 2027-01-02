@@ -41,6 +41,8 @@ export default function ProductDetailPage() {
     if (await addItem(product, qty)) navigate(ROUTES.checkout)
   }
 
+  // Mot so san pham co o anh trong (khong co url), bo qua de khong hien o vuong rong
+  const images = (product?.images || []).filter((img) => img.url)
   const outOfStock = !product || product.stock <= 0
   const price = product ? (product.salePrice != null ? product.salePrice : product.price) : 0
   const relatedItems = (related?.items || []).filter((p) => p.id !== product?.id).slice(0, 4)
@@ -72,14 +74,14 @@ export default function ProductDetailPage() {
             <div>
               <div className="overflow-hidden rounded-2xl border border-ink-100 bg-white">
                 <img
-                  src={product?.images?.[activeImage]?.url}
+                  src={images[activeImage]?.url}
                   alt={product?.name || ''}
                   className="aspect-square w-full object-contain p-4"
                 />
               </div>
-              {product?.images?.length > 1 && (
+              {images.length > 1 && (
                 <div className="mt-3 flex gap-3">
-                  {product.images.map((img, index) => (
+                  {images.map((img, index) => (
                     <button
                       key={img.url}
                       type="button"

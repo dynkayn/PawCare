@@ -11,11 +11,13 @@ import Select from '../../components/ui/Select'
 import Input from '../../components/ui/Input'
 import { useFetch } from '../../hooks/useFetch'
 import { useDebounce } from '../../hooks/useDebounce'
+import { useCategories } from '../../hooks/useCategories'
 import { getProducts } from '../../api/products.api'
-import { SORT_OPTIONS, PET_TYPES, PRODUCT_PAGE_SIZE, CATEGORY_SLUGS } from '../../utils/constants'
+import { SORT_OPTIONS, PET_TYPES, PRODUCT_PAGE_SIZE } from '../../utils/constants'
 
 export default function ProductsPage() {
   const [params, setParams] = useSearchParams()
+  const categories = useCategories()
   // Tu khoa dang ap dung nam tren URL; o nhap chi giu chu dang go, cho 300ms roi moi ghi len URL
   const search = params.get('search') || ''
   const [searchInput, setSearchInput] = useState(search)
@@ -96,7 +98,7 @@ export default function ProductsPage() {
           >
             Tất cả
           </button>
-          {CATEGORY_SLUGS.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat.slug}
               type="button"
@@ -107,7 +109,7 @@ export default function ProductsPage() {
                   : 'bg-ink-100 text-ink-700 hover:bg-ink-200'
               }`}
             >
-              {cat.label}
+              {cat.name}
             </button>
           ))}
         </div>

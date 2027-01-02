@@ -6,7 +6,8 @@ import Logo from './Logo'
 import { useAuth } from '../../context/AuthContext'
 import { useLogout } from '../../context/LogoutContext'
 import { useSettings } from '../../context/SettingsContext'
-import { ROUTES, CATEGORY_SLUGS, SERVICE_TYPES } from '../../utils/constants'
+import { ROUTES, SERVICE_TYPES } from '../../utils/constants'
+import { useCategories } from '../../hooks/useCategories'
 
 // Giong menu desktop: muc co `children` thi bam de mo danh sach con
 const NAV_ITEMS = [
@@ -19,12 +20,20 @@ const NAV_ITEMS = [
   {
     label: 'Sản phẩm',
     to: ROUTES.products,
-    children: CATEGORY_SLUGS.map((c) => ({ label: c.label, to: `${ROUTES.products}?category=${c.slug}` })),
   },
   { label: 'Đặt lịch', to: ROUTES.booking },
   { label: 'Tin tức', to: ROUTES.news },
   { label: 'Liên hệ', to: ROUTES.contact },
 ]
+
+// Them danh muc that vao muc "San pham" cua menu
+function withCategories(items, categories) {
+  return items.map((item) =>
+    item.to === ROUTES.products && categories.length > 0
+      ? { ...item, children: categories.map((c) => ({ label: c.name, to: `${ROUTES.products}?category=${c.slug}` })) }
+      : item
+  )
+}
 
 const linkClass = ({ isActive }) =>
   `block flex-1 py-3 text-base font-semibold transition ${
@@ -32,6 +41,7 @@ const linkClass = ({ isActive }) =>
   }`
 
 export default function MobileMenu({ open, onClose }) {
+  const navItems = withCategories(NAV_ITEMS, useCategories())
   const { isAuthenticated, isBackoffice, user } = useAuth()
   const requestLogout = useLogout()
   const { settings } = useSettings()
@@ -53,7 +63,7 @@ export default function MobileMenu({ open, onClose }) {
       </div>
       <nav aria-label="Menu di động">
         <ul className="divide-y divide-ink-100">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <li key={item.to}>
               <div className="flex items-center">
                 <NavLink to={item.to} end={item.end} onClick={onClose} className={linkClass}>

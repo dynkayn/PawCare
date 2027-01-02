@@ -46,10 +46,11 @@ export default function BookingPage() {
         const found = data.items?.find((s) => s.id === serviceIdFromUrl)
         if (!found) return
         setService(found)
-        if (preset.time) setStep((s) => Math.max(s, 1))
+        // Khach da chon dich vu o trang truoc nen vao thang buoc chon thu cung
+        setStep((s) => Math.max(s, 1))
       })
       .catch(() => {})
-  }, [serviceIdFromUrl, preset])
+  }, [serviceIdFromUrl])
 
   const price = useMemo(() => calcServicePrice(service, pet), [service, pet])
 

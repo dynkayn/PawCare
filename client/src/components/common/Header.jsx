@@ -22,7 +22,8 @@ import { useAuth } from '../../context/AuthContext'
 import { useLogout } from '../../context/LogoutContext'
 import { useCart } from '../../context/CartContext'
 import { useSettings } from '../../context/SettingsContext'
-import { ROUTES, SERVICE_TYPES, CATEGORY_SLUGS } from '../../utils/constants'
+import { ROUTES, SERVICE_TYPES } from '../../utils/constants'
+import { useCategories } from '../../hooks/useCategories'
 
 // Menu chinh. `children` = danh sach tha xuong khi re chuot (desktop).
 const NAV_ITEMS = [
@@ -35,12 +36,20 @@ const NAV_ITEMS = [
   {
     label: 'Sản phẩm',
     to: ROUTES.products,
-    children: CATEGORY_SLUGS.map((c) => ({ label: c.label, to: `${ROUTES.products}?category=${c.slug}` })),
   },
   { label: 'Đặt lịch', to: ROUTES.booking },
   { label: 'Tin tức', to: ROUTES.news },
   { label: 'Liên hệ', to: ROUTES.contact },
 ]
+
+// Them danh muc that vao muc "San pham" cua menu
+function withCategories(items, categories) {
+  return items.map((item) =>
+    item.to === ROUTES.products && categories.length > 0
+      ? { ...item, children: categories.map((c) => ({ label: c.name, to: `${ROUTES.products}?category=${c.slug}` })) }
+      : item
+  )
+}
 
 function AccountMenu({ user, isBackoffice, onLogout }) {
   const [open, setOpen] = useState(false)
@@ -121,6 +130,7 @@ function AccountMenu({ user, isBackoffice, onLogout }) {
 }
 
 export default function Header({ onOpenCart, onOpenMenu }) {
+  const navItems = withCategories(NAV_ITEMS, useCategories())
   const { user, isAuthenticated, isBackoffice } = useAuth()
   const requestLogout = useLogout()
   const { totalQuantity } = useCart()
@@ -216,7 +226,7 @@ export default function Header({ onOpenCart, onOpenMenu }) {
 
           <nav className="ml-6 hidden flex-1 lg:block xl:ml-10" aria-label="Menu chính">
             <ul className="flex items-center gap-0.5">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.to} className="group relative">
                   <NavLink
                     to={item.to}

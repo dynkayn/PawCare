@@ -1,3 +1,4 @@
+import { useCategories } from '../../hooks/useCategories'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ShoppingCart } from 'lucide-react'
@@ -9,7 +10,7 @@ import { getProducts } from '../../api/products.api'
 import { useCartNotify } from '../../hooks/useCartNotify'
 import { useHomeContent } from '../../context/HomeContentContext'
 import { formatPrice } from '../../utils/format'
-import { ROUTES, CATEGORY_SLUGS } from '../../utils/constants'
+import { ROUTES } from '../../utils/constants'
 
 // The san pham kieu Pawie: khung be cat, anh nen trang, ten + gia can giua
 function SandProductCard({ product }) {
@@ -75,6 +76,7 @@ function SandProductCard({ product }) {
 export default function BestSellerProducts() {
   const [category, setCategory] = useState('all')
   const { content } = useHomeContent()
+  const categories = useCategories()
   const { data, loading } = useFetch(
     () => getProducts({ category, pageSize: 8, sort: 'newest' }),
     [category]
@@ -91,7 +93,7 @@ export default function BestSellerProducts() {
         <PawHeading title={content.featuredProductsTitle || 'Sản phẩm bán chạy'} subtitle={content.featuredProductsSubtitle} className="mx-auto !mb-8 xl:max-w-[560px]" />
 
         <div className="mb-10 flex justify-start gap-2 overflow-x-auto pb-1 hide-scrollbar md:justify-center">
-          {[{ slug: 'all', label: 'Tất cả' }, ...CATEGORY_SLUGS].map((cat) => (
+          {[{ slug: 'all', name: 'Tất cả' }, ...categories].map((cat) => (
             <button
               key={cat.slug}
               type="button"
@@ -103,7 +105,7 @@ export default function BestSellerProducts() {
                   : 'border border-dashed border-sand-500 text-ink-700 hover:bg-sand-100'
               }`}
             >
-              {cat.label}
+              {cat.name}
             </button>
           ))}
         </div>

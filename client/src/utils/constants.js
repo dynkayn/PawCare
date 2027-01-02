@@ -24,13 +24,6 @@ export const PET_TYPES = [
 
 export const PET_TYPE_LABELS = Object.fromEntries(PET_TYPES.map((item) => [item.value, item.label]))
 
-export const CATEGORY_SLUGS = [
-  { slug: 'thuc-an', label: 'Thức ăn hạt' },
-  { slug: 'cat-san', label: 'Cát vệ sinh' },
-  { slug: 'pate', label: 'Pate & Thức ăn ướt' },
-  { slug: 'thuoc', label: 'Thuốc & Ký sinh trùng' },
-]
-
 export const APPOINTMENT_STATUS = {
   pending: { label: 'Chờ xử lý', color: 'warning' },
   confirmed: { label: 'Đã xác nhận', color: 'info' },
